@@ -1,30 +1,38 @@
-# EKIN. Gym — V1
+# MyGym V2
 
-PWA personnelle, sans abonnement et sans API payante.
+PWA personnelle et gratuite.
 
-Fonctions incluses :
-- Accueil avec séance, poids, nutrition et objectif hebdomadaire
-- Programme Full Body A/B/C
-- Charges mémorisées localement
+## Installation / mise à jour
+1. Remplace les anciens fichiers de ton dépôt GitHub Pages par ceux de ce dossier.
+2. Commit les changements.
+3. Attends 1 à 3 minutes.
+4. Sur l'iPhone, ferme complètement MyGym puis rouvre-la.
+5. Si l'ancienne version reste en cache, supprime MyGym de l'écran d'accueil, ouvre l'URL dans Safari, recharge puis ajoute-la à nouveau à l'écran d'accueil.
+
+## Ce que contient la V2
+- Nouveau branding MyGym et icône arrondie
+- Home plus dense et entièrement interactive
+- Animations et micro-interactions
+- Full Body A/B/C
+- Détail cliquable de chaque exercice
+- Fiche exercice avec muscles, conseils, alternatives et historique
+- Mode séance immersif
+- Charge et répétitions modifiables
+- Timer de récupération animé
+- Volume / progression de séance
 - Mode express
-- Alternatives si machine occupée
-- Timer de récupération
-- Historique des séances et ressenti d'affluence
-- Journal calories manuel
-- Photo de repas + prompt à copier vers ChatGPT
-- Courbe de poids
-- Objectifs modifiables
+- Aide "machine occupée"
+- Fin de séance, ressenti, affluence et célébration
+- Journal calories + photo vers ChatGPT
+- Courbe de poids, historique et paliers
+- Motivation, momentum et badges
+- Suivi de l'affluence ressentie à On Air Saint-Brice
+- Notifications quand l'app est ouverte / active et permission navigateur
+- Vibrations/haptique si le navigateur iPhone les prend en charge
 - Export / import de sauvegarde
-- Fonctionnement hors ligne après première ouverture
 
-## Tester sur Mac
-Dans le dossier :
-python3 -m http.server 8000
+## Important : notifications iPhone
+Cette PWA reste 100 % gratuite et sans serveur. Les notifications web push fiables quand l'app est complètement fermée nécessitent normalement un serveur push. La V2 demande la permission de notifications et peut notifier pendant l'utilisation, mais ne promet pas une livraison planifiée en arrière-plan quand l'app est fermée.
 
-Puis ouvrir http://localhost:8000
-
-## Installer sur iPhone
-Héberger gratuitement le dossier sur un hébergeur statique (par ex. GitHub Pages / Cloudflare Pages),
-ouvrir l'URL dans Safari, puis Partager > Sur l'écran d'accueil.
-
-Important : les données sont stockées localement sur l'appareil. Utilise régulièrement l'export JSON.
+## Données
+Les données restent dans localStorage sur l'appareil. Exporte une sauvegarde JSON régulièrement.
