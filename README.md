@@ -1,38 +1,47 @@
-# MyGym V2
+# MyGym V3
 
-PWA personnelle et gratuite.
+Version personnelle complète, conçue pour être installée comme PWA sur iPhone sans coût supplémentaire.
 
-## Installation / mise à jour
-1. Remplace les anciens fichiers de ton dépôt GitHub Pages par ceux de ce dossier.
-2. Commit les changements.
-3. Attends 1 à 3 minutes.
-4. Sur l'iPhone, ferme complètement MyGym puis rouvre-la.
-5. Si l'ancienne version reste en cache, supprime MyGym de l'écran d'accueil, ouvre l'URL dans Safari, recharge puis ajoute-la à nouveau à l'écran d'accueil.
+## Remplacer la version actuelle sur GitHub Pages
+1. Télécharge et décompresse `MyGym_V3.zip`.
+2. Dans ton dépôt GitHub Pages, remplace les anciens fichiers par :
+   - index.html
+   - manifest.webmanifest
+   - sw.js
+   - brand-logo.png
+   - icon-192.png
+   - icon-512.png
+3. Commit changes.
+4. Attends 1 à 3 minutes.
+5. Sur iPhone : supprime l'ancienne icône MyGym, ouvre l'URL GitHub Pages dans Safari, recharge, puis Partager > Sur l'écran d'accueil.
 
-## Ce que contient la V2
-- Nouveau branding MyGym et icône arrondie
-- Home plus dense et entièrement interactive
-- Animations et micro-interactions
-- Full Body A/B/C
-- Détail cliquable de chaque exercice
-- Fiche exercice avec muscles, conseils, alternatives et historique
-- Mode séance immersif
-- Charge et répétitions modifiables
-- Timer de récupération animé
-- Volume / progression de séance
-- Mode express
-- Aide "machine occupée"
-- Fin de séance, ressenti, affluence et célébration
-- Journal calories + photo vers ChatGPT
-- Courbe de poids, historique et paliers
-- Motivation, momentum et badges
-- Suivi de l'affluence ressentie à On Air Saint-Brice
-- Notifications quand l'app est ouverte / active et permission navigateur
-- Vibrations/haptique si le navigateur iPhone les prend en charge
-- Export / import de sauvegarde
+## V3 inclut
+- Branding MyGym et splash screen
+- Onboarding reprise
+- Accueil animé et interactif
+- Full Body A/B/C machines
+- Fiches exercices détaillées et visuelles
+- Historique charges / reps / RPE
+- Suggestions simples de progression de charge
+- Mode salle blindée + alternatives + déplacer exercice
+- Mode Express 25 min / anti-flemme
+- Séance plein écran, progression live, volume
+- Timer animé, son, notifications de fin de repos, vibration si supportée
+- Résumé de séance / ressenti / affluence
+- Nutrition calories + protéines
+- Favoris / copier hier
+- Photo repas + partage iOS vers ChatGPT sans API payante
+- Poids, courbe, moyenne glissante, paliers
+- Mensurations
+- Photos de progression stockées en IndexedDB
+- Motivation : XP, niveaux, badges, streaks
+- Affluence personnelle On Air Saint-Brice
+- Rappels iPhone gratuits via fichier calendrier .ics
+- Notifications web quand techniquement disponibles
+- Export / import JSON
+- Offline via service worker
 
-## Important : notifications iPhone
-Cette PWA reste 100 % gratuite et sans serveur. Les notifications web push fiables quand l'app est complètement fermée nécessitent normalement un serveur push. La V2 demande la permission de notifications et peut notifier pendant l'utilisation, mais ne promet pas une livraison planifiée en arrière-plan quand l'app est fermée.
-
-## Données
-Les données restent dans localStorage sur l'appareil. Exporte une sauvegarde JSON régulièrement.
+## Limites iPhone gratuites
+- La vibration via navigateur/PWA dépend de WebKit/iOS et n'est pas garantie.
+- Les notifications Web Push fiables quand l'application est totalement fermée nécessitent normalement une infrastructure push. Pour rester à 0 €, MyGym V3 génère des rappels Calendrier iPhone avec alertes, plus fiables et gratuits.
+- Les données principales sont locales au navigateur. Faire des exports de sauvegarde régulièrement.

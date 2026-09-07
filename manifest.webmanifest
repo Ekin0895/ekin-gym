@@ -1,11 +1,14 @@
 {
   "name": "MyGym",
   "short_name": "MyGym",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f1ea",
-  "theme_color": "#f7f1ea",
+  "orientation": "portrait",
+  "background_color": "#F5EFE5",
+  "theme_color": "#F5EFE5",
+  "description": "Ton app personnelle sport, nutrition et progression.",
   "icons": [
     {
       "src": "icon-192.png",

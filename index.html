@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#f7f1ea">
+<meta name="theme-color" content="#F5EFE5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MyGym">
@@ -12,225 +12,331 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
 :root{
-  --bg:#f7f1ea;--card:#fffdf9;--ink:#181615;--muted:#756e68;--line:#e7ddd4;
-  --accent:#ff6947;--accent2:#ff9b73;--gold:#ffcf75;--pink:#ffb0ba;--green:#2e9b70;
-  --shadow:0 18px 55px rgba(55,39,29,.08);--r:28px;--r2:20px;
+  --bg:#F5EFE5;
+  --card:#FFFCF7;
+  --card2:#F9F3EA;
+  --ink:#171614;
+  --muted:#777069;
+  --line:#E7DCD0;
+  --coral:#FF4B3E;
+  --orange:#FF7A35;
+  --gold:#FFB72B;
+  --green:#2F9A6B;
+  --blue:#4387D8;
+  --shadow:0 20px 60px rgba(73,52,37,.09);
+  --shadow2:0 10px 30px rgba(73,52,37,.07);
+  --r:30px;
+  --r2:22px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior-y:none}
-button,input,select{font:inherit}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
+body{overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.app{max-width:820px;margin:auto;min-height:100vh;padding-bottom:104px}
-.topbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,rgba(247,241,234,0));padding:18px 16px 10px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:34px;font-weight:950;letter-spacing:-1.6px}.brand .accent{color:var(--accent)}
-.icon-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,249,.9);display:grid;place-items:center;font-size:19px;box-shadow:0 8px 20px rgba(55,39,29,.05)}
-main{padding:4px 14px 24px}
-.page{display:none;animation:pageIn .28s ease}.page.active{display:block}
-@keyframes pageIn{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
-.card{background:rgba(255,253,249,.96);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.card.tap{transition:transform .18s ease,box-shadow .18s ease}.card.tap:active{transform:scale(.985);box-shadow:0 10px 24px rgba(55,39,29,.06)}
-.hero{min-height:260px;padding:22px}
-.blob{position:absolute;width:300px;height:300px;right:-110px;top:-105px;border-radius:44% 56% 61% 39% / 45% 41% 59% 55%;background:radial-gradient(circle at 30% 30%,var(--gold) 0 18%,var(--accent2) 40%,var(--accent) 66%,var(--pink) 100%);animation:float 7s ease-in-out infinite alternate;filter:saturate(.92)}
-@keyframes float{to{transform:translate(-18px,18px) rotate(13deg) scale(1.04)}}
-.kicker{font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
-.hero h1{font-size:36px;line-height:.98;letter-spacing:-1.6px;margin:9px 0 9px;max-width:68%}
-.sub{font-size:14px;color:var(--muted);line-height:1.45}
-.row{display:flex;align-items:center;gap:10px}.space{justify-content:space-between}.wrap{flex-wrap:wrap}
-.primary,.secondary,.soft,.mini{border:0;border-radius:17px;font-weight:900;transition:transform .15s ease}
-.primary:active,.secondary:active,.soft:active,.mini:active{transform:scale(.96)}
-.primary{background:var(--ink);color:white;padding:14px 17px}.secondary{background:var(--accent);color:white;padding:14px 17px}.soft{background:#fff;border:1px solid var(--line);color:var(--ink);padding:13px 15px}.mini{background:#f7eee7;padding:9px 11px;font-size:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.section-title{font-size:27px;letter-spacing:-1px;margin:18px 3px 11px}
-.stat{font-size:28px;font-weight:950;letter-spacing:-1px}.stat.small{font-size:22px}.tiny{font-size:12px;color:var(--muted);line-height:1.4}
-.progress{height:10px;background:#eee3da;border-radius:999px;overflow:hidden}.progress>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .65s cubic-bezier(.2,.8,.2,1)}
-.dots{display:flex;gap:7px}.goal-dot{width:34px;height:10px;border-radius:999px;background:#eadfd5}.goal-dot.done{background:var(--accent);animation:pop .35s ease}
-@keyframes pop{50%{transform:scale(1.18)}}
-.ring{--p:0;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#eadfd5 0);display:grid;place-items:center;position:relative;transition:.5s}
-.ring:after{content:"";width:76px;height:76px;border-radius:50%;background:var(--card);position:absolute}
-.ring b{z-index:1;font-size:17px}
-.home-stack{display:grid;gap:12px}
-.quick{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
-.weight-spark{height:54px;width:100%;margin-top:5px}
-.crowd-pill{padding:8px 10px;border-radius:999px;background:#fff2eb;font-size:12px;font-weight:900;color:#a64f39}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,249,.92);backdrop-filter:blur(22px);border-top:1px solid var(--line)}
-.nav-inner{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.nav button{background:none;border:0;color:#8b8179;font-size:10px;padding:6px 2px;display:grid;place-items:center;gap:3px}
-.nav button .ico{font-size:21px}.nav button.active{color:var(--ink);font-weight:950}.nav button.active .ico{transform:translateY(-1px)}
-.program-scroll{display:flex;gap:10px;overflow:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}.program-scroll::-webkit-scrollbar{display:none}
-.program-card{min-width:78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow)}
-.exercise-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:13px;margin:10px 0;display:grid;grid-template-columns:66px 1fr 30px;align-items:center;gap:12px;transition:.18s}
-.exercise-card:active{transform:scale(.985)}
-.exercise-art{width:66px;height:66px;border-radius:19px;background:linear-gradient(145deg,#ffe5d8,#fff8f3);display:grid;place-items:center;font-size:27px}
-.exercise-card h4{margin:0 0 4px;font-size:17px}.meta{font-size:12px;color:var(--muted)}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:999px;background:#f6eee8;font-size:11px;font-weight:900}
-.badge.good{background:#e9f5ef;color:#1d7956}.badge.hot{background:#fff0e8;color:#ae513a}
-.sheet-wrap{position:fixed;inset:0;background:rgba(20,17,15,.48);backdrop-filter:blur(8px);z-index:60;display:none;align-items:flex-end}.sheet-wrap.open{display:flex}
-.sheet{background:var(--bg);width:100%;max-width:820px;margin:auto;border-radius:30px 30px 0 0;padding:12px 15px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes sheetUp{from{transform:translateY(30%);opacity:.2}to{transform:none;opacity:1}}
-.handle{width:44px;height:5px;border-radius:999px;background:#d6cbc3;margin:2px auto 12px}
-.big-art{height:180px;border-radius:26px;background:linear-gradient(145deg,#ffe3d4,#fff7f1);display:grid;place-items:center;font-size:76px;position:relative;overflow:hidden}
-.muscles{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.timeline{display:grid;gap:8px}.history-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.live{position:fixed;inset:0;background:var(--bg);z-index:55;display:none;overflow:auto;padding-bottom:30px}.live.open{display:block;animation:pageIn .25s ease}
-.live-head{position:sticky;top:0;z-index:4;background:rgba(247,241,234,.94);backdrop-filter:blur(18px);padding:16px 15px 10px}
-.session-prog{height:7px;background:#e9ddd4;border-radius:999px;overflow:hidden}.session-prog i{display:block;height:100%;width:0;background:var(--accent);transition:.4s}
-.live-body{padding:10px 15px}.live-art{height:220px;border-radius:30px;background:linear-gradient(145deg,#ffe3d5,#fff9f3);display:grid;place-items:center;font-size:90px;box-shadow:var(--shadow)}
-.set-editor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.editor{background:#fff;border:1px solid var(--line);border-radius:21px;padding:14px;text-align:center}.editor .value{font-size:29px;font-weight:950}
-.round-btn{width:34px;height:34px;border-radius:13px;border:0;background:#f3e8df;font-weight:950}
-.sets-list{display:flex;gap:8px;overflow:auto;padding:10px 0}.set-chip{min-width:72px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px;text-align:center;font-size:12px}.set-chip.done{background:#e9f5ef;border-color:#cae8db;color:#1d7956}
-.timer-screen{position:fixed;inset:0;z-index:80;background:rgba(247,241,234,.97);display:none;place-items:center;padding:18px}.timer-screen.open{display:grid}
-.timer-ring{--p:100;width:245px;height:245px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#eadfd5 0);display:grid;place-items:center;position:relative;transition:.25s linear}
-.timer-ring:after{content:"";width:205px;height:205px;border-radius:50%;background:var(--bg);position:absolute}.timer-content{z-index:2;text-align:center}.timer-value{font-size:58px;font-weight:950;letter-spacing:-2px}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}.confetti i{position:absolute;width:10px;height:18px;border-radius:4px;background:var(--accent);animation:fall 1.2s ease-out forwards}
-@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:1}to{transform:translateY(100vh) rotate(500deg);opacity:0}}
-.motivation-hero{text-align:center;padding:26px 18px}.streak{font-size:62px;font-weight:950;letter-spacing:-3px}
-.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.achievement{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 8px;text-align:center;min-height:112px}.achievement.locked{opacity:.38;filter:grayscale(.7)}.achievement .emoji{font-size:31px}
-.food-row,.weight-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-top:8px}
-input,select{border:1px solid var(--line);background:#fff;border-radius:15px;padding:11px;color:var(--ink);min-width:0}
-canvas{width:100%;height:190px;background:#fff;border:1px solid var(--line);border-radius:22px}
-.toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,20px);background:#1e1b19;color:#fff;padding:11px 15px;border-radius:999px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;z-index:120;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.settings-row{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
-.toggle{width:48px;height:29px;border-radius:999px;background:#ddd0c7;padding:3px;transition:.2s}.toggle i{display:block;width:23px;height:23px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #0002}.toggle.on{background:var(--accent)}.toggle.on i{transform:translateX(19px)}
-@media(max-width:430px){.hero h1{font-size:33px}.quick{grid-template-columns:1fr}.grid2{gap:10px}.card{padding:16px}.program-card{min-width:87%}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(255,105,71,.25);outline-offset:2px}
+.app{max-width:820px;margin:auto;min-height:100vh;padding-bottom:112px}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:linear-gradient(var(--bg) 78%,rgba(245,239,229,0));
+  padding:calc(14px + env(safe-area-inset-top)) 16px 11px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brandword{font-weight:850;letter-spacing:-1.35px;font-size:31px}
+.brandword span{background:linear-gradient(105deg,var(--coral),var(--orange),var(--gold));-webkit-background-clip:text;color:transparent}
+.top-actions{display:flex;gap:8px}
+.iconbtn{width:44px;height:44px;border-radius:16px;border:1px solid var(--line);background:rgba(255,252,247,.9);box-shadow:var(--shadow2);display:grid;place-items:center;font-size:18px}
+main{padding:3px 14px 24px}
+.page{display:none;animation:pageIn .28s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,252,247,.97);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.click{transition:transform .18s ease,box-shadow .18s ease}
+.card.click:active{transform:scale(.985);box-shadow:0 10px 28px rgba(73,52,37,.07)}
+.kicker{text-transform:uppercase;letter-spacing:1.35px;font-size:11px;font-weight:800;color:var(--muted)}
+.title{font-size:31px;line-height:1;letter-spacing:-1.4px;margin:7px 0}
+.sectionTitle{font-size:27px;letter-spacing:-1px;margin:17px 3px 11px}
+.sub{color:var(--muted);font-size:14px;line-height:1.48}
+.tiny{color:var(--muted);font-size:12px;line-height:1.4}
+.stat{font-size:29px;font-weight:850;letter-spacing:-1px}
+.stat.small{font-size:22px}
+.row{display:flex;align-items:center;gap:10px}
+.space{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stack{display:grid;gap:12px}
+.primary,.accentBtn,.soft,.dangerBtn{
+  border:0;border-radius:17px;padding:14px 16px;font-weight:800;transition:transform .15s ease,filter .15s ease
+}
+.primary{background:var(--ink);color:white}
+.accentBtn{background:linear-gradient(110deg,var(--coral),var(--orange),var(--gold));color:white}
+.soft{background:#fff;border:1px solid var(--line)}
+.dangerBtn{background:#fff0ed;color:#a33e32;border:1px solid #f2d5cf}
+.primary:active,.accentBtn:active,.soft:active,.dangerBtn:active{transform:scale(.965)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border-radius:999px;background:#F4EBE3;font-size:11px;font-weight:800}
+.chip.hot{background:#FFF0E8;color:#A84D37}
+.chip.green{background:#E8F5EF;color:#287A57}
+.progress{height:10px;border-radius:999px;background:#EDE2D8;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--coral),var(--orange),var(--gold));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hero{min-height:286px;padding:22px}
+.blob{
+  position:absolute;width:320px;height:320px;right:-110px;top:-110px;
+  border-radius:43% 57% 61% 39% / 43% 44% 56% 57%;
+  background:radial-gradient(circle at 30% 25%,#FFD978 0 14%,#FF9B60 36%,#FF5F50 66%,#FF9CB5 100%);
+  opacity:.9;animation:blob 7s ease-in-out infinite alternate;filter:saturate(.92)
+}
+@keyframes blob{to{transform:translate(-17px,18px) rotate(13deg) scale(1.04)}}
+.hero h1{font-size:38px;line-height:.96;letter-spacing:-1.8px;margin:10px 0;max-width:70%}
+.hero .buttons{position:absolute;left:22px;bottom:22px;z-index:2}
+.greeting{margin-bottom:11px;padding:0 3px}
+.greeting strong{font-size:19px}
+.ring{--p:0;width:106px;height:106px;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--p)*1%),#EDE2D8 0);display:grid;place-items:center;position:relative;transition:.5s}
+.ring:after{content:"";width:78px;height:78px;border-radius:50%;background:var(--card);position:absolute}
+.ring b{z-index:1;font-size:16px}
+.dots{display:flex;gap:7px}.goalDot{height:11px;flex:1;border-radius:999px;background:#E9DED4}.goalDot.done{background:var(--orange);animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.13)}}
+.quickAction{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:13px;border-radius:20px;background:#fff;border:1px solid var(--line);margin-top:9px}
+.quickIcon{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#FFE1D2,#FFF6EE);display:grid;place-items:center;font-size:22px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:45;background:rgba(255,252,247,.92);backdrop-filter:blur(22px);border-top:1px solid var(--line)}
+.navInner{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:none;color:#8B8178;font-size:10px;padding:5px 1px;display:grid;place-items:center;gap:3px}
+.nav .ico{font-size:21px;transition:.2s}.nav button.active{color:var(--ink);font-weight:800}.nav button.active .ico{transform:translateY(-2px)}
+.programScroller{display:flex;gap:10px;overflow:auto;scroll-snap-type:x mandatory;padding:2px 2px 9px}.programScroller::-webkit-scrollbar{display:none}
+.programCard{min-width:77%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:27px;padding:18px;box-shadow:var(--shadow2)}
+.exerciseCard{display:grid;grid-template-columns:78px 1fr 25px;gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:23px;margin-top:10px;transition:.17s}
+.exerciseCard:active{transform:scale(.985)}
+.exerciseVisual{width:78px;height:78px;border-radius:20px;background:linear-gradient(145deg,#FFE1D3,#FFF9F4);display:grid;place-items:center;overflow:hidden}
+.exerciseVisual svg{width:70px;height:70px}
+.exerciseCard h4{margin:0 0 4px;font-size:16px}
+.muscles{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.sheetWrap{position:fixed;inset:0;z-index:70;background:rgba(24,20,17,.45);backdrop-filter:blur(8px);display:none;align-items:flex-end}
+.sheetWrap.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:820px;margin:auto;border-radius:32px 32px 0 0;padding:12px 15px calc(26px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(28%);opacity:.3}to{transform:none;opacity:1}}
+.handle{width:44px;height:5px;border-radius:999px;background:#D7CCC2;margin:2px auto 12px}
+.detailVisual{height:225px;border-radius:28px;background:linear-gradient(145deg,#FFE2D4,#FFF9F4);display:grid;place-items:center;overflow:hidden}
+.detailVisual svg{width:220px;height:190px}
+.infoRow{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.live{position:fixed;inset:0;z-index:65;background:var(--bg);display:none;overflow:auto;padding-bottom:30px}
+.live.open{display:block;animation:pageIn .22s ease}
+.liveHead{position:sticky;top:0;z-index:4;background:rgba(245,239,229,.94);backdrop-filter:blur(18px);padding:calc(14px + env(safe-area-inset-top)) 15px 10px}
+.sessionBar{height:7px;background:#E9DED4;border-radius:999px;overflow:hidden}.sessionBar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--orange),var(--gold));width:0;transition:.4s}
+.liveBody{padding:11px 15px}
+.liveVisual{height:235px;border-radius:30px;background:linear-gradient(145deg,#FFE1D2,#FFF9F3);display:grid;place-items:center;box-shadow:var(--shadow);overflow:hidden}
+.liveVisual svg{width:235px;height:200px}
+.setEditor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.editor{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;text-align:center}
+.editor .val{font-size:31px;font-weight:850}
+.roundBtn{width:36px;height:36px;border:0;border-radius:13px;background:#F2E8DF;font-weight:850}
+.setPills{display:flex;gap:8px;overflow:auto;padding:10px 0}.setPill{min-width:78px;padding:10px;border-radius:16px;border:1px solid var(--line);background:#fff;text-align:center;font-size:12px}.setPill.done{background:#E9F5EF;border-color:#C8E6D9;color:#217453}
+.timer{position:fixed;inset:0;z-index:90;background:rgba(245,239,229,.98);display:none;place-items:center;padding:20px}.timer.open{display:grid}
+.timerRing{--p:100;width:250px;height:250px;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--p)*1%),#E8DDD4 0);display:grid;place-items:center;position:relative}
+.timerRing:after{content:"";position:absolute;width:208px;height:208px;border-radius:50%;background:var(--bg)}
+.timerInner{z-index:2;text-align:center}.timerValue{font-size:59px;font-weight:850;letter-spacing:-2px}
+.toast{position:fixed;z-index:150;left:50%;bottom:118px;transform:translate(-50%,20px);opacity:0;background:#171614;color:#fff;border-radius:999px;padding:11px 15px;font-size:12px;font-weight:750;transition:.24s;pointer-events:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;z-index:140;pointer-events:none;overflow:hidden}.confetti i{position:absolute;width:10px;height:18px;border-radius:4px;animation:fall 1.2s ease-out forwards}
+@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:1}to{transform:translateY(100vh) rotate(520deg);opacity:0}}
+canvas{width:100%;height:210px;background:#fff;border:1px solid var(--line);border-radius:23px}
+.foodRow,.weightRow,.measureRow{padding:11px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px;min-width:0}
+textarea{width:100%;resize:vertical}
+.formRow{display:grid;grid-template-columns:1fr 95px 90px;gap:8px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.achievement{min-height:112px;border-radius:22px;background:#fff;border:1px solid var(--line);padding:13px 8px;text-align:center}.achievement.locked{opacity:.38;filter:grayscale(.8)}.achievement .emoji{font-size:31px}
+.level{font-size:65px;font-weight:900;letter-spacing:-4px}
+.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photoTile{aspect-ratio:3/4;border-radius:19px;background:#EFE5DC;overflow:hidden;position:relative}.photoTile img{width:100%;height:100%;object-fit:cover}.photoTile small{position:absolute;bottom:6px;left:6px;background:#0009;color:#fff;border-radius:9px;padding:4px 6px}
+.toggle{width:48px;height:29px;border-radius:999px;background:#DCCFC5;padding:3px;transition:.2s}.toggle i{display:block;width:23px;height:23px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 6px #0002}.toggle.on{background:var(--orange)}.toggle.on i{transform:translateX(19px)}
+.settingsRow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.logoPreview{width:110px;height:110px;border-radius:27px;object-fit:cover;box-shadow:var(--shadow2)}
+.splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .55s ease,visibility .55s}
+.splash.hide{opacity:0;visibility:hidden}
+.splash img{width:min(68vw,360px);border-radius:36px;animation:splashPop .75s cubic-bezier(.2,.9,.2,1)}
+@keyframes splashPop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+.onboard{position:fixed;inset:0;z-index:190;background:rgba(245,239,229,.98);display:none;overflow:auto;padding:calc(35px + env(safe-area-inset-top)) 18px 35px}
+.onboard.open{display:block}.onboardInner{max-width:650px;margin:auto}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:700}.choice.selected{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,122,53,.15)}
+.meter{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.meter i{height:9px;border-radius:999px;background:#E8DDD4}.meter i.on{background:var(--orange)}
+.crowdHeat{display:grid;grid-template-columns:52px repeat(4,1fr);gap:5px;align-items:center}.crowdCell{height:34px;border-radius:10px;background:#ECE1D8;display:grid;place-items:center;font-size:10px}.crowdCell.low{background:#DDF2E8}.crowdCell.mid{background:#FFF1D7}.crowdCell.high{background:#FFE0D9}
+@media(max-width:430px){
+  .hero h1{font-size:35px}.grid2{gap:10px}.card{padding:16px}.programCard{min-width:87%}.formRow{grid-template-columns:1fr 78px}.formRow input:nth-child(3){grid-column:1/-1}.badges{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
+<div class="splash" id="splash"><img src="brand-logo.png" alt="MyGym"></div>
+
+<div class="onboard" id="onboard">
+  <div class="onboardInner">
+    <img src="brand-logo.png" alt="MyGym" style="width:110px;border-radius:28px;box-shadow:var(--shadow2)">
+    <div class="kicker" style="margin-top:24px">Ta reprise commence maintenant</div>
+    <h1 class="title" style="font-size:40px">On fait simple.<br>On fait durable.</h1>
+    <p class="sub">MyGym est réglée pour viser 3 séances réussies par semaine, suivre tes charges, ton poids et tes repas sans te culpabiliser.</p>
+    <div class="card" style="margin-top:15px">
+      <div class="grid2">
+        <label><span class="tiny">Poids actuel</span><input id="obWeight" type="number" step="0.1" value="104" style="width:100%;margin-top:6px"></label>
+        <label><span class="tiny">Objectif</span><input id="obGoal" type="number" step="0.1" value="80" style="width:100%;margin-top:6px"></label>
+      </div>
+      <div style="margin-top:14px">
+        <div class="tiny">Objectif hebdomadaire</div>
+        <div class="choiceGrid" style="margin-top:7px">
+          <button class="choice" onclick="chooseWeekly(2,this)">2 séances</button>
+          <button class="choice selected" onclick="chooseWeekly(3,this)">3 séances</button>
+          <button class="choice" onclick="chooseWeekly(4,this)">4 séances</button>
+          <button class="choice" onclick="chooseWeekly(5,this)">5 séances</button>
+        </div>
+      </div>
+      <button class="accentBtn" style="width:100%;margin-top:15px" onclick="finishOnboarding()">COMMENCER MA REPRISE →</button>
+    </div>
+  </div>
+</div>
+
 <div class="app">
 <header class="topbar">
-  <div class="brand">MyGym<span class="accent">.</span></div>
-  <div class="row"><button class="icon-btn" onclick="openSettings()">⚙︎</button></div>
+  <div class="brandword">My<span>Gym</span></div>
+  <div class="top-actions">
+    <button class="iconbtn" onclick="openEmergency()" aria-label="Motivation">⚡</button>
+    <button class="iconbtn" onclick="openSettings()" aria-label="Réglages">⚙︎</button>
+  </div>
 </header>
 
 <main>
-<section class="page active" id="home">
-  <div class="home-stack">
-    <div class="card hero tap" onclick="goTraining()">
+<section id="home" class="page active">
+  <div class="greeting"><div class="tiny" id="todayLabel"></div><strong id="greeting">Bonjour Ekin.</strong></div>
+  <div class="stack">
+    <div class="card hero click" onclick="goWorkoutTab()">
       <div class="blob"></div>
-      <div class="kicker">Ta séance du jour</div>
+      <div class="kicker">Prochaine séance</div>
       <h1 id="homeWorkout">FULL BODY A.</h1>
       <div class="sub" id="homeWorkoutMeta">7 exercices · 45–55 min · machines</div>
-      <div class="row wrap" style="margin-top:24px" onclick="event.stopPropagation()">
-        <button class="primary" onclick="startSession('A',false)">COMMENCER</button>
-        <button class="soft" onclick="startSession('A',true)">⚡ EXPRESS</button>
-      </div>
-    </div>
-
-    <div class="quick">
-      <div class="card tap" onclick="switchTab('progress')">
-        <div class="row space">
-          <div><div class="kicker">Poids</div><div class="stat" id="homeWeight">104,0 kg</div><div class="tiny" id="homeWeightSub">Prochain palier 99,9 kg</div></div>
-          <div class="badge hot">↘ <span id="lostKg">0,0</span> kg</div>
-        </div>
-        <svg class="weight-spark" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none"></svg>
-      </div>
-      <div class="card tap" onclick="switchTab('motivation')">
-        <div class="kicker">Objectif semaine</div>
-        <div class="stat small" id="weeklyLabel">0 / 3 séances</div>
-        <div class="dots" style="margin:13px 0" id="weeklyDots"></div>
-        <div class="tiny" id="weeklyText">3 petites victoires. C'est tout.</div>
+      <div class="buttons row wrap" onclick="event.stopPropagation()">
+        <button class="primary" onclick="startRecommended(false)">COMMENCER</button>
+        <button class="soft" onclick="startRecommended(true)">⚡ 25 MIN</button>
       </div>
     </div>
 
     <div class="grid2">
-      <div class="card tap" onclick="switchTab('nutrition')">
-        <div class="kicker">Nutrition</div>
-        <div class="row space" style="margin-top:8px">
-          <div><div class="stat small"><span id="homeKcal">0</span></div><div class="tiny">/ <span id="homeKcalGoal">2100</span> kcal</div></div>
-          <div class="ring" id="kcalRing"><b id="kcalPct">0%</b></div>
-        </div>
+      <div class="card click" onclick="switchTab('progress')">
+        <div class="kicker">Poids</div><div class="stat" id="homeWeight">104,0 kg</div>
+        <div class="tiny" id="weightTrend">Première pesée</div>
+        <div class="progress" style="margin-top:11px"><i id="weightGoalBar"></i></div>
       </div>
-      <div class="card tap" onclick="openCrowd()">
-        <div class="kicker">On Air St-Brice</div>
-        <div style="font-size:33px;margin:10px 0">👥</div>
-        <div class="crowd-pill" id="crowdHome">Pas encore assez de données</div>
-        <div class="tiny" style="margin-top:8px">On apprend tes meilleurs créneaux.</div>
+      <div class="card click" onclick="switchTab('motivation')">
+        <div class="kicker">Semaine</div><div class="stat" id="weekLabel">0 / 3</div>
+        <div class="dots" id="weekDots" style="margin-top:12px"></div>
+        <div class="tiny" id="weekText" style="margin-top:8px">3 séances = semaine réussie.</div>
       </div>
     </div>
 
-    <div class="card tap" onclick="switchTab('motivation')">
-      <div class="row space">
-        <div>
-          <div class="kicker">Momentum</div>
-          <div class="stat small" id="streakHome">0 semaine</div>
-          <div class="tiny">de régularité</div>
+    <div class="grid2">
+      <div class="card click" onclick="switchTab('nutrition')">
+        <div class="kicker">Nutrition</div>
+        <div class="row space" style="margin-top:8px">
+          <div><div class="stat small" id="homeCalories">0</div><div class="tiny">/ <span id="homeCalGoal">2100</span> kcal</div></div>
+          <div class="ring" id="homeCalRing"><b id="homeCalPct">0%</b></div>
         </div>
-        <div style="font-size:47px">🔥</div>
       </div>
-      <div class="progress" style="margin-top:14px"><i id="momentumBar"></i></div>
+      <div class="card click" onclick="openCrowd()">
+        <div class="kicker">On Air St-Brice</div>
+        <div style="font-size:36px;margin:9px 0">👥</div>
+        <div class="chip hot" id="crowdSummary">On apprend tes créneaux</div>
+        <div class="tiny" style="margin-top:7px">Tes retours rendent l’estimation plus utile.</div>
+      </div>
+    </div>
+
+    <div class="card click" onclick="switchTab('motivation')">
+      <div class="row space">
+        <div><div class="kicker">Momentum</div><div class="stat small" id="momentumText">0 semaine</div><div class="tiny">de régularité</div></div>
+        <div style="font-size:48px">🔥</div>
+      </div>
+      <div class="progress" style="margin-top:13px"><i id="momentumBar"></i></div>
     </div>
 
     <div class="card">
-      <div class="kicker">Quand la motivation est à zéro</div>
-      <h3 style="margin:7px 0">La séance de 25 minutes compte.</h3>
-      <div class="sub">Le but n'est pas de faire parfait. Le but est de revenir.</div>
-      <button class="secondary" style="margin-top:13px" onclick="startSession('A',true)">J'AI LA FLEMME →</button>
+      <div class="kicker">Actions rapides</div>
+      <div class="quickAction click" onclick="openEmergency()"><div class="quickIcon">⚡</div><div><b>J’ai zéro motivation</b><div class="tiny">Lance une séance sauvée de 25 min.</div></div><span>›</span></div>
+      <div class="quickAction click" onclick="openQuickWeight()"><div class="quickIcon">⚖️</div><div><b>Ajouter mon poids</b><div class="tiny">10 secondes et c’est enregistré.</div></div><span>›</span></div>
+      <div class="quickAction click" onclick="switchTab('nutrition')"><div class="quickIcon">📷</div><div><b>Photographier mon repas</b><div class="tiny">Partage-le vers ChatGPT sans API payante.</div></div><span>›</span></div>
     </div>
   </div>
 </section>
 
-<section class="page" id="training">
-  <h2 class="section-title">Entraînement<span class="accent">.</span></h2>
-  <div class="program-scroll" id="programScroll"></div>
-  <div class="card" style="margin-top:8px">
+<section id="training" class="page">
+  <h2 class="sectionTitle">Entraînement.</h2>
+  <div class="programScroller" id="programScroller"></div>
+  <div class="card">
     <div class="row space">
-      <div><div class="kicker">Séance sélectionnée</div><h3 id="selectedTitle" style="margin:5px 0">FULL BODY A.</h3></div>
-      <div class="badge" id="selectedDuration">~50 min</div>
+      <div><div class="kicker">Programme</div><h3 id="programTitle" style="margin:5px 0">FULL BODY A.</h3><div class="sub">Reprise orientée machines · corps entier.</div></div>
+      <div class="chip" id="programDuration">~50 min</div>
     </div>
     <div id="exerciseList"></div>
     <div class="row wrap" style="margin-top:12px">
       <button class="primary" onclick="startSelected(false)">LANCER</button>
       <button class="soft" onclick="startSelected(true)">⚡ EXPRESS</button>
-      <button class="soft" onclick="setCrowdMode()">👥 SALLE BLINDÉE</button>
+      <button class="soft" onclick="toggleCrowdMode()">👥 SALLE BLINDÉE</button>
     </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="kicker">Dernières séances</div>
+    <div id="recentSessions"></div>
   </div>
 </section>
 
-<section class="page" id="nutrition">
-  <h2 class="section-title">Nutrition<span class="accent">.</span></h2>
+<section id="nutrition" class="page">
+  <h2 class="sectionTitle">Nutrition.</h2>
   <div class="card">
     <div class="row space">
-      <div><div class="kicker">Aujourd'hui</div><div class="stat"><span id="nutKcal">0</span> kcal</div><div class="tiny">Objectif <span id="nutGoal">2100</span></div></div>
-      <div class="ring" id="nutRing"><b id="nutPct">0%</b></div>
+      <div><div class="kicker">Aujourd’hui</div><div class="stat"><span id="nutritionCalories">0</span> kcal</div><div class="tiny">Objectif <span id="nutritionGoal">2100</span> · protéines <span id="proteinToday">0</span>/<span id="proteinGoalLabel">160</span> g</div></div>
+      <div class="ring" id="nutritionRing"><b id="nutritionPct">0%</b></div>
     </div>
-    <div class="progress" style="margin-top:15px"><i id="nutBar"></i></div>
+    <div class="progress" style="margin-top:14px"><i id="nutritionBar"></i></div>
   </div>
 
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Ajouter rapidement</div>
-    <div class="row" style="margin-top:10px">
-      <input id="foodName" placeholder="Repas / aliment" style="flex:1">
-      <input id="foodKcal" type="number" inputmode="numeric" placeholder="kcal" style="width:88px">
+    <div class="kicker">Ajouter un repas</div>
+    <div class="formRow" style="margin-top:9px">
+      <input id="foodName" placeholder="Repas / aliment">
+      <input id="foodKcal" type="number" inputmode="numeric" placeholder="kcal">
+      <input id="foodProtein" type="number" inputmode="numeric" placeholder="prot. g">
     </div>
     <div class="row wrap" style="margin-top:9px">
-      <button class="secondary" onclick="addFood()">AJOUTER</button>
-      <button class="soft" onclick="document.getElementById('mealPhoto').click()">📷 PHOTO</button>
-      <button class="soft" onclick="copyMealPrompt()">COPIER PROMPT</button>
+      <button class="accentBtn" onclick="addFood()">AJOUTER</button>
+      <button class="soft" onclick="document.getElementById('mealPhotoInput').click()">📷 PHOTO</button>
+      <button class="soft" onclick="copyYesterday()">COPIER HIER</button>
     </div>
     <div id="foodList"></div>
   </div>
 
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Photo repas · 0 €</div>
-    <h3 style="margin:7px 0">Utilise ton ChatGPT Plus, sans API payante.</h3>
-    <div class="sub">Choisis une photo ici, puis ouvre ChatGPT et colle le prompt préparé. Tu reportes ensuite le total dans MyGym.</div>
-    <img id="mealPreview" alt="" style="display:none;width:100%;border-radius:22px;margin-top:12px">
+    <div class="kicker">Photo → ChatGPT · 0 €</div>
+    <h3 style="margin:7px 0">Pas d’API payante.</h3>
+    <div class="sub">Choisis une photo, puis utilise le partage iPhone. Sélectionne ChatGPT dans la feuille de partage et colle le prompt si besoin.</div>
+    <img id="mealPreview" alt="" style="display:none;width:100%;border-radius:23px;margin-top:11px">
+    <div class="row wrap" id="mealShareActions" style="margin-top:10px;display:none">
+      <button class="accentBtn" onclick="shareMeal()">PARTAGER VERS CHATGPT</button>
+      <button class="soft" onclick="copyMealPrompt()">COPIER LE PROMPT</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="kicker">Repas favoris</div>
+    <div id="favoriteMeals"></div>
   </div>
 </section>
 
-<section class="page" id="progress">
-  <h2 class="section-title">Progression<span class="accent">.</span></h2>
+<section id="progress" class="page">
+  <h2 class="sectionTitle">Progression.</h2>
   <div class="card">
     <div class="grid3">
       <div><div class="kicker">Départ</div><div class="stat small">104</div><div class="tiny">kg</div></div>
-      <div><div class="kicker">Actuel</div><div class="stat small" id="progCurrent">104</div><div class="tiny">kg</div></div>
-      <div><div class="kicker">Objectif</div><div class="stat small" id="progGoal">80</div><div class="tiny">kg</div></div>
+      <div><div class="kicker">Actuel</div><div class="stat small" id="progressCurrent">104</div><div class="tiny">kg</div></div>
+      <div><div class="kicker">Objectif</div><div class="stat small" id="progressGoal">80</div><div class="tiny">kg</div></div>
     </div>
-    <canvas id="weightChart" width="700" height="230" style="margin-top:15px"></canvas>
+    <canvas id="weightChart" width="700" height="240" style="margin-top:14px"></canvas>
     <div class="row" style="margin-top:10px">
       <input id="weightInput" type="number" inputmode="decimal" step="0.1" placeholder="Poids du jour" style="flex:1">
-      <button class="secondary" onclick="addWeight()">AJOUTER</button>
+      <button class="accentBtn" onclick="addWeight()">AJOUTER</button>
     </div>
+    <div class="tiny" id="rollingAverage" style="margin-top:8px"></div>
   </div>
 
   <div class="card" style="margin-top:12px">
@@ -239,327 +345,631 @@ canvas{width:100%;height:190px;background:#fff;border:1px solid var(--line);bord
   </div>
 
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Historique</div>
-    <div id="weightHistory"></div>
-  </div>
-</section>
-
-<section class="page" id="motivation">
-  <h2 class="section-title">Motivation<span class="accent">.</span></h2>
-  <div class="card motivation-hero">
-    <div class="kicker">Momentum</div>
-    <div class="streak" id="streakBig">0</div>
-    <div style="font-weight:900">semaine(s) validée(s) d'affilée</div>
-    <div class="sub" style="margin-top:8px">Une semaine réussie = 3 séances. La 4e est un bonus, jamais une obligation.</div>
+    <div class="row space"><div><div class="kicker">Mensurations</div><div class="sub">Facultatif, mais utile quand la balance bouge peu.</div></div><button class="soft" onclick="openMeasurements()">+ AJOUTER</button></div>
+    <div id="measurementSummary"></div>
   </div>
 
   <div class="card" style="margin-top:12px">
-    <div class="row space"><div><div class="kicker">Objectif hebdo</div><div class="stat small" id="motWeek">0 / 3</div></div><div style="font-size:38px">🎯</div></div>
-    <div class="dots" style="margin-top:14px" id="motDots"></div>
+    <div class="row space"><div><div class="kicker">Photos progression</div><div class="sub">Face · profil · dos. Stockées sur ton appareil.</div></div><button class="soft" onclick="document.getElementById('progressPhotoInput').click()">📷</button></div>
+    <div class="photoGrid" id="photoGrid" style="margin-top:11px"></div>
   </div>
 
-  <h3 class="section-title" style="font-size:22px">Badges</h3>
+  <div class="card" style="margin-top:12px"><div class="kicker">Historique du poids</div><div id="weightHistory"></div></div>
+</section>
+
+<section id="motivation" class="page">
+  <h2 class="sectionTitle">Motivation.</h2>
+  <div class="card" style="text-align:center;padding:26px 18px">
+    <div class="kicker">Niveau MyGym</div>
+    <div class="level" id="levelNumber">1</div>
+    <div style="font-weight:800" id="levelName">REPRISE.</div>
+    <div class="sub" id="xpLabel" style="margin-top:6px">0 XP</div>
+    <div class="progress" style="margin-top:13px"><i id="xpBar"></i></div>
+  </div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><div class="kicker">Streak</div><div class="stat" id="streakBig">0</div><div class="tiny">semaine(s) validée(s)</div></div>
+    <div class="card"><div class="kicker">Séances total</div><div class="stat" id="totalSessions">0</div><div class="tiny">depuis la reprise</div></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="kicker">Ton objectif cette semaine</div><div class="stat small" id="motWeekLabel">0 / 3</div>
+    <div class="dots" id="motWeekDots" style="margin-top:12px"></div>
+    <button class="accentBtn" style="width:100%;margin-top:14px" onclick="openEmergency()">J’AI BESOIN D’UN COUP DE BOOST ⚡</button>
+  </div>
+
+  <h3 class="sectionTitle" style="font-size:22px">Badges</h3>
   <div class="badges" id="badges"></div>
 
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Rappel utile</div>
-    <h3 style="margin:7px 0" id="motQuote">Tu n'as pas besoin d'être motivé pendant 1 h.</h3>
-    <div class="sub">Juste assez longtemps pour mettre tes chaussures et partir.</div>
+    <div class="kicker">Prochain accomplissement</div>
+    <h3 id="nextAchievement" style="margin:7px 0">Première séance.</h3>
+    <div class="sub" id="nextAchievementText">Demain peut être le jour 1.</div>
   </div>
 </section>
 </main>
 
-<nav class="nav"><div class="nav-inner">
-<button class="active" data-page="home" onclick="switchTab('home')"><span class="ico">⌂</span>Accueil</button>
-<button data-page="training" onclick="switchTab('training')"><span class="ico">◫</span>Séance</button>
-<button data-page="nutrition" onclick="switchTab('nutrition')"><span class="ico">◉</span>Nutrition</button>
-<button data-page="progress" onclick="switchTab('progress')"><span class="ico">↗</span>Progrès</button>
-<button data-page="motivation" onclick="switchTab('motivation')"><span class="ico">✦</span>Motivation</button>
+<nav class="nav"><div class="navInner">
+  <button class="active" data-page="home" onclick="switchTab('home')"><span class="ico">⌂</span>Accueil</button>
+  <button data-page="training" onclick="switchTab('training')"><span class="ico">◫</span>Séance</button>
+  <button data-page="nutrition" onclick="switchTab('nutrition')"><span class="ico">◉</span>Nutrition</button>
+  <button data-page="progress" onclick="switchTab('progress')"><span class="ico">↗</span>Progrès</button>
+  <button data-page="motivation" onclick="switchTab('motivation')"><span class="ico">✦</span>Motivation</button>
 </div></nav>
 </div>
 
-<input hidden id="mealPhoto" type="file" accept="image/*" capture="environment">
+<input hidden id="mealPhotoInput" type="file" accept="image/*" capture="environment">
+<input hidden id="progressPhotoInput" type="file" accept="image/*" capture="user">
 
-<div class="sheet-wrap" id="exerciseSheet"><div class="sheet">
-  <div class="handle"></div><div id="exerciseSheetContent"></div>
-</div></div>
+<!-- exercise details -->
+<div class="sheetWrap" id="exerciseSheet"><div class="sheet"><div class="handle"></div><div id="exerciseSheetContent"></div></div></div>
 
-<div class="sheet-wrap" id="settingsSheet"><div class="sheet">
+<!-- settings -->
+<div class="sheetWrap" id="settingsSheet"><div class="sheet">
   <div class="handle"></div>
-  <div class="row space"><h2 style="margin:0">Réglages<span class="accent">.</span></h2><button class="icon-btn" onclick="closeSheet('settingsSheet')">✕</button></div>
+  <div class="row space"><div><div class="kicker">MyGym</div><h2 style="margin:4px 0">Réglages.</h2></div><button class="iconbtn" onclick="closeSheet('settingsSheet')">✕</button></div>
   <div class="card" style="margin-top:12px">
-    <div class="settings-row"><div><b>Poids objectif</b><div class="tiny">Ton objectif final</div></div><input id="goalWeightInput" type="number" step="0.1" style="width:82px"></div>
-    <div class="settings-row"><div><b>Calories / jour</b><div class="tiny">Modifiable à tout moment</div></div><input id="kcalGoalInput" type="number" style="width:92px"></div>
-    <div class="settings-row"><div><b>Objectif séances</b><div class="tiny">3 recommandé pour ta reprise</div></div><input id="weeklyGoalInput" type="number" min="1" max="7" style="width:70px"></div>
-    <button class="primary" style="margin-top:14px;width:100%" onclick="saveSettings()">ENREGISTRER</button>
+    <div class="row"><img src="brand-logo.png" class="logoPreview"><div><b>MyGym</b><div class="tiny">Application personnelle d’Ekin.</div><div class="chip green" style="margin-top:7px">0 € supplémentaire</div></div></div>
   </div>
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Notifications & vibrations</div>
-    <div class="settings-row"><div><b>Notifications</b><div class="tiny" id="notifStatus">Non activées</div></div><button class="soft" onclick="enableNotifications()">ACTIVER</button></div>
-    <div class="settings-row"><div><b>Vibration / haptique</b><div class="tiny">Utilisée si ton navigateur l'autorise</div></div><div id="hapticToggle" class="toggle on" onclick="toggleHaptics()"><i></i></div></div>
-    <div class="tiny" style="margin-top:9px">Les rappels fiables quand MyGym est fermé dépendent des capacités iOS/web push. La V2 reste sans serveur payant.</div>
+    <div class="kicker">Objectifs</div>
+    <div class="settingsRow"><div><b>Poids objectif</b></div><input id="settingsGoalWeight" type="number" step="0.1" style="width:85px"></div>
+    <div class="settingsRow"><div><b>Calories / jour</b></div><input id="settingsCalGoal" type="number" style="width:95px"></div>
+    <div class="settingsRow"><div><b>Protéines / jour</b></div><input id="settingsProteinGoal" type="number" style="width:90px"></div>
+    <div class="settingsRow"><div><b>Séances / semaine</b></div><input id="settingsWeeklyGoal" type="number" min="1" max="7" style="width:70px"></div>
+    <button class="primary" style="width:100%;margin-top:13px" onclick="saveSettings()">ENREGISTRER</button>
   </div>
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Rappels dans MyGym</div>
-    <div class="settings-row"><div><b>Jour de pesée</b></div><select id="weighDay"><option value="1">Lundi</option><option value="3">Mercredi</option><option value="5">Vendredi</option><option value="0">Dimanche</option></select></div>
-    <div class="settings-row"><div><b>Heure préférée salle</b></div><input id="gymTime" type="time" value="15:00"></div>
+    <div class="kicker">Rappels & haptique</div>
+    <div class="settingsRow"><div><b>Notifications web</b><div class="tiny" id="notifStatus">Non activées</div></div><button class="soft" onclick="enableNotifications()">ACTIVER</button></div>
+    <div class="settingsRow"><div><b>Vibration / haptique</b><div class="tiny">Si iOS / navigateur l’autorise.</div></div><div class="toggle" id="hapticToggle" onclick="toggleHaptics()"><i></i></div></div>
+    <div class="settingsRow"><div><b>Son fin de repos</b></div><div class="toggle" id="soundToggle" onclick="toggleSound()"><i></i></div></div>
+    <div class="settingsRow"><div><b>Heure salle préférée</b></div><input id="settingsGymTime" type="time" value="15:00"></div>
+    <div class="settingsRow"><div><b>Jour de pesée</b></div><select id="settingsWeighDay"><option value="1">Lundi</option><option value="3">Mercredi</option><option value="5">Vendredi</option><option value="0">Dimanche</option></select></div>
+    <button class="accentBtn" style="width:100%;margin-top:13px" onclick="downloadCalendarReminders()">AJOUTER LES RAPPELS AU CALENDRIER IPHONE</button>
+    <div class="tiny" style="margin-top:8px">Le calendrier iPhone est la solution gratuite la plus fiable pour des rappels lorsque la PWA est complètement fermée.</div>
   </div>
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Sauvegarde</div>
-    <div class="sub">Tes données restent localement sur ton appareil. Exporte une sauvegarde de temps en temps.</div>
-    <div class="row wrap" style="margin-top:11px"><button class="soft" onclick="exportData()">EXPORTER</button><label class="soft">IMPORTER<input hidden type="file" accept=".json" onchange="importData(event)"></label></div>
+    <div class="kicker">Données</div>
+    <div class="sub">L’historique est local. Fais une sauvegarde JSON régulièrement.</div>
+    <div class="row wrap" style="margin-top:10px"><button class="soft" onclick="exportData()">EXPORTER</button><label class="soft">IMPORTER<input hidden type="file" accept=".json" onchange="importData(event)"></label><button class="dangerBtn" onclick="resetData()">RÉINITIALISER</button></div>
   </div>
 </div></div>
 
-<div class="sheet-wrap" id="crowdSheet"><div class="sheet">
+<!-- crowd -->
+<div class="sheetWrap" id="crowdSheet"><div class="sheet">
   <div class="handle"></div>
-  <div class="row space"><div><div class="kicker">Ta salle</div><h2 style="margin:4px 0">On Air Saint-Brice</h2></div><button class="icon-btn" onclick="closeSheet('crowdSheet')">✕</button></div>
+  <div class="row space"><div><div class="kicker">Ta salle</div><h2 style="margin:4px 0">On Air Saint-Brice.</h2></div><button class="iconbtn" onclick="closeSheet('crowdSheet')">✕</button></div>
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Avant d'y aller</div>
-    <h3>Quel est ton ressenti / ce que tu vois ?</h3>
-    <div class="row wrap"><button class="soft" onclick="setCrowd('calme')">🙂 Calme</button><button class="soft" onclick="setCrowd('normale')">👥 Normale</button><button class="soft" onclick="setCrowd('blindée')">😭 Blindée</button></div>
+    <div class="kicker">Comment est la salle maintenant ?</div>
+    <div class="row wrap" style="margin-top:10px"><button class="soft" onclick="logCrowd('calme')">🙂 Calme</button><button class="soft" onclick="logCrowd('normale')">👥 Normale</button><button class="soft" onclick="logCrowd('blindée')">😭 Blindée</button></div>
   </div>
-  <div class="card" style="margin-top:12px"><div class="kicker">Historique personnel</div><div id="crowdHistory"></div></div>
+  <div class="card" style="margin-top:12px"><div class="kicker">Tes créneaux appris</div><div class="crowdHeat" id="crowdHeat" style="margin-top:12px"></div><div class="tiny" style="margin-top:9px">Plus tu notes l’affluence, plus cette carte devient personnelle.</div></div>
+  <div class="card" style="margin-top:12px"><div class="kicker">Historique</div><div id="crowdHistory"></div></div>
 </div></div>
 
-<div class="live" id="liveSession">
-  <div class="live-head">
-    <div class="row space">
-      <div><div class="kicker" id="liveKicker">Séance en cours</div><b id="liveName">FULL BODY A.</b></div>
-      <button class="icon-btn" onclick="confirmExitSession()">✕</button>
-    </div>
-    <div class="session-prog" style="margin-top:10px"><i id="sessionProgress"></i></div>
-  </div>
-  <div class="live-body">
-    <div class="row space"><div class="badge" id="liveIndex">1 / 7</div><div class="badge" id="liveElapsed">00:00</div></div>
-    <div class="live-art" id="liveArt" style="margin-top:12px">🏋️</div>
-    <div class="row space" style="margin-top:16px">
-      <div><div class="kicker">Exercice actuel</div><h2 id="liveExercise" style="margin:4px 0"></h2><div class="sub" id="liveTarget"></div></div>
-      <button class="soft" onclick="openCurrentExercise()">DÉTAILS</button>
-    </div>
-    <div class="sets-list" id="liveSets"></div>
-    <div class="set-editor">
-      <div class="editor"><div class="kicker">Charge</div><div class="row" style="justify-content:center;margin-top:6px"><button class="round-btn" onclick="adjustLoad(-2.5)">−</button><div class="value" id="liveLoad">0</div><button class="round-btn" onclick="adjustLoad(2.5)">+</button></div><div class="tiny">kg</div></div>
-      <div class="editor"><div class="kicker">Répétitions</div><div class="row" style="justify-content:center;margin-top:6px"><button class="round-btn" onclick="adjustReps(-1)">−</button><div class="value" id="liveReps">10</div><button class="round-btn" onclick="adjustReps(1)">+</button></div><div class="tiny">reps</div></div>
-    </div>
-    <button class="secondary" style="width:100%;margin-top:12px;padding:17px" onclick="validateSet()">VALIDER LA SÉRIE ✓</button>
-    <div class="row wrap" style="margin-top:10px">
-      <button class="soft" onclick="occupiedMachine()">👥 MACHINE OCCUPÉE</button>
-      <button class="soft" onclick="nextExercise()">PASSER →</button>
-    </div>
-    <div class="card" style="margin-top:13px">
-      <div class="kicker">Pendant la séance</div>
-      <div class="grid3" style="margin-top:9px">
-        <div><div class="stat small" id="liveSetsCount">0</div><div class="tiny">séries</div></div>
-        <div><div class="stat small" id="liveVolume">0</div><div class="tiny">kg volume</div></div>
-        <div><div class="stat small" id="liveDone">0%</div><div class="tiny">terminé</div></div>
-      </div>
-    </div>
-    <button class="primary" style="width:100%;margin-top:15px" onclick="finishSession()">TERMINER LA SÉANCE</button>
-  </div>
-</div>
-
-<div class="timer-screen" id="timerScreen">
-  <div style="text-align:center">
-    <div class="kicker">Récupération</div>
-    <div class="timer-ring" id="timerRing" style="margin:16px auto">
-      <div class="timer-content"><div class="timer-value" id="timerValue">01:30</div><div class="tiny">Prochaine série</div></div>
-    </div>
-    <h3 id="timerNext" style="margin:0 0 5px">Même exercice</h3>
-    <div class="sub" id="timerHint"></div>
-    <div class="row" style="justify-content:center;margin-top:18px"><button class="soft" onclick="adjustTimer(-15)">−15 s</button><button class="secondary" onclick="skipTimer()">PASSER</button><button class="soft" onclick="adjustTimer(15)">+15 s</button></div>
-  </div>
-</div>
-
-<div class="sheet-wrap" id="finishSheet"><div class="sheet">
+<!-- emergency motivation -->
+<div class="sheetWrap" id="emergencySheet"><div class="sheet">
   <div class="handle"></div>
   <div style="text-align:center;padding:8px 8px 16px">
-    <div style="font-size:62px">🔥</div>
-    <h1 style="font-size:34px;margin:4px 0">SÉANCE TERMINÉE.</h1>
-    <div class="sub">Tu viens de faire exactement ce qu'il fallait : revenir.</div>
+    <div style="font-size:58px">⚡</div>
+    <div class="kicker">Mode anti-flemme</div>
+    <h1 style="font-size:35px;letter-spacing:-1.4px;margin:7px 0">Tu n’as pas besoin d’aimer y aller.</h1>
+    <div class="sub">Tu dois juste faire les 10 premières minutes. Ensuite tu décides.</div>
   </div>
-  <div class="card"><div class="grid3"><div><div class="stat small" id="sumMin">0</div><div class="tiny">minutes</div></div><div><div class="stat small" id="sumSets">0</div><div class="tiny">séries</div></div><div><div class="stat small" id="sumVolume">0</div><div class="tiny">kg volume</div></div></div></div>
-  <div class="card" style="margin-top:12px"><div class="kicker">Comment c'était ?</div><div class="row wrap" style="margin-top:10px"><button class="soft" onclick="setFeeling('dur')">😮‍💨 Difficile</button><button class="soft" onclick="setFeeling('bien')">🙂 Bien</button><button class="soft" onclick="setFeeling('top')">🔥 Incroyable</button></div></div>
-  <div class="card" style="margin-top:12px"><div class="kicker">Affluence</div><div class="row wrap" style="margin-top:10px"><button class="soft" onclick="setFinishCrowd('calme')">🙂 Calme</button><button class="soft" onclick="setFinishCrowd('normale')">👥 Normale</button><button class="soft" onclick="setFinishCrowd('blindée')">😭 Blindée</button></div></div>
-  <button class="primary" style="width:100%;margin-top:14px" onclick="saveFinishedSession()">ENREGISTRER ET FERMER</button>
+  <div class="card">
+    <div class="kicker">Mission</div>
+    <h3 style="margin:7px 0">25 minutes · 4 machines.</h3>
+    <div class="sub">Presse · Chest press · Lat pulldown · Rowing. Si tu veux rentrer après : semaine quand même mieux qu’avant.</div>
+    <button class="accentBtn" style="width:100%;margin-top:13px" onclick="closeSheet('emergencySheet');startRecommended(true)">JE PARS À LA SALLE →</button>
+  </div>
+  <button class="soft" style="width:100%;margin-top:10px" onclick="closeSheet('emergencySheet')">PAS MAINTENANT</button>
 </div></div>
 
-<div class="toast" id="toast"></div>
-<div class="confetti" id="confetti"></div>
+<!-- quick weight -->
+<div class="sheetWrap" id="quickWeightSheet"><div class="sheet">
+  <div class="handle"></div><div class="row space"><h2 style="margin:0">Poids du jour.</h2><button class="iconbtn" onclick="closeSheet('quickWeightSheet')">✕</button></div>
+  <div class="card" style="margin-top:12px"><input id="quickWeightInput" type="number" step="0.1" inputmode="decimal" placeholder="104,0 kg" style="width:100%;font-size:30px;text-align:center"><button class="accentBtn" style="width:100%;margin-top:10px" onclick="addQuickWeight()">ENREGISTRER</button></div>
+</div></div>
+
+<!-- measurements -->
+<div class="sheetWrap" id="measurementSheet"><div class="sheet">
+  <div class="handle"></div><div class="row space"><h2 style="margin:0">Mensurations.</h2><button class="iconbtn" onclick="closeSheet('measurementSheet')">✕</button></div>
+  <div class="card" style="margin-top:12px">
+    <div class="grid2">
+      <label><span class="tiny">Tour de taille</span><input id="mWaist" type="number" step="0.1" placeholder="cm" style="width:100%;margin-top:5px"></label>
+      <label><span class="tiny">Poitrine</span><input id="mChest" type="number" step="0.1" placeholder="cm" style="width:100%;margin-top:5px"></label>
+      <label><span class="tiny">Bras</span><input id="mArm" type="number" step="0.1" placeholder="cm" style="width:100%;margin-top:5px"></label>
+      <label><span class="tiny">Cuisse</span><input id="mThigh" type="number" step="0.1" placeholder="cm" style="width:100%;margin-top:5px"></label>
+    </div>
+    <button class="accentBtn" style="width:100%;margin-top:12px" onclick="saveMeasurements()">ENREGISTRER</button>
+  </div>
+</div></div>
+
+<!-- live session -->
+<div class="live" id="liveSession">
+  <div class="liveHead">
+    <div class="row space"><div><div class="kicker">Séance en cours</div><b id="liveSessionName">FULL BODY A.</b></div><button class="iconbtn" onclick="confirmExit()">✕</button></div>
+    <div class="sessionBar" style="margin-top:10px"><i id="sessionProgress"></i></div>
+  </div>
+  <div class="liveBody">
+    <div class="row space"><div class="chip" id="liveExerciseIndex">1 / 7</div><div class="chip" id="liveElapsed">00:00</div></div>
+    <div class="liveVisual" id="liveVisual" style="margin-top:11px"></div>
+    <div class="row space" style="margin-top:15px">
+      <div><div class="kicker">Exercice actuel</div><h2 id="liveExerciseName" style="margin:4px 0"></h2><div class="sub" id="liveExerciseTarget"></div></div>
+      <button class="soft" onclick="openCurrentExercise()">DÉTAILS</button>
+    </div>
+    <div class="setPills" id="liveSetPills"></div>
+    <div class="setEditor">
+      <div class="editor"><div class="kicker">Charge</div><div class="row" style="justify-content:center;margin-top:5px"><button class="roundBtn" onclick="changeLoad(-2.5)">−</button><div class="val" id="liveLoad">0</div><button class="roundBtn" onclick="changeLoad(2.5)">+</button></div><div class="tiny">kg</div></div>
+      <div class="editor"><div class="kicker">Répétitions</div><div class="row" style="justify-content:center;margin-top:5px"><button class="roundBtn" onclick="changeReps(-1)">−</button><div class="val" id="liveReps">10</div><button class="roundBtn" onclick="changeReps(1)">+</button></div><div class="tiny">reps</div></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="row space"><div><div class="kicker">Effort</div><div class="tiny">RPE approximatif</div></div><select id="liveRpe"><option value="6">6 · facile</option><option value="7" selected>7 · bien</option><option value="8">8 · difficile</option><option value="9">9 · très dur</option><option value="10">10 · max</option></select></div>
+    </div>
+    <button class="accentBtn" style="width:100%;margin-top:11px;padding:17px" onclick="validateSet()">VALIDER LA SÉRIE ✓</button>
+    <div class="row wrap" style="margin-top:9px"><button class="soft" onclick="machineOccupied()">👥 MACHINE OCCUPÉE</button><button class="soft" onclick="moveExerciseToEnd()">À LA FIN</button><button class="soft" onclick="nextExercise()">SUIVANT →</button></div>
+    <div class="card" style="margin-top:12px">
+      <div class="kicker">Live</div>
+      <div class="grid3" style="margin-top:8px"><div><div class="stat small" id="liveSetsDone">0</div><div class="tiny">séries</div></div><div><div class="stat small" id="liveVolume">0</div><div class="tiny">kg volume</div></div><div><div class="stat small" id="livePercent">0%</div><div class="tiny">terminé</div></div></div>
+    </div>
+    <button class="primary" style="width:100%;margin-top:14px" onclick="finishWorkout()">TERMINER LA SÉANCE</button>
+  </div>
+</div>
+
+<!-- rest timer -->
+<div class="timer" id="timerScreen">
+  <div style="text-align:center">
+    <div class="kicker">Récupération</div>
+    <div class="timerRing" id="timerRing" style="margin:16px auto"><div class="timerInner"><div class="timerValue" id="timerValue">01:30</div><div class="tiny">respire · hydrate-toi</div></div></div>
+    <h3 id="timerNext" style="margin:0 0 5px">Même exercice</h3><div class="sub" id="timerTip">Prépare ta prochaine série.</div>
+    <div class="row" style="justify-content:center;margin-top:17px"><button class="soft" onclick="adjustTimer(-15)">−15 s</button><button class="accentBtn" onclick="skipTimer()">PASSER</button><button class="soft" onclick="adjustTimer(15)">+15 s</button></div>
+  </div>
+</div>
+
+<!-- finish -->
+<div class="sheetWrap" id="finishSheet"><div class="sheet">
+  <div class="handle"></div>
+  <div style="text-align:center;padding:8px 8px 15px"><div style="font-size:62px">🔥</div><h1 style="font-size:34px;margin:4px 0">SÉANCE TERMINÉE.</h1><div class="sub" id="finishMessage">Le plus important aujourd’hui : tu es venu.</div></div>
+  <div class="card"><div class="grid3"><div><div class="stat small" id="finishMinutes">0</div><div class="tiny">min</div></div><div><div class="stat small" id="finishSets">0</div><div class="tiny">séries</div></div><div><div class="stat small" id="finishVolume">0</div><div class="tiny">kg volume</div></div></div></div>
+  <div class="card" style="margin-top:11px"><div class="kicker">Comment c’était ?</div><div class="row wrap" style="margin-top:9px"><button class="soft" onclick="finishFeeling('dur')">😮‍💨 Difficile</button><button class="soft" onclick="finishFeeling('bien')">🙂 Bien</button><button class="soft" onclick="finishFeeling('top')">🔥 Incroyable</button></div></div>
+  <div class="card" style="margin-top:11px"><div class="kicker">Affluence</div><div class="row wrap" style="margin-top:9px"><button class="soft" onclick="finishCrowd('calme')">🙂 Calme</button><button class="soft" onclick="finishCrowd('normale')">👥 Normale</button><button class="soft" onclick="finishCrowd('blindée')">😭 Blindée</button></div></div>
+  <button class="primary" style="width:100%;margin-top:13px" onclick="saveWorkout()">ENREGISTRER</button>
+</div></div>
+
+<div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
 
 <script>
-const EX={
- legpress:{name:"Presse à cuisses",icon:"🦵",muscles:["Quadriceps","Fessiers"],tips:["Pieds stables et genoux dans l'axe.","Ne décolle pas le bassin du dossier.","Garde 1 à 3 répétitions en réserve à la reprise."],alternatives:["Hack squat","Leg extension"]},
- chest:{name:"Chest press",icon:"🏋️",muscles:["Pectoraux","Triceps"],tips:["Omoplates contre le dossier.","Poignets neutres.","Contrôle le retour de la charge."],alternatives:["Développé incliné machine","Pec deck"]},
- lat:{name:"Lat pulldown",icon:"⬇️",muscles:["Grand dorsal","Biceps"],tips:["Tire vers le haut de la poitrine.","Évite de te balancer.","Pense à descendre les coudes."],alternatives:["Tirage vertical prise neutre","Rowing assis"]},
- legcurl:{name:"Leg curl",icon:"🦿",muscles:["Ischio-jambiers"],tips:["Contrôle le mouvement.","Ne cambre pas excessivement.","Marque une courte contraction."],alternatives:["Leg curl assis","Leg curl allongé"]},
- lateral:{name:"Élévations latérales",icon:"🪽",muscles:["Épaules"],tips:["Charge légère à modérée.","Monte les coudes sans hausser les épaules.","Mouvement contrôlé."],alternatives:["Machine deltoïdes","Shoulder press légère"]},
- curl:{name:"Curl biceps machine",icon:"💪",muscles:["Biceps"],tips:["Coudes fixes.","Évite l'élan.","Contrôle la descente."],alternatives:["Curl poulie","Curl machine"]},
- crunch:{name:"Crunch machine",icon:"◒",muscles:["Abdominaux"],tips:["Enroule le tronc plutôt que tirer avec les bras.","Respire sur la contraction."],alternatives:["Gainage","Crunch poulie"]},
- hack:{name:"Hack squat / Presse",icon:"🦵",muscles:["Quadriceps","Fessiers"],tips:["Amplitude confortable.","Genoux dans l'axe des pieds."],alternatives:["Presse à cuisses"]},
- row:{name:"Rowing assis machine",icon:"↔️",muscles:["Dos","Biceps"],tips:["Poitrine stable.","Tire les coudes vers l'arrière.","Évite de hausser les épaules."],alternatives:["Rowing poulie"]},
- incline:{name:"Développé incliné machine",icon:"↗️",muscles:["Pectoraux","Triceps","Épaules"],tips:["Dossier bien réglé.","Contrôle la descente."],alternatives:["Chest press"]},
- hip:{name:"Hip thrust machine",icon:"⬆️",muscles:["Fessiers","Ischio-jambiers"],tips:["Rentre légèrement le menton.","Termine avec les fessiers, pas le bas du dos."],alternatives:["Glute bridge"]},
- shoulder:{name:"Shoulder press",icon:"🔼",muscles:["Épaules","Triceps"],tips:["Dos au dossier.","Ne verrouille pas brutalement les coudes."],alternatives:["Élévations latérales"]},
- triceps:{name:"Pushdown triceps",icon:"↘️",muscles:["Triceps"],tips:["Coudes près du corps.","Épaules détendues."],alternatives:["Dips assis"]},
- row2:{name:"Rowing machine",icon:"↔️",muscles:["Dos","Biceps"],tips:["Tire avec le dos.","Garde le torse stable."],alternatives:["Rowing poulie"]},
- arm:{name:"Curl ou Triceps",icon:"💪",muscles:["Bras"],tips:["Choisis selon envie et disponibilité.","Garde le mouvement propre."],alternatives:["Curl poulie","Pushdown"]}
-};
-const PROGRAMS={
- A:[["legpress","3×10–12",70,90],["chest","3×10–12",15,90],["lat","3×10–12",35,90],["legcurl","3×12–15",25,75],["lateral","3×12–15",10,60],["curl","2×12–15",15,60],["crunch","2×15–20",20,60]],
- B:[["hack","3×10–12",60,90],["row","3×10–12",25,90],["incline","3×10–12",15,90],["hip","3×10–12",40,90],["shoulder","3×10–12",15,75],["triceps","2×12–15",20,60],["crunch","2×15–20",20,60]],
- C:[["legpress","3×12–15",70,90],["lat","3×10–12",35,90],["chest","3×10–12",15,90],["legcurl","3×12–15",25,75],["row2","3×10–12",25,90],["arm","2×12–15",15,60],["crunch","2×15–20",20,60]]
-};
-const startWeight=104;
-const defaultData={weights:[{date:new Date().toISOString().slice(0,10),value:104}],foods:{},sessions:[],loads:{},exerciseHistory:{},crowd:[],settings:{goalWeight:80,kcalGoal:2100,weeklyGoal:3,haptics:true,weighDay:1,gymTime:"15:00"}};
-let data=JSON.parse(localStorage.getItem("myGymV2")||"null")||defaultData;
-let selectedProgram="A",session=null,timer=null,timerLeft=0,timerStart=0,pendingFinished=null,crowdMode=false;
+"use strict";
 
-const $=id=>document.getElementById(id);
-function today(){return new Date().toISOString().slice(0,10)}
-function save(){localStorage.setItem("myGymV2",JSON.stringify(data));refresh()}
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
-function haptic(pattern=20){if(!data.settings.haptics)return;if(navigator.vibrate)navigator.vibrate(pattern)}
-function closeSheet(id){$(id).classList.remove("open")}
-function switchTab(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="progress")setTimeout(drawChart,60)}
-function goTraining(){switchTab("training")}
-function openSettings(){refreshSettings();$("settingsSheet").classList.add("open")}
-function openCrowd(){renderCrowd();$("crowdSheet").classList.add("open")}
-function weekStart(d=new Date()){let x=new Date(d);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(0,0,0,0);return x}
-function weekSessions(){let ws=weekStart();return data.sessions.filter(s=>new Date(s.date+"T12:00:00")>=ws).length}
+const $ = id => document.getElementById(id);
+const TODAY = () => new Date().toISOString().slice(0,10);
+
+const EX = {
+  legpress:{name:"Presse à cuisses",group:"Jambes",muscles:["Quadriceps","Fessiers"],tips:["Pieds stables, genoux dans l’axe.","Ne décolle pas le bassin.","Reprise : garde 1 à 3 reps en réserve."],alts:["Hack squat","Leg extension"],visual:"legs"},
+  chest:{name:"Chest press",group:"Pecs",muscles:["Pectoraux","Triceps"],tips:["Omoplates contre le dossier.","Poignets neutres.","Contrôle le retour."],alts:["Développé incliné machine","Pec deck"],visual:"chest"},
+  lat:{name:"Lat pulldown",group:"Dos",muscles:["Grand dorsal","Biceps"],tips:["Tire vers le haut de la poitrine.","Évite de te balancer.","Pense à descendre les coudes."],alts:["Tirage vertical neutre","Rowing assis"],visual:"back"},
+  legcurl:{name:"Leg curl",group:"Jambes",muscles:["Ischio-jambiers"],tips:["Contrôle le mouvement.","Ne cambre pas excessivement.","Marque la contraction."],alts:["Leg curl assis","Leg curl allongé"],visual:"legs"},
+  lateral:{name:"Élévations latérales",group:"Épaules",muscles:["Deltoïdes"],tips:["Charge légère à modérée.","Monte les coudes sans hausser les épaules.","Contrôle la descente."],alts:["Machine deltoïdes","Shoulder press légère"],visual:"shoulders"},
+  curl:{name:"Curl biceps machine",group:"Bras",muscles:["Biceps"],tips:["Coudes fixes.","Pas d’élan.","Contrôle la descente."],alts:["Curl poulie","Curl machine"],visual:"arms"},
+  crunch:{name:"Crunch machine",group:"Abdos",muscles:["Abdominaux"],tips:["Enroule le tronc.","Expire sur la contraction."],alts:["Crunch poulie","Gainage"],visual:"core"},
+  hack:{name:"Hack squat / Presse",group:"Jambes",muscles:["Quadriceps","Fessiers"],tips:["Amplitude confortable.","Genoux dans l’axe des pieds."],alts:["Presse à cuisses"],visual:"legs"},
+  row:{name:"Rowing assis machine",group:"Dos",muscles:["Dos","Biceps"],tips:["Poitrine stable.","Tire les coudes vers l’arrière.","Épaules basses."],alts:["Rowing poulie"],visual:"back"},
+  incline:{name:"Développé incliné machine",group:"Pecs",muscles:["Pectoraux","Triceps","Épaules"],tips:["Dossier bien réglé.","Contrôle la descente.","Pas besoin de forcer à l’échec."],alts:["Chest press"],visual:"chest"},
+  hip:{name:"Hip thrust machine",group:"Jambes",muscles:["Fessiers","Ischio-jambiers"],tips:["Menton légèrement rentré.","Termine avec les fessiers."],alts:["Glute bridge"],visual:"glutes"},
+  shoulder:{name:"Shoulder press",group:"Épaules",muscles:["Épaules","Triceps"],tips:["Dos au dossier.","Ne verrouille pas brutalement les coudes."],alts:["Élévations latérales"],visual:"shoulders"},
+  triceps:{name:"Pushdown triceps",group:"Bras",muscles:["Triceps"],tips:["Coudes près du corps.","Épaules détendues."],alts:["Dips assis"],visual:"arms"},
+  row2:{name:"Rowing machine",group:"Dos",muscles:["Dos","Biceps"],tips:["Tire avec le dos.","Garde le torse stable."],alts:["Rowing poulie"],visual:"back"},
+  arm:{name:"Curl ou Triceps",group:"Bras",muscles:["Biceps","Triceps"],tips:["Choisis selon envie et disponibilité.","Mouvement propre avant la charge."],alts:["Curl poulie","Pushdown"],visual:"arms"}
+};
+const PROGRAMS = {
+  A:[["legpress","3×10–12",70,90],["chest","3×10–12",15,90],["lat","3×10–12",35,90],["legcurl","3×12–15",25,75],["lateral","3×12–15",10,60],["curl","2×12–15",15,60],["crunch","2×15–20",20,60]],
+  B:[["hack","3×10–12",60,90],["row","3×10–12",25,90],["incline","3×10–12",15,90],["hip","3×10–12",40,90],["shoulder","3×10–12",15,75],["triceps","2×12–15",20,60],["crunch","2×15–20",20,60]],
+  C:[["legpress","3×12–15",70,90],["lat","3×10–12",35,90],["chest","3×10–12",15,90],["legcurl","3×12–15",25,75],["row2","3×10–12",25,90],["arm","2×12–15",15,60],["crunch","2×15–20",20,60]]
+};
+
+const DEFAULT = {
+  version:3,
+  onboarded:false,
+  startWeight:104,
+  weights:[{date:TODAY(),value:104}],
+  foods:{},
+  favorites:[],
+  sessions:[],
+  loads:{},
+  exerciseHistory:{},
+  crowd:[],
+  measurements:[],
+  settings:{goalWeight:80,calGoal:2100,proteinGoal:160,weeklyGoal:3,haptics:true,sound:true,gymTime:"15:00",weighDay:1}
+};
+let data;
+try { data = JSON.parse(localStorage.getItem("myGymV3")) || structuredClone(DEFAULT); }
+catch(e){ data = structuredClone(DEFAULT); }
+data.settings = Object.assign({}, DEFAULT.settings, data.settings || {});
+data.weights = data.weights || structuredClone(DEFAULT.weights);
+data.foods = data.foods || {};
+data.favorites = data.favorites || [];
+data.sessions = data.sessions || [];
+data.loads = data.loads || {};
+data.exerciseHistory = data.exerciseHistory || {};
+data.crowd = data.crowd || [];
+data.measurements = data.measurements || [];
+
+let selectedProgram="A", crowdMode=false, session=null, timerId=null, timerLeft=0, timerStart=0, pendingWorkout=null, currentMealFile=null, onboardingWeekly=3;
+let audioCtx=null;
+
+function persist(){ localStorage.setItem("myGymV3",JSON.stringify(data)); refreshAll(); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+function haptic(pattern=18){ if(data.settings.haptics && navigator.vibrate) navigator.vibrate(pattern); }
+function beep(){
+  if(!data.settings.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.value=740; g.gain.setValueAtTime(.0001,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.22);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.24);
+  }catch(e){}
+}
+function closeSheet(id){ $(id).classList.remove("open"); }
+function switchTab(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="progress") setTimeout(drawChart,50);
+}
+function goWorkoutTab(){ switchTab("training"); }
+function formatKg(v){ return Number(v).toFixed(1).replace(".",","); }
+function parseRepRange(s){
+  const m=s.match(/(\d+)[–-](\d+)/); return m ? [Number(m[1]),Number(m[2])] : [10,12];
+}
+function weekStart(d=new Date()){
+  const x=new Date(d); const day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); x.setHours(0,0,0,0); return x;
+}
+function sessionsThisWeek(){
+  const ws=weekStart(); return data.sessions.filter(s=>new Date(s.date+"T12:00:00")>=ws).length;
+}
 function streakWeeks(){
- let count=0,goal=data.settings.weeklyGoal||3,ref=new Date();
- for(let k=0;k<52;k++){let end=new Date(weekStart(ref));end.setDate(end.getDate()+7);let start=weekStart(ref);let n=data.sessions.filter(s=>{let d=new Date(s.date+"T12:00:00");return d>=start&&d<end}).length;if(n>=goal)count++;else if(k>0)break;ref.setDate(ref.getDate()-7)}
- return count;
+  let streak=0, ref=new Date(), goal=data.settings.weeklyGoal||3;
+  for(let k=0;k<52;k++){
+    const start=weekStart(ref), end=new Date(start); end.setDate(end.getDate()+7);
+    const n=data.sessions.filter(s=>{const d=new Date(s.date+"T12:00:00"); return d>=start&&d<end;}).length;
+    if(n>=goal) streak++; else if(k>0) break;
+    ref.setDate(ref.getDate()-7);
+  }
+  return streak;
 }
+function recommendedProgram(){
+  if(!data.sessions.length) return "A";
+  const last=data.sessions[data.sessions.length-1].program || "A";
+  return last==="A"?"B":last==="B"?"C":"A";
+}
+function xpTotal(){ return data.sessions.reduce((a,s)=>a+100+(s.express?20:50)+Math.min(50,s.sets||0),0) + Math.max(0,Math.round((data.startWeight-(data.weights.at(-1)?.value||data.startWeight))*50)); }
+function levelInfo(){
+  const xp=xpTotal(), level=Math.floor(xp/600)+1, inLevel=xp%600;
+  const names=["REPRISE.","RÉGULIER.","SOLIDE.","MOMENTUM.","TRANSFORMATION.","INARRÊTABLE."];
+  return {xp,level,inLevel,name:names[Math.min(names.length-1,level-1)]};
+}
+function currentWeight(){ return data.weights.at(-1)?.value ?? data.startWeight; }
+
+function visualSVG(type,large=false){
+  const w=large?220:70,h=large?190:70, stroke=large?6:3, orange="#FF7138", dark="#24211F", pale="#F2C4A8";
+  const body=`<circle cx="${w*.5}" cy="${h*.18}" r="${w*.055}" fill="${dark}"/><path d="M ${w*.5} ${h*.25} L ${w*.5} ${h*.57} M ${w*.5} ${h*.34} L ${w*.3} ${h*.46} M ${w*.5} ${h*.34} L ${w*.7} ${h*.46} M ${w*.5} ${h*.57} L ${w*.36} ${h*.84} M ${w*.5} ${h*.57} L ${w*.64} ${h*.84}" stroke="${dark}" stroke-width="${stroke}" stroke-linecap="round"/>`;
+  let accent="";
+  if(type==="chest") accent=`<ellipse cx="${w*.5}" cy="${h*.33}" rx="${w*.13}" ry="${h*.08}" fill="${orange}" opacity=".9"/>`;
+  if(type==="back") accent=`<path d="M ${w*.4} ${h*.3} Q ${w*.5} ${h*.24} ${w*.6} ${h*.3} L ${w*.57} ${h*.51} Q ${w*.5} ${h*.57} ${w*.43} ${h*.51} Z" fill="${orange}" opacity=".9"/>`;
+  if(type==="legs") accent=`<path d="M ${w*.45} ${h*.57} L ${w*.32} ${h*.83}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/><path d="M ${w*.55} ${h*.57} L ${w*.68} ${h*.83}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/>`;
+  if(type==="glutes") accent=`<ellipse cx="${w*.5}" cy="${h*.56}" rx="${w*.11}" ry="${h*.07}" fill="${orange}"/>`;
+  if(type==="shoulders") accent=`<circle cx="${w*.35}" cy="${h*.34}" r="${w*.045}" fill="${orange}"/><circle cx="${w*.65}" cy="${h*.34}" r="${w*.045}" fill="${orange}"/>`;
+  if(type==="arms") accent=`<path d="M ${w*.48} ${h*.35} L ${w*.29} ${h*.46}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/><path d="M ${w*.52} ${h*.35} L ${w*.71} ${h*.46}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/>`;
+  if(type==="core") accent=`<rect x="${w*.455}" y="${h*.38}" width="${w*.09}" height="${h*.19}" rx="${w*.025}" fill="${orange}"/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x="${w*.12}" y="${h*.88}" width="${w*.76}" height="${h*.025}" rx="4" fill="${pale}"/>${body}${accent}</svg>`;
+}
+
 function renderPrograms(){
- $("programScroll").innerHTML=["A","B","C"].map(k=>`<div class="program-card" onclick="selectProgram('${k}')"><div class="row space"><div><div class="kicker">Full body</div><h2 style="margin:5px 0">${k}.</h2></div><span class="badge ${k===selectedProgram?'hot':''}">${k===selectedProgram?'Sélectionnée':'Voir'}</span></div><div class="sub">${PROGRAMS[k].length} exercices · machines · ~50 min</div></div>`).join("");
- renderExerciseList();
+  $("programScroller").innerHTML=["A","B","C"].map(k=>`<div class="programCard" onclick="selectProgram('${k}')"><div class="row space"><div><div class="kicker">Full body</div><h2 style="margin:5px 0">${k}.</h2></div><span class="chip ${selectedProgram===k?"hot":""}">${selectedProgram===k?"Sélectionnée":"Voir"}</span></div><div class="sub">7 exercices · machines · ~50 min</div></div>`).join("");
+  renderExerciseList();
 }
-function selectProgram(k){selectedProgram=k;renderPrograms()}
+function selectProgram(k){ selectedProgram=k; renderPrograms(); }
 function renderExerciseList(){
- $("selectedTitle").textContent=`FULL BODY ${selectedProgram}.`;
- let arr=PROGRAMS[selectedProgram];
- $("exerciseList").innerHTML=arr.map((x,i)=>{let e=EX[x[0]],load=data.loads[selectedProgram+"-"+i]??x[2];return `<div class="exercise-card" onclick="openExercise('${selectedProgram}',${i})"><div class="exercise-art">${e.icon}</div><div><h4>${e.name}</h4><div class="meta">${x[1]} · ${load} kg · repos ${x[3]} s</div><div class="muscles">${e.muscles.map(m=>`<span class="badge">${m}</span>`).join("")}</div></div><div>›</div></div>`}).join("");
+  $("programTitle").textContent=`FULL BODY ${selectedProgram}.`;
+  $("exerciseList").innerHTML=PROGRAMS[selectedProgram].map((x,i)=>{
+    const e=EX[x[0]], load=data.loads[selectedProgram+"-"+i] ?? x[2];
+    const suggestion=getProgressionSuggestion(selectedProgram,i);
+    return `<div class="exerciseCard" onclick="openExercise('${selectedProgram}',${i})"><div class="exerciseVisual">${visualSVG(e.visual)}</div><div><h4>${e.name}</h4><div class="tiny">${x[1]} · ${load} kg · repos ${x[3]} s</div><div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div>${suggestion?`<div class="chip green" style="margin-top:6px">${suggestion}</div>`:""}</div><span>›</span></div>`;
+  }).join("");
+}
+function getProgressionSuggestion(p,i){
+  const hist=data.exerciseHistory[p+"-"+i]||[]; if(hist.length<2) return "";
+  const last=hist.slice(-3); const x=PROGRAMS[p][i]; const range=parseRepRange(x[1]);
+  const allHigh=last.length>=2 && last.every(h=>h.reps>=range[1] && h.rpe<=8);
+  const low=last.at(-1).reps<range[0];
+  if(allHigh) return "↗ +2,5 kg à tester";
+  if(low) return "↔ garde la charge";
+  return "";
 }
 function openExercise(p,i){
- let x=PROGRAMS[p][i],e=EX[x[0]],key=p+"-"+i,load=data.loads[key]??x[2],hist=(data.exerciseHistory[key]||[]).slice(-5).reverse();
- $("exerciseSheetContent").innerHTML=`<div class="row space"><div><div class="kicker">Exercice</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="icon-btn" onclick="closeSheet('exerciseSheet')">✕</button></div><div class="big-art" style="margin-top:12px">${e.icon}</div><div class="card" style="margin-top:12px"><div class="kicker">Aujourd'hui</div><div class="row space" style="margin-top:8px"><div class="stat small">${load} kg</div><div class="badge hot">${x[1]}</div></div><div class="muscles">${e.muscles.map(m=>`<span class="badge">${m}</span>`).join("")}</div></div><div class="card" style="margin-top:12px"><div class="kicker">Exécution</div>${e.tips.map(t=>`<p style="margin:10px 0">• ${t}</p>`).join("")}</div><div class="card" style="margin-top:12px"><div class="kicker">Si la machine est prise</div><h3>${e.alternatives.join(" · ")}</h3></div><div class="card" style="margin-top:12px"><div class="kicker">Historique</div>${hist.length?hist.map(h=>`<div class="history-row"><span>${h.date}</span><b>${h.load} kg · ${h.reps} reps</b></div>`).join(""):'<div class="sub" style="margin-top:9px">Ton historique apparaîtra après tes séances.</div>'}</div>`;
- $("exerciseSheet").classList.add("open")
+  const x=PROGRAMS[p][i], e=EX[x[0]], key=p+"-"+i, load=data.loads[key]??x[2], hist=(data.exerciseHistory[key]||[]).slice(-6).reverse();
+  const suggestion=getProgressionSuggestion(p,i);
+  $("exerciseSheetContent").innerHTML=`
+    <div class="row space"><div><div class="kicker">${e.group}</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div>
+    <div class="detailVisual" style="margin-top:11px">${visualSVG(e.visual,true)}</div>
+    <div class="card" style="margin-top:11px"><div class="row space"><div><div class="kicker">Référence</div><div class="stat small">${load} kg</div></div><div class="chip hot">${x[1]}</div></div>${suggestion?`<div class="chip green" style="margin-top:9px">${suggestion}</div>`:""}<div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>
+    <div class="card" style="margin-top:11px"><div class="kicker">Exécution</div>${e.tips.map(t=>`<p style="margin:10px 0">• ${t}</p>`).join("")}</div>
+    <div class="card" style="margin-top:11px"><div class="kicker">Si la machine est prise</div><h3 style="margin:7px 0">${e.alts.join(" · ")}</h3></div>
+    <div class="card" style="margin-top:11px"><div class="kicker">Historique</div>${hist.length?hist.map(h=>`<div class="infoRow"><span>${h.date}</span><b>${h.load} kg × ${h.reps} · RPE ${h.rpe}</b></div>`).join(""):`<div class="sub" style="margin-top:8px">Ton historique apparaîtra après ta première séance.</div>`}</div>`;
+  $("exerciseSheet").classList.add("open");
 }
-function startSelected(express){startSession(selectedProgram,express)}
-function setCrowdMode(){crowdMode=!crowdMode;toast(crowdMode?"Mode salle blindée activé":"Mode salle blindée désactivé")}
-function startSession(p,express){
- selectedProgram=p;
- let source=PROGRAMS[p],arr=express?source.slice(0,4):source.slice();
- session={program:p,express,start:Date.now(),idx:0,setsDone:0,volume:0,items:arr.map((x,i)=>({baseIndex:i,id:x[0],target:x[1],load:data.loads[p+"-"+i]??x[2],rest:x[3],sets:parseInt(x[1]),done:[],reps:parseInt((x[1].match(/\d+–(\d+)/)||[])[1]||10)}))};
- $("liveSession").classList.add("open");renderLive();startElapsed();haptic(25)
+function openCurrentExercise(){ const item=session.items[session.idx]; openExercise(session.program,item.baseIndex); }
+
+function startRecommended(express){ startWorkoutSession(recommendedProgram(),express); }
+function startSelected(express){ startWorkoutSession(selectedProgram,express); }
+function toggleCrowdMode(){ crowdMode=!crowdMode; toast(crowdMode?"Mode salle blindée activé":"Mode salle blindée désactivé"); }
+function startWorkoutSession(p,express){
+  selectedProgram=p;
+  let arr=PROGRAMS[p].map((x,i)=>({baseIndex:i,id:x[0],target:x[1],load:data.loads[p+"-"+i]??x[2],rest:x[3],sets:parseInt(x[1]),reps:parseRepRange(x[1])[0],done:[]}));
+  if(express) arr=arr.slice(0,4);
+  session={program:p,express,start:Date.now(),idx:0,setsDone:0,volume:0,items:arr};
+  $("liveSession").classList.add("open"); renderLive(); startElapsed(); haptic(24);
 }
 function startElapsed(){
- clearInterval(window.elapsedInterval);window.elapsedInterval=setInterval(()=>{if(!session)return;let s=Math.floor((Date.now()-session.start)/1000);$("liveElapsed").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`},1000)
+  clearInterval(window.mygymElapsed);
+  window.mygymElapsed=setInterval(()=>{ if(!session)return; const s=Math.floor((Date.now()-session.start)/1000); $("liveElapsed").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; },1000);
 }
 function renderLive(){
- if(!session)return;let item=session.items[session.idx],e=EX[item.id];
- $("liveName").textContent=session.express?`EXPRESS ${session.program}.`:`FULL BODY ${session.program}.`;
- $("liveIndex").textContent=`${session.idx+1} / ${session.items.length}`;$("liveArt").textContent=e.icon;$("liveExercise").textContent=e.name;$("liveTarget").textContent=`${item.target} · repos ${item.rest} s`;
- $("liveLoad").textContent=item.load;$("liveReps").textContent=item.reps;
- $("liveSets").innerHTML=Array.from({length:item.sets},(_,i)=>`<div class="set-chip ${item.done[i]?'done':''}"><b>Série ${i+1}</b><br>${item.done[i]?item.done[i].load+"kg × "+item.done[i].reps:"À faire"}</div>`).join("");
- let total=session.items.reduce((a,b)=>a+b.sets,0),done=session.items.reduce((a,b)=>a+b.done.length,0),pct=Math.round(done/total*100);
- $("sessionProgress").style.width=pct+"%";$("liveSetsCount").textContent=session.setsDone;$("liveVolume").textContent=Math.round(session.volume);$("liveDone").textContent=pct+"%";
+  if(!session) return;
+  const item=session.items[session.idx], e=EX[item.id];
+  $("liveSessionName").textContent=session.express?`EXPRESS ${session.program}.`:`FULL BODY ${session.program}.`;
+  $("liveExerciseIndex").textContent=`${session.idx+1} / ${session.items.length}`;
+  $("liveVisual").innerHTML=visualSVG(e.visual,true);
+  $("liveExerciseName").textContent=e.name;
+  $("liveExerciseTarget").textContent=`${item.target} · repos ${item.rest} s`;
+  $("liveLoad").textContent=item.load; $("liveReps").textContent=item.reps;
+  $("liveSetPills").innerHTML=Array.from({length:item.sets},(_,i)=>`<div class="setPill ${item.done[i]?"done":""}"><b>Série ${i+1}</b><br>${item.done[i]?`${item.done[i].load}kg × ${item.done[i].reps}`:"À faire"}</div>`).join("");
+  const total=session.items.reduce((a,b)=>a+b.sets,0), done=session.items.reduce((a,b)=>a+b.done.length,0), pct=Math.round(done/total*100);
+  $("sessionProgress").style.width=pct+"%"; $("liveSetsDone").textContent=session.setsDone; $("liveVolume").textContent=Math.round(session.volume); $("livePercent").textContent=pct+"%";
 }
-function adjustLoad(v){let it=session.items[session.idx];it.load=Math.max(0,Math.round((it.load+v)*2)/2);$("liveLoad").textContent=it.load;haptic(8)}
-function adjustReps(v){let it=session.items[session.idx];it.reps=Math.max(1,it.reps+v);$("liveReps").textContent=it.reps;haptic(8)}
+function changeLoad(v){ const it=session.items[session.idx]; it.load=Math.max(0,Math.round((it.load+v)*2)/2); $("liveLoad").textContent=it.load; haptic(8); }
+function changeReps(v){ const it=session.items[session.idx]; it.reps=Math.max(1,it.reps+v); $("liveReps").textContent=it.reps; haptic(8); }
 function validateSet(){
- let it=session.items[session.idx];if(it.done.length>=it.sets){nextExercise();return}
- it.done.push({load:it.load,reps:it.reps});session.setsDone++;session.volume+=it.load*it.reps;data.loads[session.program+"-"+it.baseIndex]=it.load;
- let key=session.program+"-"+it.baseIndex;if(!data.exerciseHistory[key])data.exerciseHistory[key]=[];data.exerciseHistory[key].push({date:today(),load:it.load,reps:it.reps});
- localStorage.setItem("myGymV2",JSON.stringify(data));haptic([25,40,25]);renderLive();
- if(it.done.length<it.sets)startRest(it.rest);else if(session.idx<session.items.length-1){startRest(Math.min(it.rest,75),true)}else{toast("Dernière série validée 🔥")}
+  const it=session.items[session.idx]; if(it.done.length>=it.sets){ nextExercise(); return; }
+  const rpe=Number($("liveRpe").value||7);
+  const result={load:it.load,reps:it.reps,rpe};
+  it.done.push(result); session.setsDone++; session.volume+=it.load*it.reps;
+  data.loads[session.program+"-"+it.baseIndex]=it.load;
+  const key=session.program+"-"+it.baseIndex; data.exerciseHistory[key]=data.exerciseHistory[key]||[]; data.exerciseHistory[key].push({date:TODAY(),...result});
+  localStorage.setItem("myGymV3",JSON.stringify(data));
+  haptic([22,35,22]); renderLive();
+  if(it.done.length<it.sets) startRest(it.rest,false); else if(session.idx<session.items.length-1) startRest(Math.min(it.rest,75),true); else toast("Dernière série validée 🔥");
 }
-function nextExercise(){if(session.idx<session.items.length-1){session.idx++;renderLive();haptic(18)}else toast("Tu es sur le dernier exercice.")}
-function occupiedMachine(){
- let it=session.items[session.idx],e=EX[it.id],alt=e.alternatives[0];toast(`Alternative : ${alt}`);haptic([15,30,15])
+function nextExercise(){ if(session.idx<session.items.length-1){session.idx++;renderLive();haptic(14);} else toast("Dernier exercice."); }
+function machineOccupied(){
+  const it=session.items[session.idx], e=EX[it.id];
+  $("exerciseSheetContent").innerHTML=`<div class="row space"><div><div class="kicker">Machine occupée</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div><div class="card" style="margin-top:12px"><div class="kicker">Alternatives</div>${e.alts.map(a=>`<div class="quickAction"><div class="quickIcon">↔️</div><div><b>${a}</b><div class="tiny">Alternative proche</div></div><span>›</span></div>`).join("")}</div><button class="soft" style="width:100%;margin-top:10px" onclick="closeSheet('exerciseSheet');moveExerciseToEnd()">REMETTRE CET EXERCICE À LA FIN</button>`;
+  $("exerciseSheet").classList.add("open");
 }
-function openCurrentExercise(){let it=session.items[session.idx];openExercise(session.program,it.baseIndex)}
-function startRest(sec,next=false){
- timerStart=sec;timerLeft=sec;$("timerScreen").classList.add("open");$("timerNext").textContent=next&&session.idx<session.items.length-1?`Ensuite : ${EX[session.items[session.idx+1].id].name}`:"Même exercice";$("timerHint").textContent=next?"Tu peux passer au prochain exercice quand tu veux.":"Prépare ta prochaine série.";updateTimer();
- clearInterval(timer);timer=setInterval(()=>{timerLeft--;updateTimer();if(timerLeft<=0){skipTimer();haptic([80,70,80]);notifyNow("Repos terminé","Ta prochaine série t'attend 🔥")}},1000)
+function moveExerciseToEnd(){
+  if(!session || session.idx>=session.items.length-1){toast("Déjà en dernier.");return;}
+  const [it]=session.items.splice(session.idx,1); session.items.push(it); renderLive(); toast("Exercice déplacé à la fin.");
 }
-function updateTimer(){let p=Math.max(0,timerLeft/timerStart*100);$("timerRing").style.setProperty("--p",p);$("timerValue").textContent=`${String(Math.floor(timerLeft/60)).padStart(2,"0")}:${String(timerLeft%60).padStart(2,"0")}`}
-function adjustTimer(v){timerLeft=Math.max(0,timerLeft+v);timerStart=Math.max(timerStart,timerLeft);updateTimer();haptic(8)}
-function skipTimer(){clearInterval(timer);$("timerScreen").classList.remove("open")}
-function confirmExitSession(){if(confirm("Quitter la séance en cours ?")){$("liveSession").classList.remove("open");session=null;clearInterval(window.elapsedInterval)}}
-function finishSession(){
- if(!session)return;clearInterval(window.elapsedInterval);skipTimer();
- pendingFinished={date:today(),program:session.program,express:session.express,minutes:Math.max(1,Math.round((Date.now()-session.start)/60000)),sets:session.setsDone,volume:Math.round(session.volume),feeling:null,crowd:null};
- $("sumMin").textContent=pendingFinished.minutes;$("sumSets").textContent=pendingFinished.sets;$("sumVolume").textContent=pendingFinished.volume;
- $("finishSheet").classList.add("open");confetti();haptic([40,50,80])
+function confirmExit(){ if(confirm("Quitter la séance en cours ?")){clearInterval(window.mygymElapsed);skipTimer();session=null;$("liveSession").classList.remove("open");} }
+
+function startRest(sec,next){
+  timerStart=sec; timerLeft=sec; $("timerScreen").classList.add("open");
+  $("timerNext").textContent=next&&session.idx<session.items.length-1?`Ensuite : ${EX[session.items[session.idx+1].id].name}`:"Même exercice";
+  $("timerTip").textContent=next?"Tu peux passer avant la fin si tu es prêt.":"Prépare ta prochaine série.";
+  updateTimer(); clearInterval(timerId);
+  timerId=setInterval(()=>{timerLeft--;updateTimer();if(timerLeft<=0){skipTimer();haptic([80,60,80]);beep();notifyNow("Repos terminé","Ta prochaine série t’attend 🔥");}},1000);
 }
-function setFeeling(v){pendingFinished.feeling=v;toast("Ressenti enregistré")}
-function setFinishCrowd(v){pendingFinished.crowd=v;toast("Affluence enregistrée")}
-function saveFinishedSession(){
- if(pendingFinished.crowd)data.crowd.push({date:today(),value:pendingFinished.crowd,time:new Date().toTimeString().slice(0,5)});
- data.sessions.push(pendingFinished);pendingFinished=null;session=null;$("finishSheet").classList.remove("open");$("liveSession").classList.remove("open");save();switchTab("home");toast("Semaine mise à jour 🔥")
+function updateTimer(){ const p=Math.max(0,timerLeft/timerStart*100); $("timerRing").style.setProperty("--p",p); $("timerValue").textContent=`${String(Math.floor(timerLeft/60)).padStart(2,"0")}:${String(timerLeft%60).padStart(2,"0")}`; }
+function adjustTimer(v){ timerLeft=Math.max(0,timerLeft+v); timerStart=Math.max(timerStart,timerLeft); updateTimer(); haptic(8); }
+function skipTimer(){ clearInterval(timerId); $("timerScreen").classList.remove("open"); }
+
+function finishWorkout(){
+  if(!session)return; clearInterval(window.mygymElapsed); skipTimer();
+  pendingWorkout={date:TODAY(),program:session.program,express:session.express,minutes:Math.max(1,Math.round((Date.now()-session.start)/60000)),sets:session.setsDone,volume:Math.round(session.volume),feeling:null,crowd:null};
+  $("finishMinutes").textContent=pendingWorkout.minutes;$("finishSets").textContent=pendingWorkout.sets;$("finishVolume").textContent=pendingWorkout.volume;
+  $("finishMessage").textContent=data.sessions.length===0?"Première séance de la reprise : énorme étape.":"Le plus important aujourd’hui : tu es venu.";
+  $("finishSheet").classList.add("open"); confetti(); haptic([35,45,80]); beep();
 }
-function confetti(){let c=$("confetti");c.innerHTML="";for(let i=0;i<28;i++){let el=document.createElement("i");el.style.left=Math.random()*100+"%";el.style.animationDelay=Math.random()*.25+"s";el.style.background=[`#ff6947`,`#ff9b73`,`#ffcf75`,`#ffb0ba`][i%4];c.appendChild(el)}setTimeout(()=>c.innerHTML="",1600)}
-function addFood(){let n=$("foodName").value.trim(),k=Number($("foodKcal").value);if(!n||!k)return;if(!data.foods[today()])data.foods[today()]=[];data.foods[today()].push({name:n,kcal:k});$("foodName").value="";$("foodKcal").value="";save();haptic(15)}
-function delFood(i){data.foods[today()].splice(i,1);save()}
-function copyMealPrompt(){let p="Analyse la photo de mon repas. Estime les aliments présents, les quantités probables, les calories totales et les protéines. Donne une estimation réaliste avec une fourchette si nécessaire, puis un total très clair que je peux recopier dans MyGym.";navigator.clipboard?.writeText(p);toast("Prompt copié")}
-$("mealPhoto").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;$("mealPreview").src=URL.createObjectURL(f);$("mealPreview").style.display="block";switchTab("nutrition")})
-function addWeight(){let v=Number($("weightInput").value);if(!v)return;data.weights.push({date:today(),value:v});$("weightInput").value="";save();drawChart();haptic([20,30,20])}
-function setCrowd(v){data.crowd.push({date:today(),value:v,time:new Date().toTimeString().slice(0,5)});save();renderCrowd();toast("Affluence enregistrée")}
-function renderCrowd(){let arr=data.crowd.slice(-12).reverse();$("crowdHistory").innerHTML=arr.length?arr.map(x=>`<div class="history-row"><span>${x.date} · ${x.time}</span><b>${x.value}</b></div>`).join(""):'<div class="sub" style="margin-top:8px">Pas encore d'historique.</div>'}
-function refreshSettings(){let s=data.settings;$("goalWeightInput").value=s.goalWeight;$("kcalGoalInput").value=s.kcalGoal;$("weeklyGoalInput").value=s.weeklyGoal||3;$("weighDay").value=s.weighDay??1;$("gymTime").value=s.gymTime||"15:00";$("hapticToggle").classList.toggle("on",!!s.haptics);updateNotifStatus()}
-function saveSettings(){data.settings.goalWeight=Number($("goalWeightInput").value)||80;data.settings.kcalGoal=Number($("kcalGoalInput").value)||2100;data.settings.weeklyGoal=Number($("weeklyGoalInput").value)||3;data.settings.weighDay=Number($("weighDay").value);data.settings.gymTime=$("gymTime").value;save();closeSheet("settingsSheet");toast("Réglages enregistrés")}
-function toggleHaptics(){data.settings.haptics=!data.settings.haptics;save();refreshSettings();haptic(20)}
-async function enableNotifications(){
- if(!("Notification" in window)){toast("Notifications non prises en charge ici");return}
- let p=await Notification.requestPermission();updateNotifStatus();if(p==="granted"){notifyNow("MyGym est prêt","Les notifications sont activées.");toast("Notifications activées")}
+function finishFeeling(v){ pendingWorkout.feeling=v; toast("Ressenti enregistré"); }
+function finishCrowd(v){ pendingWorkout.crowd=v; toast("Affluence enregistrée"); }
+function saveWorkout(){
+  if(!pendingWorkout)return;
+  data.sessions.push(pendingWorkout);
+  if(pendingWorkout.crowd) data.crowd.push({date:TODAY(),time:new Date().toTimeString().slice(0,5),value:pendingWorkout.crowd});
+  pendingWorkout=null;session=null;$("finishSheet").classList.remove("open");$("liveSession").classList.remove("open");persist();switchTab("home");toast("Séance enregistrée 🔥");
 }
-function updateNotifStatus(){if(!$("notifStatus"))return;$("notifStatus").textContent=("Notification" in window)?({granted:"Activées",denied:"Refusées",default:"Non activées"}[Notification.permission]||"Non activées"):"Non prises en charge"}
-function notifyNow(title,body){
- if("Notification" in window&&Notification.permission==="granted"){
-   if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,icon:"icon-512.png",badge:"icon-192.png"}));
-   else new Notification(title,{body});
- }
+function confetti(){
+  const c=$("confetti");c.innerHTML="";
+  const colors=["#FF4B3E","#FF7A35","#FFB72B","#FF91A8"];
+  for(let i=0;i<32;i++){const el=document.createElement("i");el.style.left=Math.random()*100+"%";el.style.background=colors[i%colors.length];el.style.animationDelay=Math.random()*.25+"s";c.appendChild(el);}
+  setTimeout(()=>c.innerHTML="",1600);
 }
-function exportData(){let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="MyGym-backup.json";a.click()}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();toast("Sauvegarde importée")}catch{toast("Fichier invalide")}};r.readAsText(f)}
+
+function addFood(){
+  const name=$("foodName").value.trim(), kcal=Number($("foodKcal").value), protein=Number($("foodProtein").value||0);
+  if(!name||!kcal){toast("Ajoute un nom et des calories.");return;}
+  data.foods[TODAY()]=data.foods[TODAY()]||[]; data.foods[TODAY()].push({name,kcal,protein});
+  $("foodName").value="";$("foodKcal").value="";$("foodProtein").value="";persist();haptic(14);
+}
+function deleteFood(i){data.foods[TODAY()].splice(i,1);persist();}
+function favoriteFood(i){
+  const f=data.foods[TODAY()][i]; if(!f)return;
+  if(!data.favorites.some(x=>x.name===f.name&&x.kcal===f.kcal)){data.favorites.push({...f});persist();toast("Ajouté aux favoris");}
+}
+function addFavorite(i){
+  const f=data.favorites[i]; if(!f)return; data.foods[TODAY()]=data.foods[TODAY()]||[]; data.foods[TODAY()].push({...f});persist();toast("Repas ajouté");
+}
+function copyYesterday(){
+  const d=new Date();d.setDate(d.getDate()-1);const key=d.toISOString().slice(0,10), arr=data.foods[key]||[];
+  if(!arr.length){toast("Aucun repas hier.");return;} data.foods[TODAY()]=[...(data.foods[TODAY()]||[]),...arr.map(x=>({...x}))];persist();toast("Repas d’hier copiés");
+}
+function mealPrompt(){return "Analyse la photo de mon repas. Identifie les aliments, estime les quantités probables, les calories totales et les protéines. Donne une fourchette réaliste si nécessaire, puis termine par une ligne très claire : TOTAL ESTIMÉ = X kcal / Y g protéines, afin que je puisse le recopier dans MyGym.";}
+function copyMealPrompt(){navigator.clipboard?.writeText(mealPrompt());toast("Prompt copié");}
+async function shareMeal(){
+  if(!currentMealFile){toast("Choisis d’abord une photo.");return;}
+  try{
+    if(navigator.canShare && navigator.canShare({files:[currentMealFile]})){
+      await navigator.share({files:[currentMealFile],text:mealPrompt(),title:"Analyse MyGym"});
+    } else { copyMealPrompt(); toast("Photo non partageable ici : prompt copié."); }
+  }catch(e){ if(e.name!=="AbortError") toast("Partage annulé ou non disponible."); }
+}
+$("mealPhotoInput").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;currentMealFile=f;$("mealPreview").src=URL.createObjectURL(f);$("mealPreview").style.display="block";$("mealShareActions").style.display="flex";
+});
+
+function addWeight(){
+  const v=Number($("weightInput").value); if(!v)return; data.weights.push({date:TODAY(),value:v}); $("weightInput").value="";persist();drawChart();haptic([18,25,18]);
+}
+function openQuickWeight(){$("quickWeightSheet").classList.add("open");}
+function addQuickWeight(){const v=Number($("quickWeightInput").value);if(!v)return;data.weights.push({date:TODAY(),value:v});$("quickWeightInput").value="";persist();closeSheet("quickWeightSheet");toast("Poids enregistré");}
 function drawChart(){
- let c=$("weightChart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
- let pts=data.weights.slice(-24);if(pts.length<2){ctx.fillStyle="#756e68";ctx.font="24px sans-serif";ctx.fillText("Ajoute plusieurs pesées pour voir la courbe.",35,115);return}
- let vals=pts.map(x=>x.value),min=Math.min(...vals)-1,max=Math.max(...vals)+1;ctx.strokeStyle="#ff6947";ctx.lineWidth=6;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
- pts.forEach((p,i)=>{let x=30+i*(w-60)/(pts.length-1),y=25+(max-p.value)*(h-50)/(max-min);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+  const c=$("weightChart");if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+  const pts=data.weights.slice(-30);
+  if(pts.length<2){ctx.fillStyle="#777069";ctx.font="22px -apple-system";ctx.fillText("Ajoute plusieurs pesées pour voir la tendance.",34,120);return;}
+  const vals=pts.map(x=>x.value), min=Math.min(...vals)-1,max=Math.max(...vals)+1;
+  ctx.strokeStyle="#FF6B39";ctx.lineWidth=6;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
+  pts.forEach((p,i)=>{const x=30+i*(w-60)/(pts.length-1), y=26+(max-p.value)*(h-52)/(max-min);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();
 }
-function renderSpark(){
- let svg=$("spark"),pts=data.weights.slice(-12);if(pts.length<2){svg.innerHTML="";return}let vals=pts.map(x=>x.value),min=Math.min(...vals)-.4,max=Math.max(...vals)+.4;let p=pts.map((x,i)=>`${i*300/(pts.length-1)},${5+(max-x.value)*44/(max-min)}`).join(" ");svg.innerHTML=`<polyline points="${p}" fill="none" stroke="#ff6947" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}
-function refresh(){
- let w=data.weights.at(-1)?.value||104,goal=data.settings.goalWeight||80,kgoal=data.settings.kcalGoal||2100,wg=data.settings.weeklyGoal||3,ws=weekSessions(),streak=streakWeeks();
- $("homeWeight").textContent=w.toFixed(1).replace(".",",")+" kg";$("progCurrent").textContent=w.toFixed(1).replace(".",",");$("progGoal").textContent=goal;$("lostKg").textContent=Math.max(0,startWeight-w).toFixed(1).replace(".",",");
- let milestones=[99.9,95,90,85,80],next=milestones.find(m=>w>m)||80;$("homeWeightSub").textContent=`Prochain palier ${next.toFixed(1).replace(".",",")} kg`;
- $("weeklyLabel").textContent=`${ws} / ${wg} séances`;$("motWeek").textContent=`${ws} / ${wg}`;$("weeklyDots").innerHTML=Array.from({length:wg},(_,i)=>`<span class="goal-dot ${i<ws?'done':''}"></span>`).join("");$("motDots").innerHTML=$("weeklyDots").innerHTML;
- $("weeklyText").textContent=ws>=wg?"SEMAINE VALIDÉE ✓":`Encore ${Math.max(0,wg-ws)} séance(s) pour valider la semaine.`;
- let foods=data.foods[today()]||[],kcal=foods.reduce((a,b)=>a+b.kcal,0),pct=Math.min(100,Math.round(kcal/kgoal*100));["homeKcal","nutKcal"].forEach(id=>$(id).textContent=kcal);["homeKcalGoal","nutGoal"].forEach(id=>$(id).textContent=kgoal);["kcalRing","nutRing"].forEach(id=>$(id).style.setProperty("--p",pct));["kcalPct","nutPct"].forEach(id=>$(id).textContent=pct+"%");$("nutBar").style.width=pct+"%";
- $("foodList").innerHTML=foods.map((f,i)=>`<div class="food-row"><span>${f.name}</span><b>${f.kcal} kcal <button class="mini" onclick="delFood(${i})">✕</button></b></div>`).join("");
- $("streakHome").textContent=streak+" semaine"+(streak>1?"s":"");$("streakBig").textContent=streak;$("momentumBar").style.width=Math.min(100,ws/wg*100)+"%";
- $("milestones").innerHTML=milestones.map(m=>`<div class="history-row"><span>${m.toString().replace(".",",")} kg</span><b>${w<=m?"✓ Atteint":Math.max(0,w-m).toFixed(1).replace(".",",")+" kg à perdre"}</b></div>`).join("");
- $("weightHistory").innerHTML=data.weights.slice().reverse().slice(0,15).map(x=>`<div class="weight-row"><span>${x.date}</span><b>${x.value.toFixed(1).replace(".",",")} kg</b></div>`).join("");
- let b=[["🚀","Première séance",data.sessions.length>=1],["🔥","3 séances",data.sessions.length>=3],["🏆","10 séances",data.sessions.length>=10],["💯","Sous 100 kg",w<100],["⚖️","-5 kg",startWeight-w>=5],["📆","4 semaines",streak>=4],["⚡","Mode express",data.sessions.some(s=>s.express)],["💪","25 séances",data.sessions.length>=25],["🎯","Objectif 80",w<=80]];
- $("badges").innerHTML=b.map(x=>`<div class="achievement ${x[2]?'':'locked'}"><div class="emoji">${x[0]}</div><b>${x[1]}</b><div class="tiny">${x[2]?'Débloqué':'À débloquer'}</div></div>`).join("");
- let lastCrowd=data.crowd.at(-1);$("crowdHome").textContent=lastCrowd?`Dernier passage : ${lastCrowd.value}`:"Pas encore assez de données";
- renderSpark();renderPrograms();setTimeout(drawChart,50)
+function rollingAvg(){
+  const vals=data.weights.slice(-7).map(x=>x.value); if(!vals.length)return currentWeight(); return vals.reduce((a,b)=>a+b,0)/vals.length;
 }
+function openMeasurements(){$("measurementSheet").classList.add("open");}
+function saveMeasurements(){
+  const m={date:TODAY(),waist:Number($("mWaist").value)||null,chest:Number($("mChest").value)||null,arm:Number($("mArm").value)||null,thigh:Number($("mThigh").value)||null};
+  data.measurements.push(m);["mWaist","mChest","mArm","mThigh"].forEach(id=>$(id).value="");persist();closeSheet("measurementSheet");toast("Mensurations enregistrées");
+}
+
+async function openPhotosDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open("MyGymPhotos",1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("photos"))db.createObjectStore("photos",{keyPath:"id",autoIncrement:true});};
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+}
+async function saveProgressPhoto(file){
+  const db=await openPhotosDB();const tx=db.transaction("photos","readwrite");tx.objectStore("photos").add({date:TODAY(),blob:file});
+  return new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});
+}
+async function loadProgressPhotos(){
+  try{
+    const db=await openPhotosDB();const tx=db.transaction("photos","readonly");const req=tx.objectStore("photos").getAll();
+    req.onsuccess=()=>{$("photoGrid").innerHTML=req.result.slice(-9).reverse().map(p=>`<div class="photoTile"><img src="${URL.createObjectURL(p.blob)}"><small>${p.date}</small></div>`).join("");};
+  }catch(e){}
+}
+$("progressPhotoInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;await saveProgressPhoto(f);loadProgressPhotos();toast("Photo progression enregistrée");});
+
+function openCrowd(){renderCrowd();$("crowdSheet").classList.add("open");}
+function logCrowd(v){data.crowd.push({date:TODAY(),time:new Date().toTimeString().slice(0,5),value:v});persist();renderCrowd();toast("Affluence enregistrée");}
+function renderCrowd(){
+  const arr=data.crowd.slice(-15).reverse();
+  $("crowdHistory").innerHTML=arr.length?arr.map(x=>`<div class="infoRow"><span>${x.date} · ${x.time}</span><b>${x.value}</b></div>`).join(""):`<div class="sub" style="margin-top:8px">Pas encore d’historique.</div>`;
+  const slots=[["12-14",12,14],["14-16",14,16],["16-18",16,18],["18-20",18,20]], days=[["Lun",1],["Mar",2],["Mer",3],["Jeu",4],["Ven",5],["Sam",6],["Dim",0]];
+  let html="<div></div>"+slots.map(s=>`<div class='tiny' style='text-align:center'>${s[0]}</div>`).join("");
+  days.forEach(([label,day])=>{
+    html+=`<div class='tiny'>${label}</div>`;
+    slots.forEach(([,a,b])=>{
+      const xs=data.crowd.filter(c=>{const d=new Date(c.date+"T12:00:00");const hr=Number(c.time.slice(0,2));return d.getDay()===day&&hr>=a&&hr<b;});
+      let cls="",txt="·";if(xs.length){const score=xs.reduce((n,c)=>n+(c.value==="calme"?1:c.value==="normale"?2:3),0)/xs.length;cls=score<1.5?"low":score<2.5?"mid":"high";txt=score<1.5?"🙂":score<2.5?"👥":"😭";}
+      html+=`<div class='crowdCell ${cls}'>${txt}</div>`;
+    });
+  });
+  $("crowdHeat").innerHTML=html;
+}
+function openEmergency(){$("emergencySheet").classList.add("open");}
+
+function openSettings(){
+  $("settingsGoalWeight").value=data.settings.goalWeight;$("settingsCalGoal").value=data.settings.calGoal;$("settingsProteinGoal").value=data.settings.proteinGoal;$("settingsWeeklyGoal").value=data.settings.weeklyGoal;$("settingsGymTime").value=data.settings.gymTime;$("settingsWeighDay").value=data.settings.weighDay;
+  $("hapticToggle").classList.toggle("on",!!data.settings.haptics);$("soundToggle").classList.toggle("on",!!data.settings.sound);updateNotifStatus();$("settingsSheet").classList.add("open");
+}
+function saveSettings(){
+  data.settings.goalWeight=Number($("settingsGoalWeight").value)||80;data.settings.calGoal=Number($("settingsCalGoal").value)||2100;data.settings.proteinGoal=Number($("settingsProteinGoal").value)||160;data.settings.weeklyGoal=Number($("settingsWeeklyGoal").value)||3;data.settings.gymTime=$("settingsGymTime").value||"15:00";data.settings.weighDay=Number($("settingsWeighDay").value);persist();closeSheet("settingsSheet");toast("Réglages enregistrés");
+}
+function toggleHaptics(){data.settings.haptics=!data.settings.haptics;persist();$("hapticToggle").classList.toggle("on",data.settings.haptics);haptic(18);}
+function toggleSound(){data.settings.sound=!data.settings.sound;persist();$("soundToggle").classList.toggle("on",data.settings.sound);if(data.settings.sound)beep();}
+async function enableNotifications(){if(!("Notification" in window)){toast("Non pris en charge ici.");return;}const p=await Notification.requestPermission();updateNotifStatus();if(p==="granted"){notifyNow("MyGym est prêt","Notifications activées.");toast("Notifications activées");}}
+function updateNotifStatus(){if(!$("notifStatus"))return;$("notifStatus").textContent=("Notification" in window)?({granted:"Activées",denied:"Refusées",default:"Non activées"}[Notification.permission]||"Non activées"):"Non prises en charge";}
+function notifyNow(title,body){if("Notification" in window&&Notification.permission==="granted"){navigator.serviceWorker?.ready.then(reg=>reg.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png"})).catch(()=>{});}}
+function downloadCalendarReminders(){
+  data.settings.gymTime=$("settingsGymTime").value||data.settings.gymTime;data.settings.weighDay=Number($("settingsWeighDay").value);
+  const now=new Date(), pad=n=>String(n).padStart(2,"0"), stamp=`${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+  const [gh,gm]=data.settings.gymTime.split(":").map(Number);
+  function nextDow(dow,h,m){const d=new Date();d.setHours(h,m,0,0);let delta=(dow-d.getDay()+7)%7;if(delta===0&&d<=new Date())delta=7;d.setDate(d.getDate()+delta);return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(h)}${pad(m)}00`;}
+  const gymDays=[2,4,6]; // flexible default Tue/Thu/Sat in Calendar; user can delete/edit.
+  let ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MyGym//FR","CALSCALE:GREGORIAN"];
+  gymDays.forEach((dow,i)=>{ics.push("BEGIN:VEVENT",`UID:mygym-training-${i}@local`,`DTSTAMP:${stamp}`,`DTSTART:${nextDow(dow,gh,gm)}`,"RRULE:FREQ=WEEKLY",`SUMMARY:MyGym — séance ${["A","B","C"][i]}`,"DESCRIPTION:Ta séance compte. Même 25 minutes si la motivation est basse.","BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:MyGym dans 30 minutes","END:VALARM","END:VEVENT");});
+  ics.push("BEGIN:VEVENT","UID:mygym-weigh@local",`DTSTAMP:${stamp}`,`DTSTART:${nextDow(data.settings.weighDay,12,0)}`,"RRULE:FREQ=WEEKLY","SUMMARY:MyGym — pesée","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Pesée MyGym","END:VALARM","END:VEVENT","END:VCALENDAR");
+  const blob=new Blob([ics.join("\r\n")],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyGym-rappels.ics";a.click();toast("Calendrier créé");
+}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyGym-V3-backup.json";a.click();}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);data.settings=Object.assign({},DEFAULT.settings,data.settings||{});persist();toast("Sauvegarde importée")}catch(err){toast("Fichier invalide")}};r.readAsText(f);}
+function resetData(){if(confirm("Tout réinitialiser ? Cela efface l’historique local MyGym.")){localStorage.removeItem("myGymV3");location.reload();}}
+
+function chooseWeekly(v,btn){onboardingWeekly=v;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");}
+function finishOnboarding(){
+  const w=Number($("obWeight").value)||104,g=Number($("obGoal").value)||80;
+  data.startWeight=w;data.weights=[{date:TODAY(),value:w}];data.settings.goalWeight=g;data.settings.weeklyGoal=onboardingWeekly;data.onboarded=true;persist();$("onboard").classList.remove("open");toast("Bienvenue dans MyGym 🔥");
+}
+
+function refreshHome(){
+  const now=new Date(); const hr=now.getHours(); $("greeting").textContent=(hr<12?"Bonjour":hr<18?"Bon après-midi":"Bonsoir")+" Ekin.";
+  $("todayLabel").textContent=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  const rec=recommendedProgram();$("homeWorkout").textContent=`FULL BODY ${rec}.`;$("homeWorkoutMeta").textContent="7 exercices · 45–55 min · machines";
+  const w=currentWeight(), goal=data.settings.goalWeight, progress=Math.max(0,Math.min(100,(data.startWeight-w)/(data.startWeight-goal)*100));
+  $("homeWeight").textContent=formatKg(w)+" kg";$("weightGoalBar").style.width=progress+"%";
+  if(data.weights.length>=2){const prev=data.weights[data.weights.length-2].value,delta=w-prev;$("weightTrend").textContent=(delta<=0?"↘ ":"↗ ")+Math.abs(delta).toFixed(1).replace(".",",")+" kg depuis la dernière pesée";} else $("weightTrend").textContent="Première pesée";
+  const ws=sessionsThisWeek(),wg=data.settings.weeklyGoal;$("weekLabel").textContent=`${ws} / ${wg}`;$("weekDots").innerHTML=Array.from({length:wg},(_,i)=>`<span class="goalDot ${i<ws?"done":""}"></span>`).join("");$("weekText").textContent=ws>=wg?"SEMAINE VALIDÉE ✓":`Encore ${Math.max(0,wg-ws)} séance(s) pour la valider.`;
+  const foods=data.foods[TODAY()]||[],kcal=foods.reduce((a,b)=>a+b.kcal,0),pct=Math.min(100,Math.round(kcal/data.settings.calGoal*100));$("homeCalories").textContent=kcal;$("homeCalGoal").textContent=data.settings.calGoal;$("homeCalRing").style.setProperty("--p",pct);$("homeCalPct").textContent=pct+"%";
+  const streak=streakWeeks();$("momentumText").textContent=streak+" semaine"+(streak>1?"s":"");$("momentumBar").style.width=Math.min(100,ws/wg*100)+"%";
+  const last=data.crowd.at(-1);$("crowdSummary").textContent=last?`Dernier passage : ${last.value}`:"On apprend tes créneaux";
+}
+function refreshTraining(){
+  renderPrograms();
+  const recent=data.sessions.slice(-6).reverse();$("recentSessions").innerHTML=recent.length?recent.map(s=>`<div class="infoRow"><span>${s.date} · ${s.express?"Express ":""}${s.program}</span><b>${s.minutes} min · ${s.sets} séries</b></div>`).join(""):`<div class="sub" style="margin-top:8px">Ta première séance apparaîtra ici.</div>`;
+}
+function refreshNutrition(){
+  const foods=data.foods[TODAY()]||[],kcal=foods.reduce((a,b)=>a+b.kcal,0),prot=foods.reduce((a,b)=>a+(b.protein||0),0),pct=Math.min(100,Math.round(kcal/data.settings.calGoal*100));
+  $("nutritionCalories").textContent=kcal;$("nutritionGoal").textContent=data.settings.calGoal;$("proteinToday").textContent=prot;$("proteinGoalLabel").textContent=data.settings.proteinGoal;$("nutritionRing").style.setProperty("--p",pct);$("nutritionPct").textContent=pct+"%";$("nutritionBar").style.width=pct+"%";
+  $("foodList").innerHTML=foods.map((f,i)=>`<div class="foodRow"><span><b>${f.name}</b><br><small class="tiny">${f.protein||0} g prot.</small></span><span><b>${f.kcal} kcal</b> <button class="soft" style="padding:6px 8px" onclick="favoriteFood(${i})">♡</button> <button class="soft" style="padding:6px 8px" onclick="deleteFood(${i})">✕</button></span></div>`).join("");
+  $("favoriteMeals").innerHTML=data.favorites.length?data.favorites.map((f,i)=>`<div class="foodRow" onclick="addFavorite(${i})"><span><b>${f.name}</b><br><small class="tiny">${f.kcal} kcal · ${f.protein||0} g prot.</small></span><span>＋</span></div>`).join(""):`<div class="sub" style="margin-top:8px">Appuie sur ♡ à côté d’un repas pour le retrouver ici.</div>`;
+}
+function refreshProgress(){
+  const w=currentWeight(),goal=data.settings.goalWeight;$("progressCurrent").textContent=formatKg(w);$("progressGoal").textContent=goal;
+  const milestones=[99.9,95,90,85,80];$("milestones").innerHTML=milestones.map(m=>`<div class="infoRow"><span>${formatKg(m)} kg</span><b>${w<=m?"✓ Atteint":formatKg(w-m)+" kg à perdre"}</b></div>`).join("");
+  $("weightHistory").innerHTML=data.weights.slice().reverse().slice(0,18).map(x=>`<div class="weightRow"><span>${x.date}</span><b>${formatKg(x.value)} kg</b></div>`).join("");
+  $("rollingAverage").textContent=`Moyenne des ${Math.min(7,data.weights.length)} dernières pesées : ${formatKg(rollingAvg())} kg`;
+  const m=data.measurements.at(-1);$("measurementSummary").innerHTML=m?`<div class="grid2" style="margin-top:9px"><div class="measureRow"><span>Taille</span><b>${m.waist??"—"} cm</b></div><div class="measureRow"><span>Poitrine</span><b>${m.chest??"—"} cm</b></div><div class="measureRow"><span>Bras</span><b>${m.arm??"—"} cm</b></div><div class="measureRow"><span>Cuisse</span><b>${m.thigh??"—"} cm</b></div></div>`:`<div class="sub" style="margin-top:8px">Aucune mensuration enregistrée.</div>`;
+  setTimeout(drawChart,40);loadProgressPhotos();
+}
+function refreshMotivation(){
+  const ws=sessionsThisWeek(),wg=data.settings.weeklyGoal,streak=streakWeeks(),li=levelInfo(),total=data.sessions.length,w=currentWeight();
+  $("levelNumber").textContent=li.level;$("levelName").textContent=li.name;$("xpLabel").textContent=`${li.xp} XP · ${600-li.inLevel} XP avant le prochain niveau`;$("xpBar").style.width=(li.inLevel/600*100)+"%";
+  $("streakBig").textContent=streak;$("totalSessions").textContent=total;$("motWeekLabel").textContent=`${ws} / ${wg}`;$("motWeekDots").innerHTML=Array.from({length:wg},(_,i)=>`<span class="goalDot ${i<ws?"done":""}"></span>`).join("");
+  const achievements=[
+    ["🚀","Première séance",total>=1],["🔥","3 séances",total>=3],["🏆","10 séances",total>=10],["💯","Sous 100 kg",w<100],["⚖️","-5 kg",data.startWeight-w>=5],["📆","4 semaines",streak>=4],["⚡","Express",data.sessions.some(s=>s.express)],["💪","25 séances",total>=25],["🎯","80 kg",w<=80]
+  ];
+  $("badges").innerHTML=achievements.map(a=>`<div class="achievement ${a[2]?"":"locked"}"><div class="emoji">${a[0]}</div><b>${a[1]}</b><div class="tiny">${a[2]?"Débloqué":"À débloquer"}</div></div>`).join("");
+  const next=achievements.find(a=>!a[2]);$("nextAchievement").textContent=next?next[1]:"Tous les badges de base débloqués.";$("nextAchievementText").textContent=next?(next[1]==="Première séance"?"Demain peut être le jour 1.":"Continue juste la prochaine action."):"On ajoutera les badges avancés.";
+}
+function refreshAll(){refreshHome();refreshTraining();refreshNutrition();refreshProgress();refreshMotivation();}
+
 function initReminders(){
- // Reminders while the app is open. Reliable background delivery requires web push/server support.
- setInterval(()=>{
-   let now=new Date(),time=now.toTimeString().slice(0,5),s=data.settings;
-   if(time===s.gymTime && session==null && weekSessions()<(s.weeklyGoal||3)){let key=today()+"-gym";if(sessionStorage.getItem(key)!=="1"){sessionStorage.setItem(key,"1");notifyNow("Ton créneau MyGym","Une petite séance aujourd'hui rapproche de la semaine validée.");}}
-   if(now.getDay()===(s.weighDay??1)&&time==="12:00"){let key=today()+"-weigh";if(sessionStorage.getItem(key)!=="1"){sessionStorage.setItem(key,"1");notifyNow("Pesée de la semaine","Entre ton poids dans MyGym pour suivre la tendance.");}}
- },30000)
+  setInterval(()=>{
+    const now=new Date(), time=now.toTimeString().slice(0,5);
+    if(time===data.settings.gymTime && !session && sessionsThisWeek()<data.settings.weeklyGoal){
+      const key=TODAY()+"-gym";if(sessionStorage.getItem(key)!=="1"){sessionStorage.setItem(key,"1");notifyNow("MyGym — ton créneau","Tu n’as besoin que de 25 minutes si la motivation est basse.");}
+    }
+  },30000);
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-refresh();initReminders();
+function init(){
+  setTimeout(()=>$("splash").classList.add("hide"),900);
+  if(!data.onboarded)setTimeout(()=>$("onboard").classList.add("open"),1000);
+  refreshAll();initReminders();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAll();});
+window.addEventListener("load",init);
 </script>
 </body>
 </html>
