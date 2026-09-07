@@ -1,4 +1,4 @@
-# MyGym V3
+# MyGym V4
 
 Version personnelle complète, conçue pour être installée comme PWA sur iPhone sans coût supplémentaire.
 
@@ -43,5 +43,12 @@ Version personnelle complète, conçue pour être installée comme PWA sur iPhon
 
 ## Limites iPhone gratuites
 - La vibration via navigateur/PWA dépend de WebKit/iOS et n'est pas garantie.
-- Les notifications Web Push fiables quand l'application est totalement fermée nécessitent normalement une infrastructure push. Pour rester à 0 €, MyGym V3 génère des rappels Calendrier iPhone avec alertes, plus fiables et gratuits.
+- Les notifications Web Push fiables quand l'application est totalement fermée nécessitent normalement une infrastructure push. Pour rester à 0 €, MyGym V4 génère des rappels Calendrier iPhone avec alertes, plus fiables et gratuits.
 - Les données principales sont locales au navigateur. Faire des exports de sauvegarde régulièrement.
+
+
+## V4 — vidéos directement dans MyGym
+La partie séance utilise maintenant des lecteurs YouTube intégrés directement dans les fiches et pendant la séance.
+Les démonstrations restent en streaming : une connexion internet est nécessaire pour la vidéo.
+Les pages Docteur Fitness servent de référence technique et sont accessibles depuis les fiches exercices.
+Les vidéos ne sont pas copiées ni réhébergées dans le dépôt.

@@ -157,6 +157,21 @@ textarea{width:100%;resize:vertical}
 .choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:700}.choice.selected{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,122,53,.15)}
 .meter{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.meter i{height:9px;border-radius:999px;background:#E8DDD4}.meter i.on{background:var(--orange)}
 .crowdHeat{display:grid;grid-template-columns:52px repeat(4,1fr);gap:5px;align-items:center}.crowdCell{height:34px;border-radius:10px;background:#ECE1D8;display:grid;place-items:center;font-size:10px}.crowdCell.low{background:#DDF2E8}.crowdCell.mid{background:#FFF1D7}.crowdCell.high{background:#FFE0D9}
+
+.videoFrame{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:26px;overflow:hidden;
+  background:#171614;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05)
+}
+.videoFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videoTag{
+  position:absolute;left:10px;bottom:10px;z-index:3;padding:7px 10px;border-radius:999px;
+  background:rgba(23,22,20,.78);backdrop-filter:blur(8px);color:#fff;font-size:10px;font-weight:800
+}
+.videoSource{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.4}
+.videoThumb{position:relative;width:78px;height:78px;border-radius:20px;overflow:hidden;background:#1c1b1a}
+.videoThumb img{width:100%;height:100%;object-fit:cover}
+.videoThumb:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;background:#0003;text-shadow:0 2px 8px #000}
+
 @media(max-width:430px){
   .hero h1{font-size:35px}.grid2{gap:10px}.card{padding:16px}.programCard{min-width:87%}.formRow{grid-template-columns:1fr 78px}.formRow input:nth-child(3){grid-column:1/-1}.badges{grid-template-columns:repeat(3,1fr)}
 }
@@ -207,7 +222,7 @@ textarea{width:100%;resize:vertical}
       <div class="blob"></div>
       <div class="kicker">Prochaine séance</div>
       <h1 id="homeWorkout">FULL BODY A.</h1>
-      <div class="sub" id="homeWorkoutMeta">7 exercices · 45–55 min · machines</div>
+      <div class="sub" id="homeWorkoutMeta">7 exercices · vidéos guidées · 45–55 min</div>
       <div class="buttons row wrap" onclick="event.stopPropagation()">
         <button class="primary" onclick="startRecommended(false)">COMMENCER</button>
         <button class="soft" onclick="startRecommended(true)">⚡ 25 MIN</button>
@@ -262,10 +277,13 @@ textarea{width:100%;resize:vertical}
 
 <section id="training" class="page">
   <h2 class="sectionTitle">Entraînement.</h2>
+  <div class="card" style="margin-bottom:12px">
+    <div class="row space"><div><div class="kicker">Mode guidé</div><h3 style="margin:5px 0">Chaque exercice a sa vidéo.</h3><div class="sub">Le mouvement se lance directement dans MyGym pendant ta séance. Plus besoin de quitter l’app.</div></div><div style="font-size:38px">▶️</div></div>
+  </div>
   <div class="programScroller" id="programScroller"></div>
   <div class="card">
     <div class="row space">
-      <div><div class="kicker">Programme</div><h3 id="programTitle" style="margin:5px 0">FULL BODY A.</h3><div class="sub">Reprise orientée machines · corps entier.</div></div>
+      <div><div class="kicker">Programme</div><h3 id="programTitle" style="margin:5px 0">FULL BODY A.</h3><div class="sub">Reprise orientée machines · vidéos directement dans MyGym.</div></div>
       <div class="chip" id="programDuration">~50 min</div>
     </div>
     <div id="exerciseList"></div>
@@ -562,6 +580,38 @@ const EX = {
   row2:{name:"Rowing machine",group:"Dos",muscles:["Dos","Biceps"],tips:["Tire avec le dos.","Garde le torse stable."],alts:["Rowing poulie"],visual:"back"},
   arm:{name:"Curl ou Triceps",group:"Bras",muscles:["Biceps","Triceps"],tips:["Choisis selon envie et disponibilité.","Mouvement propre avant la charge."],alts:["Curl poulie","Pushdown"],visual:"arms"}
 };
+
+const VIDEO_META = {
+  legpress:{yt:"UM2w1oxZB84",df:"https://www.docteur-fitness.com/presse-a-cuisses-horizontale"},
+  chest:{yt:"dWV57ZLTQ4Y",df:"https://www.docteur-fitness.com/exercices-pectoraux-avec-machine"},
+  lat:{yt:"_ThdxuSk4QE",df:"https://www.docteur-fitness.com/tirage-vertical-prise-serree"},
+  legcurl:{yt:"iCpJGVo4RwA",df:"https://www.docteur-fitness.com/exercices-ischio-jambiers-avec-machine"},
+  lateral:{yt:"zlIENpEScsE",df:"https://www.docteur-fitness.com/elevations-laterales-a-la-machine"},
+  curl:{yt:"g7hiWfUH6i8",df:"https://www.docteur-fitness.com/curl-biceps-assis-a-la-machine"},
+  crunch:{yt:"KVbuREmI3e4",df:"https://www.docteur-fitness.com/crunch-a-la-machine"},
+  hack:{yt:"wxA4aL2hvPY",df:"https://www.docteur-fitness.com/exercices-quadriceps-avec-machine"},
+  row:{yt:"I6LAtTPjwXo",df:"https://www.docteur-fitness.com/rowing-assis-a-la-machine-en-prise-neutre"},
+  incline:{yt:"C8wtZWS7wWo",df:"https://www.docteur-fitness.com/developpe-incline-a-la-machine-convergente"},
+  hip:{yt:"pARm1_C9myY",df:"https://www.docteur-fitness.com/hip-thrust-a-la-machine"},
+  shoulder:{yt:"GcY6TZxfS0k",df:"https://www.docteur-fitness.com/exercices-epaules-avec-machine"},
+  triceps:{yt:"nYHToznRQYg",df:"https://www.docteur-fitness.com/exercices-triceps-a-la-poulie"},
+  row2:{yt:"I6LAtTPjwXo",df:"https://www.docteur-fitness.com/rowing-en-pronation-assis-a-la-machine-technogym"},
+  arm:{yt:"g7hiWfUH6i8",df:"https://www.docteur-fitness.com/curl-biceps-assis-a-la-machine"}
+};
+Object.keys(VIDEO_META).forEach(k=>Object.assign(EX[k],VIDEO_META[k]));
+
+function videoEmbed(ex, autoplay=true){
+  const id=ex.yt;
+  if(!id) return `<div class="detailVisual">${visualSVG(ex.visual,true)}</div>`;
+  const auto=autoplay?1:0;
+  const src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=${auto}&mute=1&loop=1&playlist=${id}&controls=1&playsinline=1&rel=0&modestbranding=1`;
+  return `<div class="videoFrame"><iframe src="${src}" title="${ex.name} — démonstration" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager"></iframe><div class="videoTag">DÉMONSTRATION</div></div><div class="videoSource">Vidéo intégrée via YouTube. Conseils et référence d'exercice : Docteur Fitness.</div>`;
+}
+function videoThumb(ex){
+  if(!ex.yt) return `<div class="exerciseVisual">${visualSVG(ex.visual)}</div>`;
+  return `<div class="videoThumb"><img src="https://img.youtube.com/vi/${ex.yt}/mqdefault.jpg" alt="${ex.name}" loading="lazy"></div>`;
+}
+
 const PROGRAMS = {
   A:[["legpress","3×10–12",70,90],["chest","3×10–12",15,90],["lat","3×10–12",35,90],["legcurl","3×12–15",25,75],["lateral","3×12–15",10,60],["curl","2×12–15",15,60],["crunch","2×15–20",20,60]],
   B:[["hack","3×10–12",60,90],["row","3×10–12",25,90],["incline","3×10–12",15,90],["hip","3×10–12",40,90],["shoulder","3×10–12",15,75],["triceps","2×12–15",20,60],["crunch","2×15–20",20,60]],
@@ -569,7 +619,7 @@ const PROGRAMS = {
 };
 
 const DEFAULT = {
-  version:3,
+  version:4,
   onboarded:false,
   startWeight:104,
   weights:[{date:TODAY(),value:104}],
@@ -583,7 +633,7 @@ const DEFAULT = {
   settings:{goalWeight:80,calGoal:2100,proteinGoal:160,weeklyGoal:3,haptics:true,sound:true,gymTime:"15:00",weighDay:1}
 };
 let data;
-try { data = JSON.parse(localStorage.getItem("myGymV3")) || structuredClone(DEFAULT); }
+try { data = JSON.parse(localStorage.getItem("myGymV4")) || structuredClone(DEFAULT); }
 catch(e){ data = structuredClone(DEFAULT); }
 data.settings = Object.assign({}, DEFAULT.settings, data.settings || {});
 data.weights = data.weights || structuredClone(DEFAULT.weights);
@@ -598,7 +648,7 @@ data.measurements = data.measurements || [];
 let selectedProgram="A", crowdMode=false, session=null, timerId=null, timerLeft=0, timerStart=0, pendingWorkout=null, currentMealFile=null, onboardingWeekly=3;
 let audioCtx=null;
 
-function persist(){ localStorage.setItem("myGymV3",JSON.stringify(data)); refreshAll(); }
+function persist(){ localStorage.setItem("myGymV4",JSON.stringify(data)); refreshAll(); }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
 function haptic(pattern=18){ if(data.settings.haptics && navigator.vibrate) navigator.vibrate(pattern); }
 function beep(){
@@ -677,7 +727,7 @@ function renderExerciseList(){
   $("exerciseList").innerHTML=PROGRAMS[selectedProgram].map((x,i)=>{
     const e=EX[x[0]], load=data.loads[selectedProgram+"-"+i] ?? x[2];
     const suggestion=getProgressionSuggestion(selectedProgram,i);
-    return `<div class="exerciseCard" onclick="openExercise('${selectedProgram}',${i})"><div class="exerciseVisual">${visualSVG(e.visual)}</div><div><h4>${e.name}</h4><div class="tiny">${x[1]} · ${load} kg · repos ${x[3]} s</div><div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div>${suggestion?`<div class="chip green" style="margin-top:6px">${suggestion}</div>`:""}</div><span>›</span></div>`;
+    return `<div class="exerciseCard" onclick="openExercise('${selectedProgram}',${i})">${videoThumb(e)}<div><h4>${e.name}</h4><div class="tiny">${x[1]} · ${load} kg · repos ${x[3]} s</div><div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div>${suggestion?`<div class="chip green" style="margin-top:6px">${suggestion}</div>`:""}</div><span>›</span></div>`;
   }).join("");
 }
 function getProgressionSuggestion(p,i){
@@ -694,10 +744,10 @@ function openExercise(p,i){
   const suggestion=getProgressionSuggestion(p,i);
   $("exerciseSheetContent").innerHTML=`
     <div class="row space"><div><div class="kicker">${e.group}</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div>
-    <div class="detailVisual" style="margin-top:11px">${visualSVG(e.visual,true)}</div>
+    <div style="margin-top:11px">${videoEmbed(e,true)}</div>
     <div class="card" style="margin-top:11px"><div class="row space"><div><div class="kicker">Référence</div><div class="stat small">${load} kg</div></div><div class="chip hot">${x[1]}</div></div>${suggestion?`<div class="chip green" style="margin-top:9px">${suggestion}</div>`:""}<div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>
     <div class="card" style="margin-top:11px"><div class="kicker">Exécution</div>${e.tips.map(t=>`<p style="margin:10px 0">• ${t}</p>`).join("")}</div>
-    <div class="card" style="margin-top:11px"><div class="kicker">Si la machine est prise</div><h3 style="margin:7px 0">${e.alts.join(" · ")}</h3></div>
+    <div class="card" style="margin-top:11px"><div class="kicker">Si la machine est prise</div><h3 style="margin:7px 0">${e.alts.join(" · ")}</h3></div><div class="row wrap" style="margin-top:10px"><a class="soft" style="text-decoration:none;display:inline-block" href="${e.df}" target="_blank" rel="noopener">FICHE DOCTEUR FITNESS ↗</a></div>
     <div class="card" style="margin-top:11px"><div class="kicker">Historique</div>${hist.length?hist.map(h=>`<div class="infoRow"><span>${h.date}</span><b>${h.load} kg × ${h.reps} · RPE ${h.rpe}</b></div>`).join(""):`<div class="sub" style="margin-top:8px">Ton historique apparaîtra après ta première séance.</div>`}</div>`;
   $("exerciseSheet").classList.add("open");
 }
@@ -722,7 +772,7 @@ function renderLive(){
   const item=session.items[session.idx], e=EX[item.id];
   $("liveSessionName").textContent=session.express?`EXPRESS ${session.program}.`:`FULL BODY ${session.program}.`;
   $("liveExerciseIndex").textContent=`${session.idx+1} / ${session.items.length}`;
-  $("liveVisual").innerHTML=visualSVG(e.visual,true);
+  $("liveVisual").outerHTML = `<div class="liveVisual" id="liveVisual" style="display:block;height:auto;background:transparent;box-shadow:none;overflow:visible">${videoEmbed(e,true)}</div>`;
   $("liveExerciseName").textContent=e.name;
   $("liveExerciseTarget").textContent=`${item.target} · repos ${item.rest} s`;
   $("liveLoad").textContent=item.load; $("liveReps").textContent=item.reps;
@@ -739,7 +789,7 @@ function validateSet(){
   it.done.push(result); session.setsDone++; session.volume+=it.load*it.reps;
   data.loads[session.program+"-"+it.baseIndex]=it.load;
   const key=session.program+"-"+it.baseIndex; data.exerciseHistory[key]=data.exerciseHistory[key]||[]; data.exerciseHistory[key].push({date:TODAY(),...result});
-  localStorage.setItem("myGymV3",JSON.stringify(data));
+  localStorage.setItem("myGymV4",JSON.stringify(data));
   haptic([22,35,22]); renderLive();
   if(it.done.length<it.sets) startRest(it.rest,false); else if(session.idx<session.items.length-1) startRest(Math.min(it.rest,75),true); else toast("Dernière série validée 🔥");
 }
@@ -903,9 +953,9 @@ function downloadCalendarReminders(){
   ics.push("BEGIN:VEVENT","UID:mygym-weigh@local",`DTSTAMP:${stamp}`,`DTSTART:${nextDow(data.settings.weighDay,12,0)}`,"RRULE:FREQ=WEEKLY","SUMMARY:MyGym — pesée","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Pesée MyGym","END:VALARM","END:VEVENT","END:VCALENDAR");
   const blob=new Blob([ics.join("\r\n")],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyGym-rappels.ics";a.click();toast("Calendrier créé");
 }
-function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyGym-V3-backup.json";a.click();}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyGym-V4-backup.json";a.click();}
 function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);data.settings=Object.assign({},DEFAULT.settings,data.settings||{});persist();toast("Sauvegarde importée")}catch(err){toast("Fichier invalide")}};r.readAsText(f);}
-function resetData(){if(confirm("Tout réinitialiser ? Cela efface l’historique local MyGym.")){localStorage.removeItem("myGymV3");location.reload();}}
+function resetData(){if(confirm("Tout réinitialiser ? Cela efface l’historique local MyGym.")){localStorage.removeItem("myGymV4");location.reload();}}
 
 function chooseWeekly(v,btn){onboardingWeekly=v;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");}
 function finishOnboarding(){
@@ -916,7 +966,7 @@ function finishOnboarding(){
 function refreshHome(){
   const now=new Date(); const hr=now.getHours(); $("greeting").textContent=(hr<12?"Bonjour":hr<18?"Bon après-midi":"Bonsoir")+" Ekin.";
   $("todayLabel").textContent=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-  const rec=recommendedProgram();$("homeWorkout").textContent=`FULL BODY ${rec}.`;$("homeWorkoutMeta").textContent="7 exercices · 45–55 min · machines";
+  const rec=recommendedProgram();$("homeWorkout").textContent=`FULL BODY ${rec}.`;$("homeWorkoutMeta").textContent="7 exercices · vidéos guidées · 45–55 min";
   const w=currentWeight(), goal=data.settings.goalWeight, progress=Math.max(0,Math.min(100,(data.startWeight-w)/(data.startWeight-goal)*100));
   $("homeWeight").textContent=formatKg(w)+" kg";$("weightGoalBar").style.width=progress+"%";
   if(data.weights.length>=2){const prev=data.weights[data.weights.length-2].value,delta=w-prev;$("weightTrend").textContent=(delta<=0?"↘ ":"↗ ")+Math.abs(delta).toFixed(1).replace(".",",")+" kg depuis la dernière pesée";} else $("weightTrend").textContent="Première pesée";

@@ -1,5 +1,5 @@
 
-const CACHE = "mygym-v3-20260907";
+const CACHE = "mygym-v4-video-20260907";
 const CORE = [
   "./","./index.html","./manifest.webmanifest",
   "./brand-logo.png","./icon-192.png","./icon-512.png"
