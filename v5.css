@@ -22,3 +22,26 @@
 input[type="date"],input[type="time"]{max-width:100%;min-width:0}
 @media (max-width:420px){.formRow>input{min-width:0}.nav button{font-size:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#v5DayCard{display:grid;align-content:center;gap:10px;text-align:left}
+#v5WaterTotal{font-size:clamp(20px,5.6vw,27px);letter-spacing:-.7px}
+#v5DayCard .progress{display:block;width:100%}
+#home .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#homeCalRing{width:46px;height:46px;flex-shrink:0}
+#homeCalRing:after{width:36px;height:36px}
+#homeCalRing b{font-size:11px}
+#profilePreview{margin-bottom:10px;color:#66432c}
+#localProfile summary{min-height:44px}
+#home .buttons button[hidden]{display:none}
+#home .hero{min-height:252px}
+#home .buttons{right:12px;gap:6px}
+#home .buttons button{padding:13px 11px;font-size:14px}
+#home .hero h1{max-width:85%}
+@media(max-width:380px){#homeCalRing{display:none}#home .stat{font-size:23px}#home .hero h1{font-size:31px}}
+@media(max-width:600px){input,textarea,select{font-size:16px!important}.iconbtn,.soft,.primary,.accentBtn{min-height:44px}}
+#home .hero{min-height:222px;isolation:isolate;padding:22px}
+#home .hero .blob{width:205px;height:225px;right:-127px;top:-47px;z-index:-1}
+#homeWorkoutMeta{width:70%;color:#5d544d;line-height:1.45}
+#home .hero h1{max-width:76%;font-size:clamp(28px,7.6vw,40px)}
+#home .hero .buttons{left:20px;bottom:19px}
+#home .tiny{color:#655e57}
+@media(max-width:360px){#home .hero{min-height:246px}#home .hero .blob{right:-150px}}

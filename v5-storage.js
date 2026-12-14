@@ -187,7 +187,11 @@ async function importData(e){
     if(parsed?.format==="MyGym-local-profile"){ v5ImportProfile(parsed); return; }
     const full=parsed?.format==="MyGym-backup";
     if(full && (parsed.formatVersion!==1||!Array.isArray(parsed.photos)))throw Error("Format de sauvegarde inconnu.");
-    const s=v5Upgrade(full?parsed.state:parsed,DEFAULT);
+    const payload=full?parsed.state:parsed;
+    if(!v5Object(payload)||!v5Object(payload.settings)||!v5Object(payload.foods)||
+       !["sessions","weights","measurements","favorites"].every(k=>Array.isArray(payload[k])))
+      throw Error("Sauvegarde incomplète. Import annulé.");
+    const s=v5Upgrade(payload,DEFAULT);
     const photos=full?parsed.photos.map(v5PhotoBlob):[];
     if(typeof session!=="undefined"&&session)throw Error("Termine la séance avant d’importer.");
     if(!confirm("Remplacer les journaux et réglages par ce fichier ? Une copie de l’état actuel sera conservée. Les photos existantes ne seront pas supprimées.")) return;
@@ -233,4 +237,34 @@ function v5ImportProfile(p){
   if(r.baselineWeight==null||r.baselineWeight==="")r.baselineWeight=p.regimen.baselineWeight;
   v5Write(next);
   data=next; document.dispatchEvent(new Event("mygym:restore")); refreshAll(); openSettings(); toast("Profil local ajouté, objectifs existants conservés");
+}
+
+// A profile is local input. Never put its contents into a URL or analytics.
+function v5ParseCode(){
+  const [startDate,...values]=$("profileCode").value.trim().replaceAll(",",".").split("|").map(x=>x.trim());
+  const [baselineWeight,goalWeight,calGoal,proteinGoal]=values.map(Number);
+  if(!v5Date(startDate)||startDate>TODAY()||values.length!==4||
+     !values.every(x=>/^\d+(\.\d+)?$/.test(x)&&Number.isFinite(+x)&&+x>0)||
+     baselineWeight>500||goalWeight>500) return null;
+  return {formatVersion:1,settings:{goalWeight,calGoal,proteinGoal},regimen:{startDate,baselineWeight}};
+}
+function v5PreviewCode(){
+  const profile=v5ParseCode(), box=$("profilePreview");
+  if(!profile){box.textContent="Vérifie la date et les quatre valeurs.";return;}
+  const existing=data.v5.health.regimen||{};
+  const start=existing.startDate||profile.regimen.startDate;
+  const weight=existing.baselineWeight||profile.regimen.baselineWeight;
+  const goals=Object.entries(profile.settings).map(([k,v],i)=>{
+    const current=data.settings[k];
+    return v5Number(current??v)+[" kg"," kcal"," g"][i]+(current!=null?" (conservé)":"");
+  });
+  box.textContent="Après application · "+start+" · référence "+v5Number(weight)+" kg · "+goals.join(" · ");
+}
+function v5ApplyCode(){
+  const p=v5ParseCode();
+  if(!p)return v5PreviewCode();
+  try{
+    v5ImportProfile(p);
+    $("localProfile").open=false;
+  }catch(e){$("profilePreview").textContent=e.message;}
 }

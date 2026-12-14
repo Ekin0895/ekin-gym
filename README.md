@@ -28,3 +28,20 @@ python tests/regression.py
 ```
 
 Le test couvre la migration et l’original octet pour octet, l’idempotence, les macros, la pesée, l’export et l’import de photos, les réglages existants et la persistance. Le profil iPhone émulé ne remplace pas un test sur iPhone physique.
+
+## Version 5.0.1
+
+Dans **Réglages → Profil local**, colle une ligne au format
+`AAAA-MM-JJ|poids de référence|objectif de poids|kcal|protéines` (kg et g).
+Vérifie l’aperçu puis applique le profil. Les objectifs déjà définis sont conservés.
+La date et la référence ne créent ni pesée ni injection. Les injections se consignent
+séparément dans **Suivi → Wegovy**.
+
+Le tableau d’accueil suit la journée locale. Les journées libres restent sans
+objectif sportif. Le volume de reprise dépend de la case **Je récupère bien**
+dans **Séance → Régler la reprise**. La semaine 3 réintroduit une troisième
+série sur le premier exercice principal, la semaine 4 sur les deux premiers,
+puis la semaine 5 retrouve le volume initial si la récupération est bonne.
+
+Exécuter aussi `python tests/scenarios.py` pour tester le profil, les séances,
+les reports, les journaux et la réouverture après arrêt du serveur.

@@ -112,6 +112,7 @@ const v5HealthUI = (() => {
     <div id="v5h-weekly-activity"></div>
     ${historyHeading("activity")}${log("activity","Historique quotidien d’activité")}
     <p class="sub">Saisie manuelle uniquement. Aucune connexion à Apple Santé.</p>`;
+  let activeDay;
   function mount(){
     const root = getRoot();
     if(!root || root.dataset.mounted) return;
@@ -128,6 +129,8 @@ const v5HealthUI = (() => {
       el.value=now;
       el.max=now;
     });
+    activeDay=now;
+    root.addEventListener("input",e=>{if(e.target.form)e.target.form.dataset.dirty="true";});
     writeConfig();
     const recordKinds=["water","activity","injections","checkins"];
     recordKinds.forEach(kind=>fillRecord(kind,now));
@@ -156,6 +159,7 @@ const v5HealthUI = (() => {
     if(!validDate(date)) return;
     const h=getState(), entry=h[kind]?.[date];
     els.date.value=date;
+    delete formEl.dataset.dirty;
     const del=formEl.querySelector("[data-delete]");
     if(del) del.hidden=!entry;
     Array.from(els).filter(e=>e.name&&e.name!=="date").forEach(e=>{
@@ -252,8 +256,18 @@ const v5HealthUI = (() => {
     const root=getRoot();
     if(!root?.dataset.mounted)return;
     const h=getState(), now=today(), r=h.regimen??{}, next=planned(h);
+    if(now!==activeDay){
+      for(const kind of ["water","activity","injections","checkins"]){
+        const f=selectForm(kind);
+        if(!f.dataset.dirty&&f.elements.date.value===activeDay)fillRecord(kind,now);
+      }
+      root.querySelectorAll("#v5h-summary-date,[data-history-period]").forEach(el=>{
+        if(el.value===activeDay)el.value=now;
+      });
+      activeDay=now;
+    }
     const waterGoal=inRange(h.waterGoal,1,100000)?h.waterGoal:2000;
-    const stepGoal=inRange(h.stepGoal,1,150000)?h.stepGoal:null;
+    const stepGoal=![0,6].includes(parseDate(now).getDay())&&inRange(h.stepGoal,1,150000)?h.stepGoal:null;
     const datesFor=kind=>{
       const end = root.querySelector(`[data-history-period="${kind}"]`).value;
       return dates7(validDate(end)&&end<=now?end:now);
