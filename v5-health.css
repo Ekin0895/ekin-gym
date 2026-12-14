@@ -1,0 +1,53 @@
+/* Extensions use the existing MyGym theme and card styling. */
+#v5Health {display:grid;gap:14px;min-width:0}
+#v5Health .pageHead h1 {margin:6px 0;font-size:clamp(29px,8vw,42px);letter-spacing:-.05em;line-height:1}
+#v5Health .pageHead p {margin:8px 0 0}
+#v5Health h3 {margin:16px 0 8px;letter-spacing:-.025em}
+#v5Health .v5h-panel {padding:0}
+#v5Health .v5h-panel > summary {cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+#v5Health summary::-webkit-details-marker {display:none}
+#v5Health .v5h-panel-title {display:block;margin-top:3px;font-size:1.35rem;font-weight:840;letter-spacing:-.04em}
+#v5Health .v5h-chevron {font-size:1.3rem;transition:transform .2s ease}
+#v5Health .v5h-panel[open] .v5h-chevron {transform:rotate(180deg)}
+#v5Health .v5h-panel-content {padding:0 18px 18px}
+#v5Health .v5h-callout {background:var(--card2);border-radius:16px;padding:12px;overflow-wrap:anywhere}
+#v5Health .v5h-callout a {display:inline-flex;align-items:center;min-height:44px;color:#793c28}
+#v5Health .v5h-field {min-width:0;display:grid;align-content:start;gap:5px;font-weight:700;font-size:.83rem}
+#v5Health .v5h-field span {overflow-wrap:anywhere}
+#v5Health .v5h-field input, #v5Health .v5h-field select, #v5Health .v5h-field textarea {width:100%;min-width:0;max-width:100%;min-height:46px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:500;box-sizing:border-box}
+#v5Health .v5h-field textarea {resize:vertical}
+#v5Health .v5h-form {display:grid;gap:10px;margin:12px 0 0}
+#v5Health .v5h-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+#v5Health .v5h-today {font-size:1rem;margin:10px 0 7px;font-variant-numeric:tabular-nums}
+#v5Health .v5h-today strong {font-size:1.35rem;letter-spacing:-.04em}
+#v5Health .v5h-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#v5Health button {min-height:44px;max-width:100%;font-size:.875rem;overflow-wrap:anywhere}
+#v5Health button.accentBtn {background:#9e3f22;color:#fff}
+#v5Health button[hidden] {display:none}
+#v5Health .v5h-summary {padding:13px 0 0}
+#v5Health .v5h-log {border-top:1px solid var(--line);margin-top:12px}
+#v5Health .v5h-log > summary {cursor:pointer;font-weight:760;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;min-height:44px}
+#v5Health .v5h-log > summary::after {content:"+";font-size:1.1rem}
+#v5Health .v5h-log[open] > summary::after {content:"−"}
+#v5Health .v5h-log-row {display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+#v5Health .v5h-log-row > div {min-width:0}
+#v5Health .v5h-log-row button {flex:0 0 auto;padding-inline:10px}
+#v5Health .v5h-chart {background:#fff;margin:9px 0;border:1px solid var(--line);border-radius:15px;padding:10px 11px 8px}
+#v5Health .v5h-chart figcaption, #v5Health .v5h-chart-ticks {display:flex;justify-content:space-between;align-items:center;gap:8px}
+#v5Health .v5h-chart-ticks {color:var(--muted);font-size:.7rem}
+#v5Health .v5h-chart svg {display:block;width:100%;max-height:160px}
+#v5Health .v5h-line {stroke:#b54820;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+#v5Health .v5h-point {fill:#b54820}
+#v5Health .v5h-gridline {stroke:var(--line);fill:none}
+#v5Health progress {display:block;width:100%;height:10px;appearance:none;-webkit-appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--line);accent-color:#b54820;margin:8px 0 11px}
+#v5Health progress::-webkit-progress-bar {background:var(--line)}
+#v5Health progress::-webkit-progress-value {background:linear-gradient(90deg,#b54820,var(--orange))}
+#v5Health progress::-moz-progress-bar {background:linear-gradient(90deg,#b54820,var(--orange))}
+#v5Health .v5h-summary-list {padding-left:20px;margin:8px 0;line-height:1.6;font-size:.9rem}
+#v5Health .v5h-empty {margin:6px 0 11px}
+@media (max-width:360px) {
+  #v5Health .v5h-panel > summary,#v5Health .v5h-panel-content {padding-left:13px;padding-right:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #v5Health *,#v5Health *::before,#v5Health *::after {transition:none!important;animation:none!important}
+}

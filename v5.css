@@ -1,0 +1,24 @@
+.v5badge{vertical-align:middle;display:inline-block;margin-left:9px;padding:3px 6px;border-radius:7px;background:#ffe2cc;color:#81381b;font-size:.52em;font-weight:900;letter-spacing:.07em}
+.v5-notice{margin:8px 14px;padding:11px 12px;border-radius:12px;background:#ffead8;color:#702706;font-size:14px;font-weight:700}
+.v5-notice[hidden]{display:none}
+.v5-more{margin-top:13px;font-size:14px}
+.v5-more summary{cursor:pointer;line-height:1.35;padding:9px 0;font-weight:750}
+.v5-more .grid3 input{width:100%;margin-top:5px}
+.v5-macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.v5-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v5-macros:empty{display:none}
+.v5-macros div{padding:9px 5px;text-align:center;border-radius:10px;background:#f8eee5;min-width:0}
+.v5-macros b,.v5-macros small{display:block;font-variant-numeric:tabular-nums}
+.v5-macros small{font-size:10px;color:#62564e}
+.v5-food-actions{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap;text-align:right}
+.v5-food-actions button{min-width:44px;min-height:44px;padding:8px}
+.v5-fav{width:100%;text-align:left;background:transparent}
+.foodRow span:first-child{min-width:0;overflow-wrap:anywhere}
+#measurementSummary{padding-top:10px}
+#weightChart{display:block;width:100%;height:auto;color:#584c44;background:#fff;border-radius:15px}
+#weightChart text{font-size:10px;fill:currentColor}
+.v5-chart-key{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:#57493d}
+.v5-chart-key span:first-child{color:#9e3b1d}
+input[type="date"],input[type="time"]{max-width:100%;min-width:0}
+@media (max-width:420px){.formRow>input{min-width:0}.nav button{font-size:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
