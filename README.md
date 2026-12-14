@@ -1,54 +1,30 @@
-# MyGym V4
+# MyGym V5
 
-Version personnelle complète, conçue pour être installée comme PWA sur iPhone sans coût supplémentaire.
+[Ouvrir MyGym](https://ekin0895.github.io/ekin-gym/) · Application locale, installable et utilisable hors ligne après le premier chargement.
 
-## Remplacer la version actuelle sur GitHub Pages
-1. Télécharge et décompresse `MyGym_V3.zip`.
-2. Dans ton dépôt GitHub Pages, remplace les anciens fichiers par :
-   - index.html
-   - manifest.webmanifest
-   - sw.js
-   - brand-logo.png
-   - icon-192.png
-   - icon-512.png
-3. Commit changes.
-4. Attends 1 à 3 minutes.
-5. Sur iPhone : supprime l'ancienne icône MyGym, ouvre l'URL GitHub Pages dans Safari, recharge, puis Partager > Sur l'écran d'accueil.
+- Full Body A/B/C, démonstrations et conseils V4 conservés. Réglages par exercice, reprise progressive, séance allégée et progression centrée sur le maintien de la force.
+- Planning modifiable du lundi au vendredi, reports ponctuels sans sport le week-end.
+- Suivi de l’eau, des pas et des minutes de marche saisis manuellement. Aucun accès à Apple Santé.
+- Carnet de traitement, prévu pour enregistrer la prescription et les observations, pas pour proposer un dosage. Renseigner ses paramètres dans **Suivi → Wegovy**.
+- Calories, protéines et macros détaillées quand elles sont renseignées. Objectifs personnels modifiables dans **Réglages**.
+- Poids, tendance et mensurations, sans estimation de la masse musculaire.
 
-## V3 inclut
-- Branding MyGym et splash screen
-- Onboarding reprise
-- Accueil animé et interactif
-- Full Body A/B/C machines
-- Fiches exercices détaillées et visuelles
-- Historique charges / reps / RPE
-- Suggestions simples de progression de charge
-- Mode salle blindée + alternatives + déplacer exercice
-- Mode Express 25 min / anti-flemme
-- Séance plein écran, progression live, volume
-- Timer animé, son, notifications de fin de repos, vibration si supportée
-- Résumé de séance / ressenti / affluence
-- Nutrition calories + protéines
-- Favoris / copier hier
-- Photo repas + partage iOS vers ChatGPT sans API payante
-- Poids, courbe, moyenne glissante, paliers
-- Mensurations
-- Photos de progression stockées en IndexedDB
-- Motivation : XP, niveaux, badges, streaks
-- Affluence personnelle On Air Saint-Brice
-- Rappels iPhone gratuits via fichier calendrier .ics
-- Notifications web quand techniquement disponibles
-- Export / import JSON
-- Offline via service worker
+## Données et mise à jour
 
-## Limites iPhone gratuites
-- La vibration via navigateur/PWA dépend de WebKit/iOS et n'est pas garantie.
-- Les notifications Web Push fiables quand l'application est totalement fermée nécessitent normalement une infrastructure push. Pour rester à 0 €, MyGym V4 génère des rappels Calendrier iPhone avec alertes, plus fiables et gratuits.
-- Les données principales sont locales au navigateur. Faire des exports de sauvegarde régulièrement.
+La V5 utilise l’origine, l’identité PWA et la clé locale `myGymV4` de la V4, avec une copie avant migration. Les photos restent dans la même base IndexedDB. L’app ne synchronise ni ne transmet les journaux. Les démonstrations ouvrent un lecteur YouTube avec une connexion. Le partage d’une photo de repas passe uniquement par une action explicite de l’utilisateur, en dehors des journaux locaux.
 
+Utiliser **Réglages → Exporter (avec photos)** pour obtenir un JSON complet. Le fichier n’est pas chiffré. L’import complet remplace les journaux après confirmation, crée une copie locale de l’état précédent et ajoute les photos manquantes sans effacer celles déjà présentes. En cas de retour en arrière, consulter la [procédure de restauration V4](docs/rollback.md).
 
-## V4 — vidéos directement dans MyGym
-La partie séance utilise maintenant des lecteurs YouTube intégrés directement dans les fiches et pendant la séance.
-Les démonstrations restent en streaming : une connexion internet est nécessaire pour la vidéo.
-Les pages Docteur Fitness servent de référence technique et sont accessibles depuis les fiches exercices.
-Les vidéos ne sont pas copiées ni réhébergées dans le dépôt.
+Sur iPhone, ouvrir l’app habituelle en ligne et la recharger si la V4 reste visible. Ne pas supprimer l’app ou les données du site pour forcer la mise à jour. Pour une première installation, ouvrir le site dans Safari puis utiliser **Sur l’écran d’accueil**.
+
+## Tests reproductibles
+
+Application statique sans build. Pour le test navigateur de migration et de restauration avec des données synthétiques :
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium webkit
+python tests/regression.py
+```
+
+Le test couvre la migration et l’original octet pour octet, l’idempotence, les macros, la pesée, l’export et l’import de photos, les réglages existants et la persistance. Le profil iPhone émulé ne remplace pas un test sur iPhone physique.
