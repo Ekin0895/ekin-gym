@@ -11,7 +11,7 @@ def exercise(page):
       };
       for(const ml of [150,250,500])document.querySelector('[data-water-add="'+ml+'"]').click();
       const h=data.v5.health, now=TODAY(), t=v5T();
-      check(h.water[now].ml===900,"water");
+      check(h.water[now].ml===1150,"water");
       submit("water",{ml:625});submit("waterGoal",{value:2400});
       submit("activity",{steps:3500,minutes:32});submit("stepGoal",{value:5500});
       submit("regimen",{dose:1});
@@ -49,12 +49,55 @@ def exercise(page):
       startWorkoutSession("A",false);validateSet();
       check(timerLeft===165&&session.volume===495,"session");skipTimer();finishWorkout();saveWorkout();
       startWorkoutSession("A",false,"light",true);validateSet();skipTimer();finishWorkout();saveWorkout();
-      check(data.loads["A-0"]===55&&data.sessions.length===2,"preserve");
+      check(data.loads["A-0"]===55&&data.sessions.length===3,"preserve");
       $("v5StrengthExercise").value="legpress";v5RenderStrength();
       check($("v5StrengthChart").querySelectorAll("svg").length===2,"strength");
       $("mWaist").value=92;saveMeasurements();
       check(data.measurements.at(-1).waist===92,"waist");
     }""")
+
+def touch_session(page):
+    page.click(".water .quickPlus")
+    assert page.evaluate("data.v5.health.water[TODAY()].ml===250")
+    page.click(".metricList button[onclick*=regimen]")
+    assert page.is_visible('#v5h-regimen [data-form="injections"]')
+    page.click('#healthViews [data-view="activity"]')
+    assert page.is_visible('[data-form="activity"]')
+    page.click('[data-page="training"]')
+    page.click('[data-view="plan"]')
+    assert page.locator('.v5t-plan-day').count()==7
+    page.click('[data-view="stats"]')
+    assert page.is_visible('#v5StrengthExercise')
+    page.click('[data-view="work"]')
+    page.click('#programScroller button:first-child')
+    page.click('#workPane button.primary')
+    for w,h in [(320,568),(375,667),(390,844),(430,932)]:
+        page.set_viewport_size(dict(width=w,height=h))
+        page.wait_for_timeout(120)
+        assert page.evaluate('liveSession.scrollWidth<=innerWidth'),w
+        assert page.evaluate('liveSession.scrollHeight<=liveSession.clientHeight+1'),(w,page.evaluate("[liveSession.scrollHeight,liveSession.clientHeight]"))
+    page.fill('#liveLoad','42.5')
+    page.fill('#liveReps','11')
+    page.click('.adjust button[aria-label*="Ajouter une"]')
+    page.evaluate('window.playerRef=document.querySelector("#liveVisual iframe")')
+    page.click('#commitSet')
+    assert page.evaluate('session.volume===510&&timerLeft>0&&playerRef===document.querySelector("#liveVisual iframe")')
+    page.click('.undo')
+    assert page.evaluate('session.volume===0&&session.setsDone===0&&data.exerciseHistory["A-0"].length===0')
+    page.click('#commitSet')
+    page.click('.resumeSet')
+    page.click('#commitSet')
+    page.click('.resumeSet')
+    assert page.evaluate('session.idx===1&&session.volume===1020')
+    page.click('.studioTop button:last-child')
+    page.click('#exerciseQueue button:nth-child(3)')
+    assert page.evaluate('session.idx===2')
+    page.click('#liveExerciseIndex')
+    page.click('#queue button.primary')
+    page.click('#finishSheet button.primary')
+    assert page.evaluate('data.sessions.at(-1).volume===1020')
+
+
 
 def run(pw, engine, srv):
     url=f"http://127.0.0.1:{srv.server_port}/"
@@ -74,18 +117,28 @@ def run(pw, engine, srv):
         page.click('button[onclick="v5ApplyCode()"]')
         assert page.evaluate('data.settings.proteinGoal===141&&v5Baseline()===93.4&&data.weights.length===0')
         page.evaluate('closeSheet("settingsSheet")')
+        copy=ctx.new_page()
+        copy.set_default_timeout(8000)
+        copy.route("https://**/*",lambda route:route.abort())
+        copy.on("pageerror",lambda e: errors.append(str(e)))
+        copy.goto(url)
+        copy.wait_for_selector("#splash.hide",state="attached")
+        touch_session(copy)
+        copy.close()
+        page.reload()
+        page.wait_for_selector("#splash.hide",state="attached")
         exercise(page)
         for tab in ["training","daily","nutrition","progress","motivation","home"]:
             page.evaluate("t=>switchTab(t)",tab)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),tab
         page.wait_for_function("navigator.serviceWorker.controller!==null")
-        assert page.evaluate("async()=> (await caches.keys()).some(k=>k.endsWith('v5.0.1'))")
+        assert page.evaluate("async()=> (await caches.keys()).some(k=>k.endsWith('v5.1.0'))")
         srv.shutdown()
         srv.server_close()
         if engine=="chromium": ctx.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector("#splash.hide",state="attached")
-        assert page.evaluate("data.sessions.length===2 && data.v5.health.water[TODAY()].ml===625 && data.measurements.length===1")
+        assert page.evaluate("data.sessions.length===3 && data.v5.health.water[TODAY()].ml===625 && data.measurements.length===1")
         if engine=="chromium": assert page.evaluate("!videoEmbed(EX.lat).includes('iframe')")
         assert not errors,errors
         ctx.close()

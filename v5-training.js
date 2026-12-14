@@ -124,7 +124,7 @@ function v5MountTraining() {
   const panel = $("v5TrainingPlanner");
   if (!panel) return;
   panel.innerHTML = `<div class="card"><div class="kicker">Ma semaine</div>
-    <h3>Planning & reprise</h3><div id="v5PlanList"></div>
+    <h3>Mon planning</h3><div id="v5PlanList"></div>
     <details class="v5t-space"><summary>Personnaliser la semaine</summary>
       <form class="v5t-grid v5t-space" id="v5PlanForm" onsubmit="v5SaveWeek(event)">
       ${v5DayNames.slice(1,6).map((text,i) => `<label>${text}<select name="d${i+1}">${v5Kinds.map(k => `<option value="${k}">${v5KindName(k)}</option>`).join("")}</select></label>`).join("")}
@@ -154,7 +154,7 @@ function v5MountTraining() {
     <p>Pour une fatigue légère ou une récupération moyenne : exercices principaux, moins de séries, 30 s de repos en plus. Durée cible : 20 à 30 min.</p>
     <p class="card">Nausées importantes, vertiges ou déshydratation : reporte la séance plutôt que de l’alléger.</p>
     <label class="v5t-check"><input id="v5LightReduce" type="checkbox"> Réduire les charges de 10 % pour aujourd’hui</label>
-    <div class="row wrap v5t-space"><button class="accentBtn" onclick="v5StartLight()">Lancer la séance allégée</button><button class="soft" onclick="closeSheet('v5LightSheet');switchTab('training');$('v5TrainingPlanner').scrollIntoView()">Voir les options de report</button></div>`;
+    <div class="row wrap v5t-space"><button class="accentBtn" onclick="v5StartLight()">Lancer la séance allégée</button><button class="soft" onclick="closeSheet('v5LightSheet');showTraining('plan')">Voir les options de report</button></div>`;
   $("v5PostponeSheet").querySelector(".sheet").innerHTML = `<div class="handle"></div>
     <div class="row space"><h2 style="margin:0">Reporter</h2><button class="iconbtn" aria-label="Fermer" onclick="closeSheet('v5PostponeSheet')">✕</button></div>
     <form class="v5t-space" onsubmit="v5SaveMove(event)">
@@ -235,44 +235,29 @@ function v5StartPlan(source, kind) {
   if (planned && !v5PlannedDone(planned)) startWorkoutSession(kind, false, "normal", false, planned);
 }
 
-function v5TrackActivity(){
-  switchTab("daily");
-  $("v5h-hydration").open=false;
-  $("v5h-activity").open=true;
-}
+function v5TrackActivity(){showHealth("activity")}
 function v5RenderPlan() {
   const now = TODAY(), monday = v5Monday(now), sunday = v5DateAdd(monday,6);
   const items = v5Occurrences(monday,sunday);
-  const next = v5NextPlanned();
-  const p = next?.kind || "A";
   $("v5PlanList").innerHTML = `<p class="sub">Semaine ${v5RepriseWeek()} de reprise · 2 à 3 répétitions en réserve</p>`
   + Array.from({length:7},(_,i) => {
     const date = v5DateAdd(monday, i), slots = items.filter(x => x.date === date);
     const health = data.v5.health, reg = health.regimen ?? {};
     const injectionDay = Number.isInteger(reg.weekday) && reg.weekday>=0 && reg.weekday<=6 ? reg.weekday : 0;
     const showInjection = !!health.injections?.[date] || (v5Day(date)===injectionDay && (!reg.startDate || date>=reg.startDate));
-    const injection = !showInjection ? "" : `<button class="soft v5t-injection" onclick="switchTab('daily');document.getElementById('v5h-regimen').open=true">${health.injections?.[date]?"Injection notée":"Suivi injection"}</button>`;
-    return `<div class="v5t-plan-day"><b>${v5ShortDate(date)}${date === now ? " · aujourd’hui" : ""}</b>${slots.length ? slots.map(x => {
+    const injection = !showInjection ? "" : `<button class="soft v5t-injection" onclick="showHealth('regimen')">${health.injections?.[date]?"Injection notée":"Suivi injection"}</button>`;
+    return `<div class="v5t-plan-day ${date===now?'isToday':''}"><b>${v5DayNames[v5Day(date)].slice(0,3)}<em>${Number(date.slice(-2))}</em></b><div>${slots.length ? slots.map(x => {
       const completed = v5PlannedDone(x);
       return `<div class="row space wrap"><span>${v5KindName(x.kind)}${completed ? " · fait" : ""}${x.source !== x.date ? " · reporté" : ""}</span><div class="row wrap">${date === now && x.kind !== "walk" && !completed ? `<button class="accentBtn" onclick="v5StartPlan('${x.source}','${x.kind}')">Lancer</button>` : ""}${!completed && (date >= now || x.kind !== "walk") ? `<button class="soft" onclick="v5OpenMove('${x.source}','${x.date}','${x.kind}')">Reporter</button>` : ""}</div></div>`;
-    }).join("") : '<span class="sub">Libre de sport</span>'}${injection}</div>`;
+    }).join("") : '<span class="sub">Libre de sport</span>'}${injection}</div></div>`;
   }).join("");
   const week = v5Week();
   for (let i=1;i<=5;i++) $("v5PlanForm").elements.namedItem("d"+i).value = week[i];
   $("v5RecoveryForm").elements.start.value = v5TrainingDate(v5T().start) ? v5T().start : "";
   $("v5RecoveryForm").elements.recover.checked = !!v5T().recover;
 
-  const workout=next?.date===now;
-  const walk=!workout && items.some(x=>x.date===now && x.kind==="walk");
-  const done=items.some(x=>x.date===now && v5PlannedDone(x));
-  $("homeWorkout").textContent=workout ? `FULL BODY ${p}.` : walk ? "MARCHE." : done ? "SÉANCE FAITE." : "JOUR LIBRE.";
-  $("homeWorkoutMeta").textContent=workout ? (v5RepriseWeek()<=2 ? "Reprise · 2 séries par exercice" : "2 à 3 répétitions en réserve") :
-    walk ? "30 minutes à ton rythme" : next ? `Prochaine séance · ${v5ShortDate(next.date)}` : "Repos";
-  $("v5HomeStart").hidden=!workout;
-  $("v5HomeLight").hidden=!workout;
-  $("v5TrackWalk").hidden=!walk;
-  $("v5HomePlan").hidden=workout||walk;
-  $("programDuration").textContent = v5RepriseWeek() <= 2 ? "2 séries / exercice" : "Volume adapté";
+  renderAgenda();
+
 }
 
 function v5History() {

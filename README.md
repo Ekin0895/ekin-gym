@@ -45,3 +45,10 @@ puis la semaine 5 retrouve le volume initial si la récupération est bonne.
 
 Exécuter aussi `python tests/scenarios.py` pour tester le profil, les séances,
 les reports, les journaux et la réouverture après arrêt du serveur.
+
+## Interface 5.1
+
+- L’accueil affiche le jour sélectionné. Un autre jour donne un aperçu du programme. Le bouton + sur la carte Eau ajoute 250 ml.
+- Séance regroupe Programme, Planning et Force. Pendant un exercice, toucher le chiffre pour entrer une charge ou un nombre de répétitions. La liste en haut à droite permet de changer de machine et de terminer une séance partielle.
+- Pendant le repos, on peut corriger une validation, ajuster la durée ou reprendre directement. À la fin du repos, le premier exercice restant est sélectionné à partir de la position courante.
+- Les animations respectent la préférence de réduction des mouvements. Le stockage et les exports conservent le format de la V5.
