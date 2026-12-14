@@ -235,6 +235,11 @@ function v5StartPlan(source, kind) {
   if (planned && !v5PlannedDone(planned)) startWorkoutSession(kind, false, "normal", false, planned);
 }
 
+function v5TrackActivity(){
+  switchTab("daily");
+  $("v5h-hydration").open=false;
+  $("v5h-activity").open=true;
+}
 function v5RenderPlan() {
   const now = TODAY(), monday = v5Monday(now), sunday = v5DateAdd(monday,6);
   const items = v5Occurrences(monday,sunday);
@@ -257,11 +262,16 @@ function v5RenderPlan() {
   $("v5RecoveryForm").elements.start.value = v5TrainingDate(v5T().start) ? v5T().start : "";
   $("v5RecoveryForm").elements.recover.checked = !!v5T().recover;
 
-  $("homeWorkout").textContent = next ? `FULL BODY ${p}.` : "SEMAINE LIBRE.";
-  $("homeWorkoutMeta").textContent = next ? `${next.date === now ? "Aujourd’hui" : v5ShortDate(next.date)} · ${v5RepriseWeek() <= 2 ? "reprise · 2 séries" : "selon ta récupération"}` : "Aucune séance à venir au planning";
-  $("v5HomeStart").hidden = !next || next.date !== now;
-  $("v5HomeLight").hidden = !next || next.date !== now;
-  $("v5HomePlan").hidden = !!next && next.date === now;
+  const workout=next?.date===now;
+  const walk=!workout && items.some(x=>x.date===now && x.kind==="walk");
+  const done=items.some(x=>x.date===now && v5PlannedDone(x));
+  $("homeWorkout").textContent=workout ? `FULL BODY ${p}.` : walk ? "MARCHE." : done ? "SÉANCE FAITE." : "JOUR LIBRE.";
+  $("homeWorkoutMeta").textContent=workout ? (v5RepriseWeek()<=2 ? "Reprise · 2 séries par exercice" : "2 à 3 répétitions en réserve") :
+    walk ? "30 minutes à ton rythme" : next ? `Prochaine séance · ${v5ShortDate(next.date)}` : "Repos";
+  $("v5HomeStart").hidden=!workout;
+  $("v5HomeLight").hidden=!workout;
+  $("v5TrackWalk").hidden=!walk;
+  $("v5HomePlan").hidden=workout||walk;
   $("programDuration").textContent = v5RepriseWeek() <= 2 ? "2 séries / exercice" : "Volume adapté";
 }
 
