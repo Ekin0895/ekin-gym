@@ -31,11 +31,10 @@ function activateViews(id,value,names){
  for(const b of controls.children)b.setAttribute("aria-pressed",b.dataset.view===value);
 }
 function showTraining(view){
- if(!$("training").classList.contains("active"))switchTab("training");
- const panes={work:"workPane",plan:"v5TrainingPlanner",stats:"statsPane"};
- activateViews("trainingViews",view,Object.keys(panes));
- for(const [k,id] of Object.entries(panes))$(id).hidden=k!==view;
- window.scrollTo(0,0);enterPane($(panes[view]));
+ if(view==="plan"){
+   $("scheduleSheet").classList.add("open");$("scheduleSheet").firstElementChild.scrollTop=0;return;
+ }
+ switchTab("training");enterPane($("workPane"));
 }
 function showHealth(view){
  if(!$("daily").classList.contains("active"))switchTab("daily");
@@ -111,7 +110,7 @@ function mountMotion(){
  for(const el of document.querySelectorAll("[data-icon]"))el.innerHTML=iconSvg(el.dataset.icon);
  for(const b of document.querySelectorAll(".nav button"))b.querySelector(".ico").innerHTML=iconSvg(b.dataset.page);
  updateNavigation("home");
- activateViews("trainingViews","work",["work","plan","stats"]);
+ activateViews("progressViews","body",["body","measures","stats"]);
  activateViews("healthViews","hydration",["hydration","activity","regimen"]);
  for(const name of ["activity","regimen"])$("v5h-"+name).hidden=true;
  selectedProgram=recommendedProgram();

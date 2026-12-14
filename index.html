@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta name="mygym-version" content="5.1.0">
+<meta name="mygym-version" content="5.2.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F7F7F5">
@@ -183,6 +183,7 @@ textarea{width:100%;resize:vertical}
 <link rel="stylesheet" href="v5-health.css">
 <link rel="stylesheet" href="v5-training.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <div class="splash" id="splash"><img src="brand-logo.png" alt="MyGym"></div>
@@ -254,44 +255,51 @@ textarea{width:100%;resize:vertical}
    </div>
   </div>
   <div class="metricList">
-    <div><button onclick="switchTab('progress')"><i data-icon="scale"></i><span>Poids<small id="weightTrend"></small></span><b id="homeWeight"></b></button><button class="quickPlus" aria-label="Ajouter une pesée" onclick="openQuickWeight()"><i data-icon="plus"></i></button></div>
+    <div><button onclick="progressView('body')"><i data-icon="scale"></i><span>Poids<small id="weightTrend"></small></span><b id="homeWeight"></b></button><button class="quickPlus" aria-label="Ajouter une pesée" onclick="openQuickWeight()"><i data-icon="plus"></i></button></div>
     <div><button onclick="v5TrackActivity()"><i data-icon="walk"></i>Marche<b id="v5StepsTotal"></b><i data-icon="chevron"></i></button></div>
     <div><button onclick="showHealth('regimen')"><i data-icon="daily"></i>Wegovy<b id="nextDay"></b><i data-icon="chevron"></i></button></div>
   </div>
   <div class="moreTools"><button onclick="openCrowd()" class="soft">Affluence</button><button class="soft" onclick="switchTab('motivation')">Mes badges</button></div>
 </section>
 <section id="training" class="page">
-  <h2 class="sectionTitle">Séance</h2>
-  <div class="segments" id="trainingViews">
-    <button onclick="showTraining('work')" data-view="work">Programme</button>
-    <button onclick="showTraining('plan')" data-view="plan">Planning</button>
-    <button onclick="showTraining('stats')" data-view="stats">Force</button>
-  </div>
-  <div id="v5TrainingPlanner" hidden></div>
+  <div class="dayHeading"><h1>Séance</h1><button class="scheduleLink" onclick="showTraining('plan')" aria-label="Ouvrir le planning" data-icon="calendar"></button></div>
   <div id="workPane">
-  <div class="programScroller" id="programScroller"></div>
-  <div class="card">
-    <div class="row space">
-      <div><div class="kicker">Programme</div><h3 id="programTitle" style="margin:5px 0">FULL BODY A.</h3><div class="sub">7 exercices · Vidéos et conseils</div></div>
-      <div class="chip" id="programDuration">~50 min</div>
-    </div>
-
-    <div class="row wrap" style="margin-top:12px">
-      <button class="primary" onclick="startSelected(false)">Démarrer</button>
-      <button class="soft" onclick="startSelected(true)">Express</button><button class="soft" onclick="v5OpenLight(selectedProgram)">Allégée</button>
-      <button class="soft" id="crowdControl" aria-pressed="false" onclick="toggleCrowdMode()">Salle pleine</button>
-    </div>
-  </div>
-  <div class="row space exerciseHeading"><h3>Exercices</h3><span class="tiny">Démo et réglages</span></div><div id="exerciseList"></div></div>
-  <div id="statsPane" hidden><div id="v5Strength"></div>
-  <div class="card" style="margin-top:12px">
-    <div class="kicker">Dernières séances</div>
-    <div id="recentSessions"></div>
-  </div></div>
+    <div class="programScroller" id="programScroller"></div>
+    <article class="focusCard" id="routine">
+      <div class="plates" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="focusLabel"><span class="pulse"></span><span id="routineTag">Programme</span></div>
+      <h2 id="routineTitle"></h2>
+      <div class="routineMeta"><span id="programTitle"></span> · <span id="programDuration"></span></div>
+      <div class="focusActions">
+        <button class="primary" onclick="startSelected(false)">Démarrer <i data-icon="play"></i></button>
+        <button onclick="openOptions()">Options</button>
+      </div>
+    </article>
+    <div class="row space exerciseHeading"><h3>Exercices</h3><span class="tiny">Démo et réglages</span></div>
+<div id="exerciseList"></div></div>
 </section>
 
 <section id="nutrition" class="page">
   <h2 class="sectionTitle">Nutrition</h2>
+  <article id="foodStudio" class="focusCard">
+    <div class="dish" aria-hidden="true"><i></i></div>
+    <div class="focusLabel"><span class="pulse"></span>Estimation avec ChatGPT</div>
+    <h2>Mon repas</h2>
+    <div class="focusActions"><button onclick="$('mealPhotoInput').click()"><i data-icon="camera"></i> Photo</button><button onclick="$('album').click()">Galerie</button></div>
+  </article>
+  <input id="album" hidden type="file" accept="image/*">
+  <div id="mealPhotoPanel" hidden class="card">
+   <div class="row space"><h3>Photo sélectionnée</h3><button class="iconbtn" onclick="removeMealImage()" aria-label="Retirer la photo">×</button></div>
+   <img id="mealPreview" alt="Photo du repas">
+   <p class="sub">Choisis ChatGPT dans le partage. Si le texte manque, copie la consigne et colle-la avec ta photo.</p>
+   <div class="row wrap"><button class="primary" onclick="shareMeal()">Partager la photo</button><button class="soft" onclick="copyMealPrompt()">Copier la consigne</button></div>
+   <textarea id="promptFallback" readonly hidden aria-label="Consigne à copier"></textarea>
+  </div>
+  <div class="card" id="pastePanel">
+   <button onclick="pasteEstimate()" class="optionLine"><span>Coller l’estimation<small>Remplir les champs avec la réponse de ChatGPT</small></span>›</button>
+   <div hidden id="pasteManual"><textarea aria-label="Réponse ChatGPT" id="mealReply" placeholder="Colle ici la réponse MyGym"></textarea><button class="primary" onclick="applyEstimate($('mealReply').value)">Préremplir</button></div>
+   <p class="tiny" id="mealStatus" role="status" hidden></p>
+  </div>
   <div class="card">
     <div class="row space">
       <div><div class="kicker">Aujourd’hui</div><div class="stat"><span id="nutritionCalories">0</span> kcal</div><div class="tiny">Objectif <span id="nutritionGoal">—</span> · protéines <span id="proteinToday">0</span>/<span id="proteinGoalLabel">—</span> g</div></div>
@@ -301,7 +309,7 @@ textarea{width:100%;resize:vertical}
     <div class="v5-macros" id="v5MacroSummary"></div>
   </div>
 
-  <div class="card" style="margin-top:12px">
+  <div id="addMeal" class="card" style="margin-top:12px">
     <div class="kicker">Ajouter un repas</div>
     <div class="formRow" style="margin-top:9px">
       <input id="foodName" placeholder="Repas / aliment" aria-label="Nom de l’aliment" maxlength="160">
@@ -317,20 +325,10 @@ textarea{width:100%;resize:vertical}
     </details>
     <div class="row wrap" style="margin-top:9px">
       <button class="accentBtn" onclick="addFood()">Ajouter</button>
-      <button class="soft" onclick="document.getElementById('mealPhotoInput').click()">Photo</button>
+
       <button class="soft" onclick="copyYesterday()">Copier hier</button>
     </div>
     <div id="foodList"></div>
-  </div>
-
-  <div id="mealPhotoPanel" hidden class="card" style="margin-top:12px">
-    <div class="kicker">Photo du repas</div>
-    <p class="sub">Pour une estimation, partage cette photo avec ChatGPT depuis ton iPhone.</p>
-    <img id="mealPreview" alt="" style="display:none;width:100%;border-radius:23px;margin-top:11px">
-    <div class="row wrap" id="mealShareActions" style="margin-top:10px;display:none">
-      <button class="accentBtn" onclick="shareMeal()">PARTAGER VERS CHATGPT</button>
-      <button class="soft" onclick="copyMealPrompt()">COPIER LE PROMPT</button>
-    </div>
   </div>
 
   <div class="card" style="margin-top:12px">
@@ -341,12 +339,16 @@ textarea{width:100%;resize:vertical}
 
 <section id="progress" class="page">
   <h2 class="sectionTitle">Progrès</h2>
-  <div class="card">
-    <div class="grid3">
-      <div><div class="kicker">Départ</div><div class="stat small" id="progressStart">—</div><div class="tiny">kg</div></div>
-      <div><div class="kicker">Actuel</div><div class="stat small" id="progressCurrent">—</div><div class="tiny">kg</div></div>
-      <div><div class="kicker">Objectif</div><div class="stat small" id="progressGoal">—</div><div class="tiny">kg</div></div>
-    </div>
+  <div class="segments" id="progressViews"><button data-view="body" onclick="progressView('body')">Poids</button><button data-view="measures" onclick="progressView('measures')">Mesures</button><button data-view="stats" onclick="progressView('stats')">Force</button></div>
+  <div id="bodyPane">
+  <article class="focusCard weightFocus">
+    <div class="focusLabel"><span class="pulse"></span>Poids actuel</div>
+    <div class="row space"><h2><span id="progressCurrent">—</span> kg</h2><b id="weightDelta"></b></div>
+    <div class="goalLine"><span>Départ <b id="progressStart"></b> kg</span><span>Objectif <b id="progressGoal"></b> kg</span></div>
+    <div class="goalRail"><i id="progressTowards"></i></div>
+  </article>
+  <div class="card trendCard">
+    <div class="row space"><h3>Évolution</h3><select id="weightWindow" onchange="drawChart()" aria-label="Période"><option value="7">7 jours</option><option value="30">30 jours</option><option value="90">90 jours</option><option value="0" selected>Tout</option></select></div>
     <svg id="weightChart" role="img" aria-label="Courbe des pesées et tendance" viewBox="0 0 360 145" style="margin-top:14px"></svg>
     <div class="v5-chart-key"><span>● Pesées</span><span>┄ Tendance (7 pesées)</span></div>
     <div class="v5-macros v5-two" id="v5WeightPeriods"></div>
@@ -358,23 +360,31 @@ textarea{width:100%;resize:vertical}
   </div>
 
   <div class="card" style="margin-top:12px">
-    <div class="kicker">Paliers</div>
-    <div id="milestones"></div>
+    <details class="v5-more"><summary>Mes paliers</summary><div id="milestones"></div></details>
   </div>
 
+  <div class="card" style="margin-top:12px"><details class="v5-more"><summary>Historique des pesées</summary><div id="weightHistory"></div></details></div>
+  </div>
+  <div id="measuresPane" hidden>
+  <div class="focusCard measureFocus"><div class="focusLabel"><span class="pulse"></span>Tour de taille</div><h2 id="waistNow"></h2><div id="waistDate"></div></div>
   <div class="card" style="margin-top:12px">
-    <div class="row space"><div><div class="kicker">Mensurations</div><div class="sub">Facultatif, mais utile quand la balance bouge peu.</div></div><button class="soft" onclick="openMeasurements()">+ AJOUTER</button></div>
+    <div class="row space"><div><div class="kicker">Mensurations</div><div class="sub">Dernières valeurs saisies</div></div><button class="soft" onclick="openMeasurements()">+ Ajouter</button></div>
     <div id="measurementSummary"></div>
     <div class="v5-macros v5-two" id="v5WaistPeriods"></div>
     <details class="v5-more"><summary>Historique des mensurations</summary><div id="v5MeasurementsHistory"></div></details>
   </div>
 
   <div class="card" style="margin-top:12px">
-    <div class="row space"><div><div class="kicker">Photos progression</div><div class="sub">Face · profil · dos. Stockées sur ton appareil.</div></div><button class="soft" onclick="document.getElementById('progressPhotoInput').click()">📷</button></div>
+    <div class="row space"><div><div class="kicker">Photos progression</div><div class="sub">Face · profil · dos. Stockées sur ton appareil.</div></div><button class="soft" onclick="document.getElementById('progressPhotoInput').click()" aria-label="Ajouter une photo" data-icon="camera"></button></div>
     <div class="photoGrid" id="photoGrid" style="margin-top:11px"></div>
   </div>
 
-  <div class="card" style="margin-top:12px"><details class="v5-more" open><summary>Historique des pesées</summary><div id="weightHistory"></div></details></div>
+  </div>
+  <div id="statsPane" hidden><div id="v5Strength"></div>
+  <div class="card" style="margin-top:12px">
+    <div class="kicker">Dernières séances</div>
+    <div id="recentSessions"></div>
+  </div></div>
 </section>
 
 <section id="daily" class="page"><h2 class="sectionTitle">Mon suivi</h2>
@@ -419,7 +429,7 @@ textarea{width:100%;resize:vertical}
   <button class="active" data-page="home" onclick="switchTab('home')"><span class="ico"></span>Accueil</button>
   <button data-page="training" onclick="switchTab('training')"><span class="ico"></span>Séance</button>
   <button data-page="nutrition" onclick="switchTab('nutrition')"><span class="ico"></span>Nutrition</button>
-  <button data-page="progress" onclick="switchTab('progress')"><span class="ico"></span>Progrès</button>
+  <button data-page="progress" onclick="progressView('body')"><span class="ico"></span>Progrès</button>
   <button data-page="daily" onclick="switchTab('daily')"><span class="ico"></span>Suivi</button>
 </div></nav>
 </div>
@@ -427,6 +437,12 @@ textarea{width:100%;resize:vertical}
 <input hidden id="mealPhotoInput" type="file" accept="image/*" capture="environment">
 <input hidden id="progressPhotoInput" type="file" accept="image/*" capture="user">
 
+<div class="sheetWrap" id="scheduleSheet"><div class="sheet"><div class="handle"></div><div class="row space"><h2>Ma semaine</h2><button class="iconbtn" aria-label="Fermer" onclick="closeSheet('scheduleSheet')">×</button></div><div id="v5TrainingPlanner"></div></div></div>
+<div class="sheetWrap" id="optionsSheet"><div class="sheet"><div class="handle"></div><div class="row space"><h2>Options de séance</h2><button class="iconbtn" onclick="closeSheet('optionsSheet')">×</button></div>
+<button class="optionLine" onclick="closeSheet('optionsSheet');v5OpenLight(selectedProgram)"><span>Allégée<small>Moins de séries, repos prolongé · 20 à 30 min</small></span>›</button>
+<button class="optionLine" onclick="closeSheet('optionsSheet');startSelected(true)"><span>Express<small>Les quatre premiers exercices</small></span>›</button>
+<button class="optionLine" id="crowdControl" aria-pressed="false" onclick="toggleCrowdMode()"><span>Salle pleine<small>Déplacer une machine occupée en un geste</small></span><i></i></button>
+</div></div>
 <!-- exercise details -->
 <div class="sheetWrap" id="exerciseSheet"><div class="sheet"><div class="handle"></div><div id="exerciseSheetContent"></div></div></div>
 
@@ -435,7 +451,7 @@ textarea{width:100%;resize:vertical}
   <div class="handle"></div>
   <div class="row space"><div><div class="kicker">MyGym</div><h2 style="margin:4px 0">Réglages.</h2></div><button class="iconbtn" onclick="closeSheet('settingsSheet')">✕</button></div>
   <div class="card" style="margin-top:12px">
-    <div class="row"><img src="brand-logo.png" class="logoPreview"><div><b>MyGym</b><div class="tiny">Version 5.1.0</div><div class="chip green" style="margin-top:7px">Stockage local</div></div></div>
+    <div class="row"><img src="brand-logo.png" class="logoPreview"><div><b>MyGym</b><div class="tiny">Version 5.2.0</div><div class="chip green" style="margin-top:7px">Stockage local</div></div></div>
   </div>
   <div class="card" style="margin-top:12px">
     <details class="v5-more" id="localProfile">
@@ -591,6 +607,8 @@ textarea{width:100%;resize:vertical}
 
 <div class="toast" id="toast" role="status"></div><div class="confetti" id="confetti"></div>
 
+<script src="demonstrations.js"></script>
+<script src="studio.js"></script>
 <script src="motion.js"></script>
 <script src="v5-storage.js"></script>
 <script src="v5-health.js"></script>
@@ -638,13 +656,6 @@ const VIDEO_META = {
 };
 Object.keys(VIDEO_META).forEach(k=>Object.assign(EX[k],VIDEO_META[k]));
 
-function videoEmbed(ex, autoplay=true){
-  const id=ex.yt;
-  if(!id || navigator.onLine===false) return `<div class="detailVisual">${visualSVG(ex.visual,true)}</div><p class="tiny">Démo vidéo disponible avec une connexion.</p>`;
-  const auto=autoplay?1:0;
-  const src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=${auto}&mute=1&loop=1&playlist=${id}&controls=1&playsinline=1&rel=0&modestbranding=1`;
-  return `<div class="videoFrame"><iframe src="${src}" title="${ex.name} — démonstration" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager"></iframe><div class="videoTag">DÉMONSTRATION</div></div><div class="videoSource"><a href="https://www.youtube.com/watch?v=${id}" rel="noopener noreferrer" target="_blank">Ouvrir sur YouTube ↗</a> · Docteur Fitness</div>`;
-}
 function videoThumb(ex){
   if(!ex.yt) return `<div class="exerciseVisual">${visualSVG(ex.visual)}</div>`;
   return `<div class="exerciseVisual" aria-label="Démonstration disponible">${visualSVG(ex.visual)}</div>`;
@@ -689,7 +700,7 @@ function beep(){
     o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.24);
   }catch(e){}
 }
-function closeSheet(id){ $(id).classList.remove("open"); if(id==="exerciseSheet") $("exerciseSheetContent").querySelectorAll("iframe").forEach(f=>f.remove()); }
+function closeSheet(id){ $(id).classList.remove("open");  }
 function switchTab(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
@@ -756,6 +767,9 @@ function renderPrograms(){
 function selectProgram(k){ selectedProgram=k; renderPrograms(); enterPane($("exerciseList")); }
 function renderExerciseList(){
   const plans=v5WorkoutItems(selectedProgram,"normal");
+  $("routineTitle").textContent="Full Body "+selectedProgram;
+  const planned=v5NextPlanned();
+  $("routineTag").textContent=planned?.kind===selectedProgram?(planned.date===TODAY()?"Aujourd’hui":"Prévu · "+v5ShortDate(planned.date)):"Musculation";
   $("programTitle").textContent=plans.length+" exercices";
   $("programDuration").textContent=plans.reduce((n,x)=>n+x.sets,0)+" séries";
   $("exerciseList").innerHTML=PROGRAMS[selectedProgram].map((x,i)=>{
@@ -774,7 +788,7 @@ function openExercise(p,i){
   const suggestion=getProgressionSuggestion(p,i);
   $("exerciseSheetContent").innerHTML=`
     <div class="row space"><div><div class="kicker">${e.group}</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div>
-    <div style="margin-top:11px">${videoEmbed(e,true)}</div>
+    <div style="margin-top:11px">${demonstration(x[0])}<a class="sourceVideo" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=${e.yt}">Voir la vidéo originale ↗</a></div>
     <div class="card" style="margin-top:11px"><div class="row space"><div><div class="kicker">Référence</div><div class="stat small">${load} kg</div></div><div class="chip hot">${plan.target} · ${plan.rest} s</div></div>${suggestion?`<div class="chip green" style="margin-top:9px">${suggestion}</div>`:""}<div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>
     ${v5ExerciseSettings(p,i)}
     <div class="card" style="margin-top:11px"><div class="kicker">Exécution</div>${e.tips.map(t=>`<p style="margin:10px 0">• ${t}</p>`).join("")}</div>
@@ -803,7 +817,7 @@ function startWorkoutSession(p,express,mode=express?"express":"normal",lighter=f
   session={program:p,express,mode,start:Date.now(),idx:0,setsDone:0,volume:0,items:arr,planSource:todayPlan?.source||null};
   $("occupied").textContent=crowdMode?"Déplacer à la fin":"Machine prise";
   $("occupied").onclick=crowdMode?moveExerciseToEnd:machineOccupied;
-  $("liveElapsed").textContent="00:00";$("liveRpe").value="7";
+  closeSheet("scheduleSheet");$("liveElapsed").textContent="00:00";$("liveRpe").value="7";
   $("liveSession").classList.add("open"); renderLive(); startElapsed(); haptic(24);
 }
 function startElapsed(){
@@ -818,7 +832,7 @@ function renderLive(){
   const visual=$("liveVisual");
   if(visual.dataset.id!==item.id||!visual.childElementCount){
     $("liveRpe").value="7";$("liveSession").scrollTop=0;visual.dataset.id=item.id;
-    visual.innerHTML=videoEmbed(e,true);
+    visual.innerHTML=demonstration(item.id);
     enterPane(visual);
   }
   $("liveExerciseName").textContent=e.name;
@@ -912,7 +926,7 @@ function addFood(){
   }
   if(!name||food.kcal==null){toast("Ajoute un nom et des calories.");return;}
   (data.foods[TODAY()]??=[]).push(food);
-  if(persist()){toast("Repas ajouté");["foodName",...Object.values(fields)].forEach(id=>$(id).value="");haptic(14);}
+  if(persist()){clearMealEstimate();toast("Repas ajouté");["foodName",...Object.values(fields)].forEach(id=>$(id).value="");haptic(14);}
 }
 function deleteFood(i){data.foods[TODAY()].splice(i,1);persist();}
 function favoriteFood(i){
@@ -926,20 +940,6 @@ function copyYesterday(){
   const d=new Date();d.setDate(d.getDate()-1);const key=v5LocalDay(d), arr=data.foods[key]||[];
   if(!arr.length){toast("Aucun repas hier.");return;} data.foods[TODAY()]=[...(data.foods[TODAY()]||[]),...arr.map(x=>({...x}))];persist();toast("Repas d’hier copiés");
 }
-function mealPrompt(){return "Analyse la photo de mon repas. Identifie les aliments, estime les quantités probables, les calories, protéines, glucides, lipides et fibres. Donne une fourchette réaliste si nécessaire, puis termine par une ligne très claire : TOTAL ESTIMÉ = X kcal / Y g protéines, afin que je puisse le recopier dans MyGym.";}
-function copyMealPrompt(){navigator.clipboard?.writeText(mealPrompt());toast("Prompt copié");}
-async function shareMeal(){
-  if(!currentMealFile){toast("Choisis d’abord une photo.");return;}
-  try{
-    if(navigator.canShare && navigator.canShare({files:[currentMealFile]})){
-      await navigator.share({files:[currentMealFile],text:mealPrompt(),title:"Analyse MyGym"});
-    } else { copyMealPrompt(); toast("Photo non partageable ici : prompt copié."); }
-  }catch(e){ if(e.name!=="AbortError") toast("Partage annulé ou non disponible."); }
-}
-$("mealPhotoInput").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;currentMealFile=f;$("mealPhotoPanel").hidden=false;$("mealPreview").src=URL.createObjectURL(f);$("mealPreview").style.display="block";$("mealShareActions").style.display="flex";
-});
-
 function addWeight(){
   const v=Number($("weightInput").value); if(!(v>0))return; data.weights.push({date:TODAY(),value:v}); $("weightInput").value="";persist();drawChart();haptic([18,25,18]);
 }
@@ -947,9 +947,10 @@ function openQuickWeight(){$("quickWeightSheet").classList.add("open");}
 function addQuickWeight(){const v=Number($("quickWeightInput").value);if(!(v>0))return;data.weights.push({date:TODAY(),value:v});$("quickWeightInput").value="";persist();closeSheet("quickWeightSheet");toast("Poids enregistré");}
 function drawChart(){
   const c=$("weightChart");
-  const all=v5Weights(), pts=all.slice(-30);
+  const all=v5Weights(), days=+$("weightWindow").value;
+  const pts=days?all.filter(x=>x.date>=v5DateAdd(TODAY(),1-days)):all;
   if(!pts.length){
-    c.innerHTML='<text x="180" y="75" text-anchor="middle" fill="#584c44">Pas encore de pesée.</text>';
+    c.innerHTML='<text x="180" y="75" text-anchor="middle" fill="#584c44">Aucune pesée sur cette période.</text>';
     return;
   }
   const moving=pts.map((p,i)=>{
@@ -957,14 +958,16 @@ function drawChart(){
     return values.reduce((a,b)=>a+b.value,0)/values.length;
   });
   const min=Math.floor(Math.min(...pts.map(p=>p.value),...moving)-.25),max=Math.ceil(Math.max(...pts.map(p=>p.value),...moving)+.25);
-  const x=i=>pts.length===1?184:42+i*301/(pts.length-1);
+  const span=Date.parse(pts.at(-1).date)-Date.parse(pts[0].date);
+  const x=i=>pts.length===1?184:42+301*(span?(Date.parse(pts[i].date)-Date.parse(pts[0].date))/span:i/(pts.length-1));
   const y=v=>16+(max-v)*95/Math.max(1,max-min);
   const path=vs=>vs.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
   const axes=[min,(min+max)/2,max].map(v=>`<line x1="42" x2="343" y1="${y(v)}" y2="${y(v)}" stroke="#e9dbcf"/><text x="35" y="${y(v)+4}" text-anchor="end">${formatKg(v)}</text>`).join("");
-  c.innerHTML=axes+
-    `<path d="${path(pts.map(p=>p.value))}" fill="none" stroke="#bd4523" stroke-width="2.5"/>`+
+  c.innerHTML=`<defs><linearGradient id="tint" x2="0" y2="1"><stop stop-color="#ff7735" stop-opacity=".24"/><stop offset="1" stop-color="#ff7735" stop-opacity="0"/></linearGradient></defs>`+axes+
+    `<path d="${path(pts.map(p=>p.value))} L${x(pts.length-1)} 113 L${x(0)} 113Z" fill="url(#tint)"/>`+
+    `<path d="${path(pts.map(p=>p.value))}" fill="none" stroke="#ff6729" stroke-width="2.5"/>`+
     (pts.length>1?`<path d="${path(moving)}" fill="none" stroke="#504242" stroke-width="1.8" stroke-dasharray="4 4"/>`:"")+
-    pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.value)}" r="2.5" fill="#bd4523"><title>${p.date} : ${formatKg(p.value)} kg</title></circle>`).join("")+
+    pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.value)}" r="2.5" fill="#ff6729"><title>${p.date} : ${formatKg(p.value)} kg</title></circle>`).join("")+
     `<text x="${pts.length===1?184:42}" y="133" text-anchor="${pts.length===1?"middle":"start"}">${v5DateLabel(pts[0].date)}</text>`+
     (pts.length>1?`<text x="343" y="133" text-anchor="end">${v5DateLabel(pts.at(-1).date)}</text>`:"");
 }
@@ -1139,6 +1142,7 @@ function refreshProgress(){
   const label=m=>Object.entries(names).filter(([k])=>v5Finite(m[k])).map(([k,n])=>n+" : "+formatKg(m[k])+" cm").join(" · ");
   $("measurementSummary").textContent=last?label(last):"Aucune mensuration enregistrée.";
   const waists=measures.filter(m=>v5Finite(m.waist)).map(m=>({date:m.date,value:m.waist}));
+  updateBodySummary(start,w,goal,waists.at(-1));
   $("v5WaistPeriods").innerHTML=waists.length?v5Periods(waists,"cm"):"";
   $("v5MeasurementsHistory").innerHTML=measures.reverse().map(m=>`<div class="infoRow"><span>${v5DateLabel(m.date)}</span><b>${label(m)}</b></div>`).join("")||"<p class='sub'>Aucune mensuration.</p>";
   drawChart();
@@ -1168,7 +1172,7 @@ function init(){
   if(!data.onboarded && !myGymStorage.blocked && myGymStorage.lastRaw===null)setTimeout(()=>$("onboard").classList.add("open"),420);
   let shownDay=TODAY();
   setInterval(()=>{if(shownDay!==TODAY()){shownDay=TODAY();refreshAll();}},30000);
-  v5MountTraining();v5MountHealth();mountMotion();v5StorageNotice();refreshAll();loadProgressPhotos();initReminders();
+  v5MountTraining();v5MountHealth();mountStudio();mountMotion();v5StorageNotice();refreshAll();loadProgressPhotos();initReminders();
   if("serviceWorker" in navigator){
     let alreadyControlled=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
