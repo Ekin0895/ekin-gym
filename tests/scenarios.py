@@ -1,5 +1,5 @@
 """Run python tests/scenarios.py after installing Playwright browsers."""
-from regression import Quiet, root, sync_playwright, os, tempfile, http, functools, threading, Path
+from regression import PNG, Quiet, root, sync_playwright, os, tempfile, http, functools, threading, Path
 
 def exercise(page):
     page.evaluate("""() => {
@@ -34,7 +34,7 @@ def exercise(page):
         const full=v5WorkoutItems(p,"normal"),light=v5WorkoutItems(p,"light",true);
         check(full.length===7&&full.every(x=>x.sets===2&&(x.main?x.rest>=120&&x.rest<=180:x.rest>=60&&x.rest<=90)),"reprise");
         check(light.length>=2&&light.every(x=>x.main&&x.sets===1&&x.rest===180&&x.load<full[x.baseIndex].load),"light");
-        for(const x of full)check(videoEmbed(EX[x.id]).includes("youtube-nocookie.com/embed/"+EX[x.id].yt)&&EX[x.id].tips.length,"video");
+        for(const x of full)check(demonstration(x.id).includes("<canvas")&&EX[x.id].yt&&EX[x.id].tips.length,"video");
       }
       t.start=v5DateAdd(now,-14);
       check(v5PlanExercise("A",0).sets===2,"recovery off");
@@ -60,15 +60,23 @@ def touch_session(page):
     page.click(".water .quickPlus")
     assert page.evaluate("data.v5.health.water[TODAY()].ml===250")
     page.click(".metricList button[onclick*=regimen]")
+    page.click('#log-injections > summary')
     assert page.is_visible('#v5h-regimen [data-form="injections"]')
     page.click('#healthViews [data-view="activity"]')
     assert page.is_visible('[data-form="activity"]')
     page.click('[data-page="training"]')
-    page.click('[data-view="plan"]')
+    page.click('.scheduleLink')
     assert page.locator('.v5t-plan-day').count()==7
+    page.click('#scheduleSheet .iconbtn')
+    page.click('[data-page="progress"]')
     page.click('[data-view="stats"]')
     assert page.is_visible('#v5StrengthExercise')
-    page.click('[data-view="work"]')
+    page.click('[data-page="nutrition"]')
+    page.locator('#album').set_input_files({"name":"test.png","mimeType":"image/png","buffer":PNG})
+    assert page.is_visible("#mealPreview")
+    page.evaluate("applyEstimate('MYGYM|Test|450|32,5|44|11|6')")
+    assert page.input_value("#foodProtein")=="32.5" and page.input_value("#foodFiber")=="6"
+    page.click('[data-page="training"]')
     page.click('#programScroller button:first-child')
     page.click('#workPane button.primary')
     for w,h in [(320,568),(375,667),(390,844),(430,932)]:
@@ -79,9 +87,15 @@ def touch_session(page):
     page.fill('#liveLoad','42.5')
     page.fill('#liveReps','11')
     page.click('.adjust button[aria-label*="Ajouter une"]')
-    page.evaluate('window.playerRef=document.querySelector("#liveVisual iframe")')
+    page.wait_for_selector('#liveVisual .demoPlay svg')
+    frame=page.evaluate('document.querySelector("#liveVisual canvas").toDataURL()')
+    page.wait_for_timeout(240)
+    assert frame!=page.evaluate('document.querySelector("#liveVisual canvas").toDataURL()')
+    page.click('#liveVisual .demoPlay')
+    page.click('#liveVisual .demoPlay')
+    page.evaluate('window.playerRef=document.querySelector("#liveVisual canvas")')
     page.click('#commitSet')
-    assert page.evaluate('session.volume===510&&timerLeft>0&&playerRef===document.querySelector("#liveVisual iframe")')
+    assert page.evaluate('session.volume===510&&timerLeft>0&&playerRef===document.querySelector("#liveVisual canvas")')
     page.click('.undo')
     assert page.evaluate('session.volume===0&&session.setsDone===0&&data.exerciseHistory["A-0"].length===0')
     page.click('#commitSet')
@@ -132,14 +146,16 @@ def run(pw, engine, srv):
             page.evaluate("t=>switchTab(t)",tab)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),tab
         page.wait_for_function("navigator.serviceWorker.controller!==null")
-        assert page.evaluate("async()=> (await caches.keys()).some(k=>k.endsWith('v5.1.0'))")
+        assert page.evaluate("async()=> (await caches.keys()).some(k=>k.endsWith('v5.2.0'))")
         srv.shutdown()
         srv.server_close()
         if engine=="chromium": ctx.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector("#splash.hide",state="attached")
         assert page.evaluate("data.sessions.length===3 && data.v5.health.water[TODAY()].ml===625 && data.measurements.length===1")
-        if engine=="chromium": assert page.evaluate("!videoEmbed(EX.lat).includes('iframe')")
+        page.evaluate('startSelected(false)')
+        page.wait_for_selector('#liveVisual .demoPlay svg')
+        assert page.locator('iframe').count()==0
         assert not errors,errors
         ctx.close()
         print(engine,"OK",flush=True)

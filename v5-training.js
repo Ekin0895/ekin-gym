@@ -124,7 +124,7 @@ function v5MountTraining() {
   const panel = $("v5TrainingPlanner");
   if (!panel) return;
   panel.innerHTML = `<div class="card"><div class="kicker">Ma semaine</div>
-    <h3>Mon planning</h3><div id="v5PlanList"></div>
+<div id="v5PlanList"></div>
     <details class="v5t-space"><summary>Personnaliser la semaine</summary>
       <form class="v5t-grid v5t-space" id="v5PlanForm" onsubmit="v5SaveWeek(event)">
       ${v5DayNames.slice(1,6).map((text,i) => `<label>${text}<select name="d${i+1}">${v5Kinds.map(k => `<option value="${k}">${v5KindName(k)}</option>`).join("")}</select></label>`).join("")}
@@ -245,7 +245,7 @@ function v5RenderPlan() {
     const health = data.v5.health, reg = health.regimen ?? {};
     const injectionDay = Number.isInteger(reg.weekday) && reg.weekday>=0 && reg.weekday<=6 ? reg.weekday : 0;
     const showInjection = !!health.injections?.[date] || (v5Day(date)===injectionDay && (!reg.startDate || date>=reg.startDate));
-    const injection = !showInjection ? "" : `<button class="soft v5t-injection" onclick="showHealth('regimen')">${health.injections?.[date]?"Injection notée":"Suivi injection"}</button>`;
+    const injection = !showInjection ? "" : `<button class="soft v5t-injection" onclick="closeSheet('scheduleSheet');showHealth('regimen')">${health.injections?.[date]?"Injection notée":"Suivi injection"}</button>`;
     return `<div class="v5t-plan-day ${date===now?'isToday':''}"><b>${v5DayNames[v5Day(date)].slice(0,3)}<em>${Number(date.slice(-2))}</em></b><div>${slots.length ? slots.map(x => {
       const completed = v5PlannedDone(x);
       return `<div class="row space wrap"><span>${v5KindName(x.kind)}${completed ? " · fait" : ""}${x.source !== x.date ? " · reporté" : ""}</span><div class="row wrap">${date === now && x.kind !== "walk" && !completed ? `<button class="accentBtn" onclick="v5StartPlan('${x.source}','${x.kind}')">Lancer</button>` : ""}${!completed && (date >= now || x.kind !== "walk") ? `<button class="soft" onclick="v5OpenMove('${x.source}','${x.date}','${x.kind}')">Reporter</button>` : ""}</div></div>`;

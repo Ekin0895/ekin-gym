@@ -1,8 +1,8 @@
 "use strict";
 
 // Bump this revision whenever the app shell changes or is rolled back.
-const REVISION = "v5.1.0";
-const SHELL_MARKER = '<meta name="mygym-version" content="5.1.0">';
+const REVISION = "v5.2.0";
+const SHELL_MARKER = '<meta name="mygym-version" content="5.2.0">';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `mygym:${SCOPE.pathname}:`;
 const CACHE = PREFIX + REVISION;
@@ -10,7 +10,7 @@ const LEGACY_CACHE = "mygym-v4-video-20260907";
 const INDEX = new URL("index.html", SCOPE).href;
 const CORE = [
   "index.html", "manifest.webmanifest", "brand-logo.png", "icon-192.png",
-  "icon-512.png", "icon.svg", "motion.js", "motion.css", "v5-storage.js", "v5-health.js", "v5-training.js", "v5.css",
+  "icon-512.png", "icon.svg", "motion.js", "motion.css", "demonstrations.js", "studio.js", "studio.css", "v5-storage.js", "v5-health.js", "v5-training.js", "v5.css",
   "v5-health.css", "v5-training.css"
 ].map(path => new URL(path, SCOPE).href);
 

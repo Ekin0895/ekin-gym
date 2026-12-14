@@ -94,12 +94,15 @@ def run(pw, engine, url):
     assert page.locator('#foodList img').count()==0
     assert '7 g' in page.locator('#v5MacroSummary').inner_text()
     tap(page,'button[data-page="progress"]')
+    tap(page,'[data-view="measures"]')
     assert '97,0 cm' in page.locator('#measurementSummary').inner_text()
+    tap(page,'[data-view="body"]')
     assert page.locator('#weightChart path').count()>=2
     new_count=len(get(page)["weights"])
     page.locator('#weightInput').fill('88.2')
     tap(page,'button[onclick="addWeight()"]')
     assert len(get(page)["weights"])==new_count+1
+    tap(page,'[data-view="measures"]')
     page.locator('#progressPhotoInput').set_input_files({"name":"synthetic.png","mimeType":"image/png","buffer":PNG})
     page.wait_for_selector('#photoGrid img')
     tap(page,'button[aria-label="Réglages"]')

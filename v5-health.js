@@ -241,12 +241,10 @@ const v5HealthUI = (() => {
     }else return;
     const saved=persist();
     if(validDate(date))fillRecord(kind,date);
+    if(saved&&formEl.closest("details.v5h-log"))formEl.closest("details.v5h-log").open=false;
     toast(saved===false?"Saisie non enregistrée sur cet appareil.":"Saisie enregistrée");
   }
   const dates7 = end => Array.from({length:7},(_,i)=>step(end,i-6));
-  const daySummary = (value,goal,unit) => inRange(value,0,Infinity)?
-    `<div class="v5h-today"><strong>${number(value)} ${unit}</strong>${goal?`<span> / ${number(goal)} ${unit}</span>`:""}</div>${goal?`<progress value="${Math.min(value,goal)}" max="${goal}" aria-label="Objectif quotidien"></progress>`:""}`:
-    `<div class="v5h-today"><strong>Pas encore saisi</strong>${goal?`<span> · objectif ${number(goal)} ${unit}</span>`:""}</div>`;
   const sum = (records,field,dates) => {
     const xs=dates.map(k=>records?.[k]?.[field]).filter(Number.isFinite);
     return xs.length ? xs.reduce((a,b)=>a+b,0) : null;
@@ -274,12 +272,13 @@ const v5HealthUI = (() => {
     };
     const waterDates=datesFor("water"), activityDates=datesFor("activity");
     root.querySelectorAll('input[name="date"], #v5h-summary-date, [data-history-period]').forEach(el=>{el.max=now;});
-    $("v5h-next").innerHTML=next?
-      `<div><b>Prochaine date prévue</b><div class="v5h-today">${formatDate(next)}</div></div><div class="sub">${inRange(r.baselineWeight,1,500)?`Référence : ${number(r.baselineWeight)} kg.`:""}${inRange(r.dose,0.001,100)?` Dose prescrite saisie : ${number(r.dose)} mg.`:""}</div>`:
-      empty("Renseigne la date de début pour afficher le prochain jour prévu.");
-    $("v5h-hydration-today").innerHTML=daySummary(h.water?.[now]?.ml,waterGoal,"ml");
-    $("v5h-activity-today").innerHTML=daySummary(h.activity?.[now]?.steps,stepGoal,"pas")+
-      `<p class="sub">${Number.isFinite(h.activity?.[now]?.minutes)?`${number(h.activity[now].minutes)} min de marche`:"Aucune durée de marche aujourd’hui"}</p>`;
+    const ml=h.water?.[now]?.ml??0,steps=h.activity?.[now]?.steps,mins=h.activity?.[now]?.minutes;
+    $("v5h-next").innerHTML=todayPanel("Prochaine injection",next?formatDate(next):"À configurer",
+      h.injections?.[now]?"Injection du jour notée":r.dose?"Prescription · "+number(r.dose)+" mg":"Selon ta prescription","calendar");
+    $("v5h-hydration-today").innerHTML=todayPanel("Hydratation",number(ml)+" ml",
+      ml>=waterGoal?"Objectif atteint · "+number(waterGoal)+" ml":"Encore "+number(waterGoal-ml)+" ml sur "+number(waterGoal),"water",ml/waterGoal);
+    $("v5h-activity-today").innerHTML=todayPanel("Marche",Number.isFinite(steps)?number(steps)+" pas":"— pas",
+      (mins!=null?number(mins)+" min":"Durée non saisie")+(stepGoal?" · Objectif "+number(stepGoal)+" pas":""),"walk",stepGoal?steps/stepGoal:null);
     $("v5h-list-water").innerHTML=rowsHTML(h.water,row=>`${number(row.ml)} ml`,"water");
     $("v5h-list-activity").innerHTML=rowsHTML(h.activity,row=>[Number.isFinite(row.steps)?`${number(row.steps)} pas`:"",Number.isFinite(row.minutes)?`${number(row.minutes)} min de marche`:""].filter(Boolean).join(" · "),"activity");
     $("v5h-list-injections").innerHTML=rowsHTML(h.injections,row=>`${Number.isFinite(row.dose)?`${number(row.dose)} mg`:"Dose non renseignée"}${cleanNote(row.note)}`,"injections");

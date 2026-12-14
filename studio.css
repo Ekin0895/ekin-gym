@@ -1,0 +1,98 @@
+/* Shared visual language for the four journals */
+.dayHeading .scheduleLink{width:44px;background:white;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+#routine h2,#foodStudio h2,.weightFocus h2,.measureFocus h2,.summaryHero h2{margin:14px 0 6px;font-size:clamp(28px,8.5vw,39px);line-height:1.04;letter-spacing:-1.45px}
+.routineMeta,.measureFocus>div:last-child,.summaryHero p{color:#d8d6d5;font-size:14px;margin:6px 0 0}
+#routine .focusActions button:last-child,#foodStudio .focusActions button:last-child{color:white;background:#ffffff20}
+#routine .focusActions button:first-child{box-shadow:0 6px 18px #ff692922}
+.plates{position:absolute;inset:0 0 0 auto;width:46%;max-width:245px;z-index:-1;transform:rotate(-27deg);animation:plateLift 6s ease-in-out infinite}
+.plates i,.dish{position:absolute;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#343033 0 10%,#ffb180 11%,#f45717 14%,#d6400a 19%,#ff621d 21%,#ff843d 41%,#dc3f08 44%,#ff7b32 47%,#ff6723 57%,#ffae79 59%,#f65a1d 61%,#d63a06 74%);width:78%;left:13%;top:3%;box-shadow:-4px 9px 0 #b83109,-7px 17px 15px #11080555}
+.plates i:first-child{transform:translate(24%,41%);filter:brightness(.52)}
+.plates i:nth-child(2){transform:translate(12%,20%);filter:brightness(.78)}
+.plates i:last-child{transform:rotateX(41deg)}
+.plates i:nth-child(2),.plates i:first-child{scale:1 .77}
+@keyframes plateLift{50%{transform:rotate(-22deg) translateY(-5px)}}
+#routine #programTitle{font-size:inherit}
+#optionsSheet .optionLine{margin-top:7px}
+.optionLine{border:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:none;width:100%;text-align:left;padding:15px 3px;font-weight:650}
+.optionLine small{font-size:13px;font-weight:400;display:block;margin-top:5px;color:var(--muted)}
+#crowdControl i{width:39px;height:24px;border-radius:20px;position:relative;background:#ddd}
+#crowdControl i:before{content:"";position:absolute;background:white;inset:3px auto auto 3px;width:18px;height:18px;border-radius:50%;transition:.25s}
+#crowdControl[aria-pressed=true] i{background:var(--orange)}
+#crowdControl[aria-pressed=true] i:before{transform:translateX(15px)}
+#v5TrainingPlanner{margin:14px 0}
+#scheduleSheet{z-index:68}
+.demo{background:radial-gradient(ellipse at 68% 32%,#44332e,#262527 51%,#1c1c20);border-radius:20px;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9}
+.demo:before{content:"";position:absolute;inset:0;opacity:.42;background:repeating-radial-gradient(circle at 50% 60%,transparent 0 33px,#ffffff13 34px,transparent 35px)}
+.demo canvas{position:relative;background:transparent;display:block;width:100%;height:100%;border:0}
+.demoPlay{position:absolute;bottom:10px;right:9px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff22;color:#fff;background:#ffffff14}
+.demoPlay svg{width:19px;height:19px}
+.demoTag{position:absolute;left:15px;top:15px;font-size:12px;color:#ddd;font-weight:600}
+.demoTime{height:3px;position:absolute;inset:auto 0 0 0;background:var(--orange);transform-origin:left}
+.sourceVideo{display:block;color:#a23a0e;text-align:right;font-size:14px;padding:13px 3px 4px;font-weight:600;text-decoration:none}
+#liveVisual .demo{width:min(100%,48dvh)}
+#liveVisual .demo canvas{max-height:none}
+@media(max-height:755px){#liveVisual .demo{width:min(100%,42dvh)}}
+.weightFocus,.measureFocus,.summaryHero{padding:21px}
+.weightFocus:before,.measureFocus:before{content:"";inset:0;position:absolute;background:repeating-radial-gradient(ellipse at 105% 140%,transparent 0 15px,#ff99521c 16px,transparent 17px);mask-image:linear-gradient(to left,#000,transparent 75%);z-index:-1}
+#weightDelta{color:#ffb390;font-size:14px;border:1px solid #ffffff19;padding:7px 10px;background:#ffffff0b;border-radius:40px}
+.goalLine{display:flex;justify-content:space-between;font-size:13px;color:#eee;margin:15px 0 9px}
+.goalRail{height:6px;border-radius:10px;background:#ffffff25}
+.goalRail i{display:block;height:100%;border-radius:inherit;background:var(--orange);transition:width .6s var(--ease)}
+.trendCard,#statsPane>.card{margin-top:12px}
+#progress .v5-more{margin:0}
+#progress .card:has(>.v5-more:only-child){padding:9px 16px}
+#progress .v5-more summary{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+#progress .v5-more summary:after{content:"+";font-size:18px}
+#progress .v5-more[open] summary:after{content:"−"}
+#weightWindow{border:none;background:#f6f6f5;font-size:14px!important;font-weight:600;min-height:44px}
+#weightChart text{font-size:12px;fill:#65656a}
+#weightChart path{animation:appear .38s var(--ease)}
+#v5WeightPeriods>div,#v5WaistPeriods>div{display:flex;align-items:center;justify-content:space-between;padding:11px 9px}
+#v5WeightPeriods b,#v5WaistPeriods b{font-size:14px;margin:0}
+#v5Strength>details{padding:12px 16px}
+#v5Strength .v5t-chart{background:#f8f8f6;padding:14px}
+#v5Strength .v5t-chart svg{color:#ff692d}
+#v5h-regimen .v5h-panel-content{display:block}
+#v5Health .v5h-panel{background:none;box-shadow:none;border:0;border-radius:0}
+#v5Health .v5h-panel-content{padding:0}
+#v5Health .v5h-log{margin:9px 0 0;border:none;border-radius:18px;padding:6px 16px;background:white}
+#v5Health .v5h-log>summary{font-size:15px;font-weight:600;min-height:45px}
+#v5Health .v5h-log .v5h-log{padding:0;border-radius:0;border-top:1px solid var(--line)}
+#v5Health .v5h-log[open]{padding-bottom:12px}
+#v5Health .v5h-log.mainLog>summary{font-weight:680}
+#v5Health .v5h-log.mainLog>summary:after{background:#ffede4;color:#bb420e;display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
+#v5Health .v5h-log>summary:after{color:#86868a;font-weight:450}
+#v5Health #v5h-next{margin:0;padding:0;background:transparent}
+#v5Health .v5h-callout,#v5Health .v5h-panel-content>p{font-size:12px;color:#69696c;padding:9px 4px}
+#v5Health .v5h-panel-content>.v5h-actions{gap:9px;margin:11px 0 16px}
+#v5Health [data-water-add]{background:#e2f0ff;min-height:54px;font-size:15px;font-weight:670}
+#v5Health [data-water-add="250"]{background:#1d6dc5;color:white}
+#v5Health .v5h-actions{flex-wrap:wrap}
+#v5Health .v5h-actions button{flex:1 1 auto;padding:10px 7px}
+#v5Health .v5h-form .v5h-actions button{flex-basis:100%}
+#v5Health .v5h-form{gap:12px}
+.summaryHero{--accent:#ff763c;min-height:148px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#v5h-hydration .summaryHero{--accent:#67bcff;background:radial-gradient(ellipse at 93% 48%,#274260,#222327 58%,#19191c)}
+#v5h-activity .summaryHero{--accent:#a9e3cc;background:radial-gradient(ellipse at 93% 48%,#29443d,#222327 58%,#19191c)}
+.summaryHero h2,.summaryHero p{max-width:69%}
+.summaryHero p{line-height:1.4;font-size:13px}
+#v5Health .summaryHero .pulse{background:var(--accent);animation:none}
+.summaryMark{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:25%;max-width:98px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct),#ffffff17 0)}
+.summaryMark:before{content:"";position:absolute;inset:6px;background:#22252a;border-radius:50%}
+.summaryMark svg{z-index:1;width:40%;color:var(--accent);animation:popIn .45s}
+#v5h-regimen .summaryHero h2{font-size:clamp(23px,6.6vw,32px)}
+#v5h-regimen .summaryMark{background:#ff8c4622}
+#v5h-regimen .summaryMark:before{background:none}
+#v5h-regimen .summaryMark svg{width:50%}
+.dish{width:38%;max-width:175px;left:auto;top:7%;right:-2%;border:9px solid #eeeae2;box-shadow:0 7px #bdb8ae,0 16px 27px #0005,inset 0 4px 8px #0002;background:radial-gradient(ellipse at 72% 30%,#ee5228 0 9%,transparent 10%),radial-gradient(ellipse at 35% 77%,#ffaf3d 0 15%,transparent 16%),radial-gradient(ellipse at 48% 35%,#9fb454 0 20%,transparent 21%),radial-gradient(ellipse at 29% 42%,#618c5a 0 22%,transparent 23%),#d3d5bd;transform:rotate(-12deg)}
+.dish i{position:absolute;inset:41% 15% 13% 48%;border-radius:70% 40% 42% 60%;background:repeating-linear-gradient(45deg,#ff8b49 0 7px,#ffc191 8px 10px);box-shadow:0 3px 9px #0002}
+#foodStudio .focusActions svg{width:19px;height:19px}
+#pastePanel,#mealPhotoPanel{margin:11px 0}
+#pastePanel{padding:2px 15px}
+#pastePanel .optionLine{border:none}
+#pasteManual{padding-bottom:14px}
+#pasteManual textarea,#promptFallback{width:100%;height:90px}
+#mealPreview{width:100%;max-height:210px;object-fit:contain;background:#f6f6f5;border-radius:15px}
+#addMeal,#mealPhotoPanel{scroll-margin-top:85px}
+#estimateReview{background:#fff0df;padding:12px;margin-bottom:12px;border-radius:14px;font-size:14px}
+@media(max-width:365px){.summaryHero{padding:16px}.summaryHero h2{font-size:25px}.demoPlay{right:5px;bottom:5px}.demoTag{left:10px;top:10px}#foodStudio .focusActions button{padding-inline:10px}.dish{top:18%}.plates{top:10%}}

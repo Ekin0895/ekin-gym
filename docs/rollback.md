@@ -21,7 +21,7 @@ git show HEAD:sw.js > /tmp/mygym-cache-worker.js
 git restore --source=2a67a4cf03dc8ca7f58730a6ca2a88e45027a531 --staged --worktree -- .
 ```
 
-En gardant le corps du service worker V5, crée un `sw.js` de restauration pour ne pas ressusciter le cache V4 historique : copie `/tmp/mygym-cache-worker.js` vers `sw.js`, donne à `REVISION` une valeur **nouvelle et unique** (par exemple `v4-rollback-1`), mets `SHELL_MARKER` à `null` pour ce HTML V4, puis retire **tous** les fichiers `v5-*.js` et `v5*.css` du tableau `CORE`. Vérifie que le tableau contient uniquement `index.html`, `manifest.webmanifest`, le logo et les icônes qui sont présents dans la V4. Conserve la suppression des anciennes révisions de cache MyGym. Le changement de révision concerne le cache des fichiers de l’app, pas le stockage des données.
+En gardant le corps du service worker V5, crée un `sw.js` de restauration pour ne pas ressusciter le cache V4 historique : copie `/tmp/mygym-cache-worker.js` vers `sw.js`, donne à `REVISION` une valeur **nouvelle et unique** (par exemple `v4-rollback-1`), mets `SHELL_MARKER` à `null` pour ce HTML V4, puis retire **tous** les fichiers `v5-*.js`, `v5*.css`, `motion.js`, `motion.css`, `studio.js`, `studio.css` et `demonstrations.js` du tableau `CORE`. Vérifie que le tableau contient uniquement `index.html`, `manifest.webmanifest`, le logo et les icônes qui sont présents dans la V4. Conserve la suppression des anciennes révisions de cache MyGym. Le changement de révision concerne le cache des fichiers de l’app, pas le stockage des données.
 
 ```sh
 node --check sw.js
