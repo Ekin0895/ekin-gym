@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F5EFE5",
-  "theme_color": "#F5EFE5",
+  "background_color": "#F7F7F5",
+  "theme_color": "#F7F7F5",
   "description": "MyGym V5 : entraînement, nutrition et suivi personnel hors ligne.",
   "icons": [
     {

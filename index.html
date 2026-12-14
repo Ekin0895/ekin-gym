@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta name="mygym-version" content="5.0.1">
+<meta name="mygym-version" content="5.1.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F5EFE5">
+<meta name="theme-color" content="#F7F7F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MyGym">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
 :root{
-  --bg:#F5EFE5;
+  --bg:#F7F7F5;
   --card:#FFFCF7;
   --card2:#F9F3EA;
   --ink:#171614;
@@ -182,6 +182,7 @@ textarea{width:100%;resize:vertical}
 <link rel="stylesheet" href="v5.css">
 <link rel="stylesheet" href="v5-health.css">
 <link rel="stylesheet" href="v5-training.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <div class="splash" id="splash"><img src="brand-logo.png" alt="MyGym"></div>
@@ -189,9 +190,9 @@ textarea{width:100%;resize:vertical}
 <div class="onboard" id="onboard">
   <div class="onboardInner">
     <img src="brand-logo.png" alt="MyGym" style="width:110px;border-radius:28px;box-shadow:var(--shadow2)">
-    <div class="kicker" style="margin-top:24px">Ta reprise commence maintenant</div>
-    <h1 class="title" style="font-size:40px">On fait simple.<br>On fait durable.</h1>
-    <p class="sub">MyGym est réglée pour viser 3 séances réussies par semaine, suivre tes charges, ton poids et tes repas sans te culpabiliser.</p>
+    <div class="kicker" style="margin-top:24px">Bienvenue sur MyGym</div>
+    <h1 class="title" style="font-size:40px">À ton rythme.</h1>
+    <p class="sub">Choisis ton rythme de départ. Tu pourras tout modifier dans Réglages.</p>
     <div class="card" style="margin-top:15px">
       <div class="grid2">
         <label><span class="tiny">Poids actuel</span><input id="obWeight" type="number" min="1" step="0.1" inputmode="decimal" style="width:100%;margin-top:6px"></label>
@@ -206,7 +207,7 @@ textarea{width:100%;resize:vertical}
           <button class="choice" onclick="chooseWeekly(5,this)">5 séances</button>
         </div>
       </div>
-      <button class="accentBtn" style="width:100%;margin-top:15px" onclick="finishOnboarding()">COMMENCER MA REPRISE →</button>
+      <button class="accentBtn" style="width:100%;margin-top:15px" onclick="finishOnboarding()">Découvrir MyGym →</button>
     </div>
   </div>
 </div>
@@ -215,8 +216,8 @@ textarea{width:100%;resize:vertical}
 <header class="topbar">
   <div class="brandword">My<span>Gym</span><sup class="v5badge">V5</sup></div>
   <div class="top-actions">
-    <button class="iconbtn" onclick="switchTab('motivation')" aria-label="Motivation">✦</button>
-    <button class="iconbtn" onclick="openSettings()" aria-label="Réglages">⚙︎</button>
+    <button class="iconbtn" onclick="switchTab('motivation')" aria-label="Motivation" data-icon="award"></button>
+    <button class="iconbtn" onclick="openSettings()" aria-label="Réglages" data-icon="settings"></button>
   </div>
 </header>
 
@@ -224,85 +225,73 @@ textarea{width:100%;resize:vertical}
 <div class="v5-notice" id="v5Update" hidden>Une mise à jour est prête. Termine tes saisies avant de <button type="button" class="soft" onclick="location.reload()">recharger</button>.</div>
 <main>
 <section id="home" class="page active">
-  <div class="greeting"><div class="tiny" id="todayLabel"></div><strong id="greeting">Bonjour.</strong></div>
-  <div class="stack">
-    <div class="card hero click" onclick="goWorkoutTab()">
-      <div class="blob"></div>
-      <div class="kicker" id="v5AgendaTitle">Aujourd’hui</div>
-      <h1 id="homeWorkout">FULL BODY A.</h1>
-      <div class="sub" id="homeWorkoutMeta">7 exercices · vidéos guidées · 45–55 min</div>
-      <div class="buttons row wrap" onclick="event.stopPropagation()">
-        <button class="primary" id="v5HomeStart" onclick="startRecommended(false)">COMMENCER</button>
-        <button id="v5HomeLight" class="soft" onclick="v5OpenLight(recommendedProgram(),v5NextPlanned())">Allégée</button><button id="v5TrackWalk" hidden onclick="v5TrackActivity()">Noter ma marche</button><button class="soft" id="v5HomePlan" onclick="switchTab('training');$('v5TrainingPlanner').scrollIntoView()">Voir le planning</button>
-      </div>
+  <div class="dayHeading"><h1>Aujourd’hui</h1><button onclick="showTraining('plan')" id="todayLabel"></button></div>
+  <div id="weekStrip" aria-label="Cette semaine"></div>
+  <article class="focusCard">
+    <div id="kinetic" aria-hidden="true"></div>
+    <div class="focusLabel"><span class="pulse"></span><span id="v5AgendaTitle">Séance du jour</span></div>
+    <h2 id="homeWorkout"></h2>
+    <div id="homeWorkoutMeta" aria-live="polite"></div>
+    <div class="focusActions">
+      <button id="v5HomeStart" onclick="startRecommended(false)">Démarrer <i data-icon="play"></i></button>
+      <button id="v5HomeLight" onclick="v5OpenLight(recommendedProgram(),v5NextPlanned())">Allégée</button>
+      <button id="v5TrackWalk" hidden onclick="v5TrackActivity()">Noter ma marche</button>
+      <button id="v5HomePlan" hidden onclick="showTraining('plan')">Voir le planning</button>
+      <button id="previewDay" hidden onclick="previewPlan()">Voir le programme</button>
     </div>
-
-    <div class="grid2">
-      <div class="card click" onclick="switchTab('progress')">
-        <div class="kicker">Poids</div><div class="stat" id="homeWeight">—</div>
-        <div class="tiny" id="weightTrend">Ajouter une pesée</div>
-        <div class="progress" style="margin-top:11px"><i id="weightGoalBar"></i></div>
-      </div>
-      <div class="card click" onclick="switchTab('motivation')">
-        <div class="kicker">Semaine</div><div class="stat" id="weekLabel">0 / 3</div>
-        <div class="dots" id="weekDots" style="margin-top:12px"></div>
-        <div class="tiny" id="weekText" style="margin-top:8px">3 séances = semaine réussie.</div>
-      </div>
-    </div>
-
-    <div class="grid2">
-      <div class="card click" onclick="switchTab('nutrition')">
-        <div class="kicker">Nutrition</div>
-        <div class="row space" style="margin-top:8px">
-          <div><div class="stat small" id="homeCalories">0</div><div class="tiny">/ <span id="homeCalGoal">—</span> kcal</div></div>
-          <div class="ring" id="homeCalRing"><b id="homeCalPct">0%</b></div>
-        </div>
-      </div>
-      <button class="card click" id="v5DayCard" onclick="switchTab('daily')">
-        <span class="kicker">Hydratation ›</span><strong id="v5WaterTotal"></strong>
-        <span class="progress"><i id="v5WaterProgress"></i></span>
-        <span class="tiny" id="v5StepsTotal"></span>
-      </button>
-    </div>
-
-    <div class="card click" onclick="switchTab('motivation')">
-      <div class="row space">
-        <div><div class="kicker">Motivation ›</div><div class="stat small" id="momentumText">0 semaine</div><div class="tiny">de régularité</div></div>
-        <div style="font-size:48px">🔥</div>
-      </div>
-      <div class="progress" style="margin-top:13px"><i id="momentumBar"></i></div>
-    </div>
-
-    <div class="grid2"><button class="soft" onclick="openQuickWeight()">+ Pesée</button><button class="soft" onclick="openCrowd()">Affluence</button></div><div hidden id="crowdSummary"></div>
+  </article>
+  <div class="dayHeading sectionRow"><h2>Mes repères</h2><button onclick="switchTab('motivation')"><i data-icon="training"></i><span id="weekLabel"></span> séances</button></div>
+  <div class="metrics">
+   <div class="metric water">
+    <button class="metricLabel" onclick="showHealth('hydration')"><i data-icon="water"></i>Eau</button>
+    <button aria-label="Ajouter 250 ml" class="quickPlus" onclick="quickWater(this)"><i data-icon="plus"></i></button>
+    <button class="metricValue" onclick="showHealth('hydration')"><strong id="v5WaterTotal"></strong><small id="waterTarget"></small><span class="progress"><i id="v5WaterProgress"></i></span></button>
+   </div>
+   <div class="metric food">
+    <button class="metricLabel" onclick="switchTab('nutrition')"><i data-icon="nutrition"></i>Repas</button>
+    <button aria-label="Ajouter un repas" class="quickPlus" onclick="switchTab('nutrition');$('foodName').focus()"><i data-icon="plus"></i></button>
+    <button class="metricValue" onclick="switchTab('nutrition')"><strong><span id="homeCalories"></span> kcal</strong><small id="homeCalGoal"></small><span class="progress"><i id="homeCalRing"></i></span></button>
+   </div>
   </div>
+  <div class="metricList">
+    <div><button onclick="switchTab('progress')"><i data-icon="scale"></i><span>Poids<small id="weightTrend"></small></span><b id="homeWeight"></b></button><button class="quickPlus" aria-label="Ajouter une pesée" onclick="openQuickWeight()"><i data-icon="plus"></i></button></div>
+    <div><button onclick="v5TrackActivity()"><i data-icon="walk"></i>Marche<b id="v5StepsTotal"></b><i data-icon="chevron"></i></button></div>
+    <div><button onclick="showHealth('regimen')"><i data-icon="daily"></i>Wegovy<b id="nextDay"></b><i data-icon="chevron"></i></button></div>
+  </div>
+  <div class="moreTools"><button onclick="openCrowd()" class="soft">Affluence</button><button class="soft" onclick="switchTab('motivation')">Mes badges</button></div>
 </section>
-
 <section id="training" class="page">
-  <h2 class="sectionTitle">Entraînement.</h2><div id="v5TrainingPlanner" class="v5t-space"></div>
-  <div class="card" style="margin-bottom:12px">
-    <div class="row space"><div><div class="kicker">Mode guidé</div><h3 style="margin:5px 0">Chaque exercice a sa vidéo.</h3><div class="sub">Le mouvement se lance directement dans MyGym pendant ta séance. Plus besoin de quitter l’app.</div></div><div style="font-size:38px">▶️</div></div>
+  <h2 class="sectionTitle">Séance</h2>
+  <div class="segments" id="trainingViews">
+    <button onclick="showTraining('work')" data-view="work">Programme</button>
+    <button onclick="showTraining('plan')" data-view="plan">Planning</button>
+    <button onclick="showTraining('stats')" data-view="stats">Force</button>
   </div>
+  <div id="v5TrainingPlanner" hidden></div>
+  <div id="workPane">
   <div class="programScroller" id="programScroller"></div>
   <div class="card">
     <div class="row space">
-      <div><div class="kicker">Programme</div><h3 id="programTitle" style="margin:5px 0">FULL BODY A.</h3><div class="sub">Reprise orientée machines · vidéos directement dans MyGym.</div></div>
+      <div><div class="kicker">Programme</div><h3 id="programTitle" style="margin:5px 0">FULL BODY A.</h3><div class="sub">7 exercices · Vidéos et conseils</div></div>
       <div class="chip" id="programDuration">~50 min</div>
     </div>
-    <div id="exerciseList"></div>
+
     <div class="row wrap" style="margin-top:12px">
-      <button class="primary" onclick="startSelected(false)">LANCER</button>
-      <button class="soft" onclick="startSelected(true)">⚡ EXPRESS</button><button class="soft" onclick="v5OpenLight(selectedProgram)">Allégée</button>
-      <button class="soft" onclick="toggleCrowdMode()">👥 SALLE BLINDÉE</button>
+      <button class="primary" onclick="startSelected(false)">Démarrer</button>
+      <button class="soft" onclick="startSelected(true)">Express</button><button class="soft" onclick="v5OpenLight(selectedProgram)">Allégée</button>
+      <button class="soft" id="crowdControl" aria-pressed="false" onclick="toggleCrowdMode()">Salle pleine</button>
     </div>
   </div>
+  <div class="row space exerciseHeading"><h3>Exercices</h3><span class="tiny">Démo et réglages</span></div><div id="exerciseList"></div></div>
+  <div id="statsPane" hidden><div id="v5Strength"></div>
   <div class="card" style="margin-top:12px">
     <div class="kicker">Dernières séances</div>
     <div id="recentSessions"></div>
-  </div><div id="v5Strength"></div>
+  </div></div>
 </section>
 
 <section id="nutrition" class="page">
-  <h2 class="sectionTitle">Nutrition.</h2>
+  <h2 class="sectionTitle">Nutrition</h2>
   <div class="card">
     <div class="row space">
       <div><div class="kicker">Aujourd’hui</div><div class="stat"><span id="nutritionCalories">0</span> kcal</div><div class="tiny">Objectif <span id="nutritionGoal">—</span> · protéines <span id="proteinToday">0</span>/<span id="proteinGoalLabel">—</span> g</div></div>
@@ -327,17 +316,16 @@ textarea{width:100%;resize:vertical}
       </div>
     </details>
     <div class="row wrap" style="margin-top:9px">
-      <button class="accentBtn" onclick="addFood()">AJOUTER</button>
-      <button class="soft" onclick="document.getElementById('mealPhotoInput').click()">📷 PHOTO</button>
-      <button class="soft" onclick="copyYesterday()">COPIER HIER</button>
+      <button class="accentBtn" onclick="addFood()">Ajouter</button>
+      <button class="soft" onclick="document.getElementById('mealPhotoInput').click()">Photo</button>
+      <button class="soft" onclick="copyYesterday()">Copier hier</button>
     </div>
     <div id="foodList"></div>
   </div>
 
-  <div class="card" style="margin-top:12px">
-    <div class="kicker">Photo → ChatGPT · 0 €</div>
-    <h3 style="margin:7px 0">Pas d’API payante.</h3>
-    <div class="sub">Choisis une photo, puis utilise le partage iPhone. Sélectionne ChatGPT dans la feuille de partage et colle le prompt si besoin.</div>
+  <div id="mealPhotoPanel" hidden class="card" style="margin-top:12px">
+    <div class="kicker">Photo du repas</div>
+    <p class="sub">Pour une estimation, partage cette photo avec ChatGPT depuis ton iPhone.</p>
     <img id="mealPreview" alt="" style="display:none;width:100%;border-radius:23px;margin-top:11px">
     <div class="row wrap" id="mealShareActions" style="margin-top:10px;display:none">
       <button class="accentBtn" onclick="shareMeal()">PARTAGER VERS CHATGPT</button>
@@ -352,7 +340,7 @@ textarea{width:100%;resize:vertical}
 </section>
 
 <section id="progress" class="page">
-  <h2 class="sectionTitle">Progression.</h2>
+  <h2 class="sectionTitle">Progrès</h2>
   <div class="card">
     <div class="grid3">
       <div><div class="kicker">Départ</div><div class="stat small" id="progressStart">—</div><div class="tiny">kg</div></div>
@@ -364,7 +352,7 @@ textarea{width:100%;resize:vertical}
     <div class="v5-macros v5-two" id="v5WeightPeriods"></div>
     <div class="row" style="margin-top:10px">
       <input id="weightInput" type="number" inputmode="decimal" step="0.1" placeholder="Poids du jour" style="flex:1">
-      <button class="accentBtn" onclick="addWeight()">AJOUTER</button>
+      <button class="accentBtn" onclick="addWeight()">Ajouter</button>
     </div>
     <div class="tiny" id="rollingAverage" style="margin-top:8px"></div>
   </div>
@@ -389,10 +377,14 @@ textarea{width:100%;resize:vertical}
   <div class="card" style="margin-top:12px"><details class="v5-more" open><summary>Historique des pesées</summary><div id="weightHistory"></div></details></div>
 </section>
 
-<section id="daily" class="page"><div id="v5Health"></div></section>
+<section id="daily" class="page"><h2 class="sectionTitle">Mon suivi</h2>
+<div class="segments" id="healthViews">
+<button data-view="hydration" onclick="showHealth('hydration')">Eau</button>
+<button data-view="activity" onclick="showHealth('activity')">Activité</button>
+<button data-view="regimen" onclick="showHealth('regimen')">Wegovy</button></div><div id="v5Health"></div></section>
 
 <section id="motivation" class="page">
-  <h2 class="sectionTitle">Motivation.</h2>
+  <h2 class="sectionTitle">Motivation</h2>
   <div class="card" style="text-align:center;padding:26px 18px">
     <div class="kicker">Niveau MyGym</div>
     <div class="level" id="levelNumber">1</div>
@@ -424,11 +416,11 @@ textarea{width:100%;resize:vertical}
 </main>
 
 <nav class="nav"><div class="navInner">
-  <button class="active" data-page="home" onclick="switchTab('home')"><span class="ico">⌂</span>Accueil</button>
-  <button data-page="training" onclick="switchTab('training')"><span class="ico">◫</span>Séance</button>
-  <button data-page="nutrition" onclick="switchTab('nutrition')"><span class="ico">◉</span>Nutrition</button>
-  <button data-page="progress" onclick="switchTab('progress')"><span class="ico">↗</span>Progrès</button>
-  <button data-page="daily" onclick="switchTab('daily')"><span class="ico">✚</span>Suivi</button>
+  <button class="active" data-page="home" onclick="switchTab('home')"><span class="ico"></span>Accueil</button>
+  <button data-page="training" onclick="switchTab('training')"><span class="ico"></span>Séance</button>
+  <button data-page="nutrition" onclick="switchTab('nutrition')"><span class="ico"></span>Nutrition</button>
+  <button data-page="progress" onclick="switchTab('progress')"><span class="ico"></span>Progrès</button>
+  <button data-page="daily" onclick="switchTab('daily')"><span class="ico"></span>Suivi</button>
 </div></nav>
 </div>
 
@@ -443,7 +435,7 @@ textarea{width:100%;resize:vertical}
   <div class="handle"></div>
   <div class="row space"><div><div class="kicker">MyGym</div><h2 style="margin:4px 0">Réglages.</h2></div><button class="iconbtn" onclick="closeSheet('settingsSheet')">✕</button></div>
   <div class="card" style="margin-top:12px">
-    <div class="row"><img src="brand-logo.png" class="logoPreview"><div><b>MyGym</b><div class="tiny">Version 5.0.1 · Données locales</div><div class="chip green" style="margin-top:7px">0 € supplémentaire</div></div></div>
+    <div class="row"><img src="brand-logo.png" class="logoPreview"><div><b>MyGym</b><div class="tiny">Version 5.1.0</div><div class="chip green" style="margin-top:7px">Stockage local</div></div></div>
   </div>
   <div class="card" style="margin-top:12px">
     <details class="v5-more" id="localProfile">
@@ -460,11 +452,11 @@ textarea{width:100%;resize:vertical}
     <div class="settingsRow"><div><b>Calories / jour</b></div><input id="settingsCalGoal" aria-label="Objectif en calories" type="number" style="width:95px"></div>
     <div class="settingsRow"><div><b>Protéines / jour</b></div><input id="settingsProteinGoal" aria-label="Objectif en protéines" type="number" style="width:90px"></div>
     <div class="settingsRow"><div><b>Séances / semaine</b></div><input id="settingsWeeklyGoal" type="number" min="1" max="7" style="width:70px"></div>
-    <button class="primary" style="width:100%;margin-top:13px" onclick="saveSettings()">ENREGISTRER</button>
+    <button class="primary" style="width:100%;margin-top:13px" onclick="saveSettings()">Enregistrer</button>
   </div>
   <div class="card" style="margin-top:12px">
     <div class="kicker">Rappels & haptique</div>
-    <div class="settingsRow"><div><b>Notifications web</b><div class="tiny" id="notifStatus">Non activées</div></div><button class="soft" onclick="enableNotifications()">ACTIVER</button></div>
+    <div class="settingsRow"><div><b>Notifications web</b><div class="tiny" id="notifStatus">Non activées</div></div><button class="soft" onclick="enableNotifications()">Activer</button></div>
     <div class="settingsRow"><div><b>Vibration / haptique</b><div class="tiny">Si iOS / navigateur l’autorise.</div></div><div class="toggle" id="hapticToggle" onclick="toggleHaptics()"><i></i></div></div>
     <div class="settingsRow"><div><b>Son fin de repos</b></div><div class="toggle" id="soundToggle" onclick="toggleSound()"><i></i></div></div>
     <div class="settingsRow"><div><b>Heure salle préférée</b></div><input id="settingsGymTime" type="time" value="15:00"></div>
@@ -526,7 +518,7 @@ textarea{width:100%;resize:vertical}
 <!-- quick weight -->
 <div class="sheetWrap" id="quickWeightSheet"><div class="sheet">
   <div class="handle"></div><div class="row space"><h2 style="margin:0">Poids du jour.</h2><button class="iconbtn" onclick="closeSheet('quickWeightSheet')">✕</button></div>
-  <div class="card" style="margin-top:12px"><input id="quickWeightInput" type="number" step="0.1" inputmode="decimal" placeholder="Poids en kg" style="width:100%;font-size:30px;text-align:center"><button class="accentBtn" style="width:100%;margin-top:10px" onclick="addQuickWeight()">ENREGISTRER</button></div>
+  <div class="card" style="margin-top:12px"><input id="quickWeightInput" type="number" step="0.1" inputmode="decimal" placeholder="Poids en kg" style="width:100%;font-size:30px;text-align:center"><button class="accentBtn" style="width:100%;margin-top:10px" onclick="addQuickWeight()">Enregistrer</button></div>
 </div></div>
 
 <!-- measurements -->
@@ -539,64 +531,67 @@ textarea{width:100%;resize:vertical}
       <label><span class="tiny">Bras</span><input id="mArm" type="number" step="0.1" placeholder="cm" style="width:100%;margin-top:5px"></label>
       <label><span class="tiny">Cuisse</span><input id="mThigh" type="number" step="0.1" placeholder="cm" style="width:100%;margin-top:5px"></label>
     </div>
-    <button class="accentBtn" style="width:100%;margin-top:12px" onclick="saveMeasurements()">ENREGISTRER</button>
+    <button class="accentBtn" style="width:100%;margin-top:12px" onclick="saveMeasurements()">Enregistrer</button>
   </div>
 </div></div>
 
 <!-- live session -->
 <div class="sheetWrap" id="v5LightSheet"><div class="sheet"></div></div><div class="sheetWrap" id="v5PostponeSheet"><div class="sheet"></div></div>
 <div class="live" id="liveSession">
-  <div class="liveHead">
-    <div class="row space"><div><div class="kicker">Séance en cours</div><b id="liveSessionName">FULL BODY A.</b></div><button class="iconbtn" onclick="confirmExit()">✕</button></div>
-    <div class="sessionBar" style="margin-top:10px"><i id="sessionProgress"></i></div>
+ <div class="studio">
+  <header class="studioTop">
+    <button class="plain" aria-label="Quitter la séance" onclick="confirmExit()">×</button>
+    <div><b id="liveSessionName"></b><span id="liveElapsed">00:00</span></div>
+    <button class="plain" aria-label="Vue d’ensemble" onclick="openQueue()" data-icon="list"></button>
+  </header>
+  <div class="sessionBar"><i id="sessionProgress"></i></div>
+  <div class="studioContent">
+    <div class="exerciseHead"><div><button id="liveExerciseIndex" onclick="openQueue()"></button><h2 id="liveExerciseName"></h2></div>
+    <button class="plain" data-icon="info" aria-label="Conseils et historique" onclick="openCurrentExercise()"></button></div>
+    <div id="liveVisual"></div>
+    <div id="liveExerciseTarget"></div>
+    <div id="liveSetPills"></div>
+    <div id="controls">
+    <div class="adjust"><label for="liveLoad">Charge <small>kg</small></label><div><button aria-label="Retirer 2,5 kg" onclick="changeLoad(-2.5)">−</button><input id="liveLoad" type="number" step="any" min="0" max="1000" inputmode="decimal" onfocus="this.select()" onchange="syncLift()"><button aria-label="Ajouter 2,5 kg" onclick="changeLoad(2.5)">+</button></div></div>
+    <div class="adjust"><label for="liveReps">Répétitions</label><div><button aria-label="Retirer une répétition" onclick="changeReps(-1)">−</button><input id="liveReps" type="number" step="1" min="1" max="999" inputmode="numeric" onfocus="this.select()" onchange="syncLift()"><button aria-label="Ajouter une répétition" onclick="changeReps(1)">+</button></div></div>
+    <label class="effort">Effort <select id="liveRpe" aria-label="Effort perçu"><option value="6">6 · Facile</option><option value="7" selected>7 · 3 reps en réserve</option><option value="8">8 · 2 reps en réserve</option><option value="9">9 · 1 rep en réserve</option><option value="10">10 · Aucune réserve</option></select></label>
+    </div>
+    <div id="exerciseComplete" hidden></div>
   </div>
-  <div class="liveBody">
-    <div class="row space"><div class="chip" id="liveExerciseIndex">1 / 7</div><div class="chip" id="liveElapsed">00:00</div></div>
-    <div class="liveVisual" id="liveVisual" style="margin-top:11px"></div>
-    <div class="row space" style="margin-top:15px">
-      <div><div class="kicker">Exercice actuel</div><h2 id="liveExerciseName" style="margin:4px 0"></h2><div class="sub" id="liveExerciseTarget"></div></div>
-      <button class="soft" onclick="openCurrentExercise()">DÉTAILS</button>
-    </div>
-    <div class="setPills" id="liveSetPills"></div>
-    <div class="setEditor">
-      <div class="editor"><div class="kicker">Charge</div><div class="row" style="justify-content:center;margin-top:5px"><button class="roundBtn" onclick="changeLoad(-2.5)">−</button><div class="val" id="liveLoad">0</div><button class="roundBtn" onclick="changeLoad(2.5)">+</button></div><div class="tiny">kg</div></div>
-      <div class="editor"><div class="kicker">Répétitions</div><div class="row" style="justify-content:center;margin-top:5px"><button class="roundBtn" onclick="changeReps(-1)">−</button><div class="val" id="liveReps">10</div><button class="roundBtn" onclick="changeReps(1)">+</button></div><div class="tiny">reps</div></div>
-    </div>
-    <div class="card" style="margin-top:10px">
-      <div class="row space"><div><div class="kicker">Effort</div><div class="tiny">Vise 2 à 3 répétitions en réserve, sans aller à l’échec.</div></div><select id="liveRpe"><option value="6">6 · facile</option><option value="7" selected>7 · 3 reps en réserve</option><option value="8">8 · 2 reps en réserve</option><option value="9">9 · 1 rep en réserve</option><option value="10">10 · 0 rep en réserve</option></select></div>
-    </div>
-    <button class="accentBtn" style="width:100%;margin-top:11px;padding:17px" onclick="validateSet()">VALIDER LA SÉRIE ✓</button>
-    <div class="row wrap" style="margin-top:9px"><button class="soft" onclick="machineOccupied()">👥 MACHINE OCCUPÉE</button><button class="soft" onclick="moveExerciseToEnd()">À LA FIN</button><button class="soft" onclick="nextExercise()">SUIVANT →</button></div>
-    <div class="card" style="margin-top:12px">
-      <div class="kicker">Live</div>
-      <div class="grid3" style="margin-top:8px"><div><div class="stat small" id="liveSetsDone">0</div><div class="tiny">séries</div></div><div><div class="stat small" id="liveVolume">0</div><div class="tiny">kg volume</div></div><div><div class="stat small" id="livePercent">0%</div><div class="tiny">terminé</div></div></div>
-    </div>
-    <button class="primary" style="width:100%;margin-top:14px" onclick="finishWorkout()">TERMINER LA SÉANCE</button>
-  </div>
+  <footer class="studioActions">
+    <div><button id="occupied" onclick="machineOccupied()">Machine prise</button><button onclick="nextExercise()">Exercice suivant →</button></div>
+    <button id="commitSet" onclick="commitLive()"></button>
+  </footer>
+ </div>
 </div>
-
-<!-- rest timer -->
+<div class="sheetWrap" id="queue"><div class="sheet"><div class="handle"></div>
+ <div class="row space"><h2>Ma séance</h2><button class="iconbtn" aria-label="Fermer" onclick="closeSheet('queue')">×</button></div>
+ <div class="totals"><span><b id="liveSetsDone"></b> séries</span><span><b id="liveVolume"></b> kg</span><span id="livePercent"></span></div>
+ <div id="exerciseQueue"></div><button class="soft" onclick="closeSheet('queue');machineOccupied()">Alternatives à cette machine</button>
+ <button class="soft" onclick="closeSheet('queue');moveExerciseToEnd()">Déplacer l’exercice à la fin</button>
+ <button class="primary" onclick="closeSheet('queue');finishWorkout()">Terminer la séance</button>
+</div></div>
 <div class="timer" id="timerScreen">
-  <div style="text-align:center">
-    <div class="kicker">Récupération</div>
-    <div class="timerRing" id="timerRing" style="margin:16px auto"><div class="timerInner"><div class="timerValue" id="timerValue">01:30</div><div class="tiny">respire · hydrate-toi</div></div></div>
-    <h3 id="timerNext" style="margin:0 0 5px">Même exercice</h3><div class="sub" id="timerTip">Prépare ta prochaine série.</div>
-    <div class="row" style="justify-content:center;margin-top:17px"><button class="soft" onclick="adjustTimer(-15)">−15 s</button><button class="accentBtn" onclick="skipTimer()">PASSER</button><button class="soft" onclick="adjustTimer(15)">+15 s</button></div>
-  </div>
+ <div class="restLayout">
+  <div><div class="savedCheck">✓</div><h2>Série validée</h2><div id="savedSet"></div></div>
+  <div class="timerRing" id="timerRing"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" pathLength="100"/></svg><div class="timerInner"><span>Repos</span><div class="timerValue" id="timerValue"></div><div class="restButtons"><button onclick="adjustTimer(-15)">−15 s</button><button onclick="adjustTimer(15)">+15 s</button></div></div></div>
+  <div class="upNext"><span>À suivre</span><h3 id="timerNext"></h3><div id="timerTip"></div></div>
+  <div><button class="resumeSet" onclick="skipTimer()">Reprendre →</button><button class="undo" onclick="undoSet()">Annuler la dernière série</button></div>
+ </div>
 </div>
-
 <!-- finish -->
 <div class="sheetWrap" id="finishSheet"><div class="sheet">
   <div class="handle"></div>
-  <div style="text-align:center;padding:8px 8px 15px"><div style="font-size:62px">🔥</div><h1 style="font-size:34px;margin:4px 0">SÉANCE TERMINÉE.</h1><div class="sub" id="finishMessage">Le plus important aujourd’hui : tu es venu.</div></div>
+  <div style="text-align:center;padding:8px 8px 15px"><div class="savedCheck">✓</div><h1 style="font-size:29px;margin:10px 0">Séance terminée</h1><div class="sub" id="finishMessage">Le plus important aujourd’hui : tu es venu.</div></div>
   <div class="card"><div class="grid3"><div><div class="stat small" id="finishMinutes">0</div><div class="tiny">min</div></div><div><div class="stat small" id="finishSets">0</div><div class="tiny">séries</div></div><div><div class="stat small" id="finishVolume">0</div><div class="tiny">kg volume</div></div></div></div>
   <div class="card" style="margin-top:11px"><div class="kicker">Comment c’était ?</div><div class="row wrap" style="margin-top:9px"><button class="soft" onclick="finishFeeling('dur')">😮‍💨 Difficile</button><button class="soft" onclick="finishFeeling('bien')">🙂 Bien</button><button class="soft" onclick="finishFeeling('top')">🔥 Incroyable</button></div></div>
   <div class="card" style="margin-top:11px"><div class="kicker">Affluence</div><div class="row wrap" style="margin-top:9px"><button class="soft" onclick="finishCrowd('calme')">🙂 Calme</button><button class="soft" onclick="finishCrowd('normale')">👥 Normale</button><button class="soft" onclick="finishCrowd('blindée')">😭 Blindée</button></div></div>
-  <button class="primary" style="width:100%;margin-top:13px" onclick="saveWorkout()">ENREGISTRER</button>
+  <button class="primary" style="width:100%;margin-top:13px" onclick="saveWorkout()">Enregistrer la séance</button>
 </div></div>
 
-<div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
+<div class="toast" id="toast" role="status"></div><div class="confetti" id="confetti"></div>
 
+<script src="motion.js"></script>
 <script src="v5-storage.js"></script>
 <script src="v5-health.js"></script>
 <script src="v5-training.js"></script>
@@ -680,7 +675,8 @@ let selectedProgram="A", crowdMode=false, session=null, timerId=null, timerLeft=
 let audioCtx=null;
 
 function persist(){ const ok=v5Save(data); refreshAll(); return ok; }
-function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+let toastHandle;
+function toast(msg){ clearTimeout(toastHandle);const t=$("toast"); t.textContent=msg; t.classList.add("show"); toastHandle=setTimeout(()=>t.classList.remove("show"),1800); }
 function haptic(pattern=18){ if(data.settings.haptics && navigator.vibrate) navigator.vibrate(pattern); }
 function beep(){
   if(!data.settings.sound) return;
@@ -697,7 +693,7 @@ function closeSheet(id){ $(id).classList.remove("open"); if(id==="exerciseSheet"
 function switchTab(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  window.scrollTo({top:0,behavior:"smooth"});
+  updateNavigation(id);window.scrollTo(0,0);
   if(id==="progress") setTimeout(drawChart,50);
 }
 function goWorkoutTab(){ switchTab("training"); }
@@ -737,31 +733,35 @@ function currentWeight(){
   return last?.value ?? v5Baseline();
 }
 
-function visualSVG(type,large=false){
-  const w=large?220:70,h=large?190:70, stroke=large?6:3, orange="#FF7138", dark="#24211F", pale="#F2C4A8";
-  const body=`<circle cx="${w*.5}" cy="${h*.18}" r="${w*.055}" fill="${dark}"/><path d="M ${w*.5} ${h*.25} L ${w*.5} ${h*.57} M ${w*.5} ${h*.34} L ${w*.3} ${h*.46} M ${w*.5} ${h*.34} L ${w*.7} ${h*.46} M ${w*.5} ${h*.57} L ${w*.36} ${h*.84} M ${w*.5} ${h*.57} L ${w*.64} ${h*.84}" stroke="${dark}" stroke-width="${stroke}" stroke-linecap="round"/>`;
-  let accent="";
-  if(type==="chest") accent=`<ellipse cx="${w*.5}" cy="${h*.33}" rx="${w*.13}" ry="${h*.08}" fill="${orange}" opacity=".9"/>`;
-  if(type==="back") accent=`<path d="M ${w*.4} ${h*.3} Q ${w*.5} ${h*.24} ${w*.6} ${h*.3} L ${w*.57} ${h*.51} Q ${w*.5} ${h*.57} ${w*.43} ${h*.51} Z" fill="${orange}" opacity=".9"/>`;
-  if(type==="legs") accent=`<path d="M ${w*.45} ${h*.57} L ${w*.32} ${h*.83}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/><path d="M ${w*.55} ${h*.57} L ${w*.68} ${h*.83}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/>`;
-  if(type==="glutes") accent=`<ellipse cx="${w*.5}" cy="${h*.56}" rx="${w*.11}" ry="${h*.07}" fill="${orange}"/>`;
-  if(type==="shoulders") accent=`<circle cx="${w*.35}" cy="${h*.34}" r="${w*.045}" fill="${orange}"/><circle cx="${w*.65}" cy="${h*.34}" r="${w*.045}" fill="${orange}"/>`;
-  if(type==="arms") accent=`<path d="M ${w*.48} ${h*.35} L ${w*.29} ${h*.46}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/><path d="M ${w*.52} ${h*.35} L ${w*.71} ${h*.46}" stroke="${orange}" stroke-width="${stroke*2}" stroke-linecap="round"/>`;
-  if(type==="core") accent=`<rect x="${w*.455}" y="${h*.38}" width="${w*.09}" height="${h*.19}" rx="${w*.025}" fill="${orange}"/>`;
-  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x="${w*.12}" y="${h*.88}" width="${w*.76}" height="${h*.025}" rx="4" fill="${pale}"/>${body}${accent}</svg>`;
+function visualSVG(type){
+  const half=`<path d="M29 15 21 18Q16 18 15 26L12 39 7 53 5 61 10 60 11 54 18 43 21 33 23 43 20 57 22 71 21 82 24 95 21 100H29L30 92 31 76 33 57H34V15Z"/>
+    <path d="M28 17 20 21 24 29Q27 31 33 28V21Z" class="chest"/>
+    <path d="M26 18 19 24 23 36 29 42 33 29 32 21Z" class="back"/>
+    <path d="M23 18Q15 18 15 28L21 26 24 21Z" class="shoulders"/>
+    <path d="M16 28 21 26 18 38 14 42 12 40Z" class="arms"/>
+    <path d="M26 31 33 30V46L27 43Z" class="core"/>
+    <path d="M22 48Q26 44 33 47V56Q24 62 20 56Z" class="glutes"/>
+    <path d="M21 50 32 55 29 71 24 70 21 62Z" class="legs"/>
+    <path d="M23 74 28 74 26 90 23 82Z" class="legs"/>
+    <path d="M22 46 33 49M24 72 29 72M20 24 23 32M30 59 28 67" stroke="#fff" fill="none" stroke-width=".9"/>`;
+  return `<svg class="anatomy area-${type}" viewBox="0 0 68 104" aria-hidden="true" fill="#aaaeb5">
+    <path d="M27 8Q27 1 34 1Q41 1 41 8L38 15 39 19 34 23 29 19 30 15Z"/>
+    <g>${half}</g><g transform="translate(68 0) scale(-1 1)">${half}</g></svg>`;
 }
 
 function renderPrograms(){
-  $("programScroller").innerHTML=["A","B","C"].map(k=>`<div class="programCard" onclick="selectProgram('${k}')"><div class="row space"><div><div class="kicker">Full body</div><h2 style="margin:5px 0">${k}.</h2></div><span class="chip ${selectedProgram===k?"hot":""}">${selectedProgram===k?"Sélectionnée":"Voir"}</span></div><div class="sub">7 exercices · machines · ~50 min</div></div>`).join("");
+  $("programScroller").innerHTML=["A","B","C"].map(k=>`<button aria-pressed="${selectedProgram===k}" onclick="selectProgram('${k}')">Full Body ${k}</button>`).join("");
   renderExerciseList();
 }
-function selectProgram(k){ selectedProgram=k; renderPrograms(); }
+function selectProgram(k){ selectedProgram=k; renderPrograms(); enterPane($("exerciseList")); }
 function renderExerciseList(){
-  $("programTitle").textContent=`FULL BODY ${selectedProgram}.`;
+  const plans=v5WorkoutItems(selectedProgram,"normal");
+  $("programTitle").textContent=plans.length+" exercices";
+  $("programDuration").textContent=plans.reduce((n,x)=>n+x.sets,0)+" séries";
   $("exerciseList").innerHTML=PROGRAMS[selectedProgram].map((x,i)=>{
     const e=EX[x[0]], plan=v5PlanExercise(selectedProgram,i), load=plan.load;
     const suggestion=getProgressionSuggestion(selectedProgram,i);
-    return `<div class="exerciseCard" onclick="openExercise('${selectedProgram}',${i})">${videoThumb(e)}<div><h4>${e.name}</h4><div class="tiny">${plan.target} · ${load} kg · repos ${plan.rest} s</div><div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div>${suggestion?`<div class="chip green" style="margin-top:6px">${suggestion}</div>`:""}</div><span>›</span></div>`;
+    return `<div class="exerciseCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="openExercise('${selectedProgram}',${i})">${videoThumb(e)}<div><h4>${e.name}</h4><div class="tiny">${plan.target} · ${load} kg · repos ${plan.rest} s</div><div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div>${suggestion?`<div class="chip green" style="margin-top:6px">${suggestion}</div>`:""}</div><span>›</span></div>`;
   }).join("");
 }
 function getProgressionSuggestion(p,i){
@@ -776,11 +776,12 @@ function openExercise(p,i){
     <div class="row space"><div><div class="kicker">${e.group}</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div>
     <div style="margin-top:11px">${videoEmbed(e,true)}</div>
     <div class="card" style="margin-top:11px"><div class="row space"><div><div class="kicker">Référence</div><div class="stat small">${load} kg</div></div><div class="chip hot">${plan.target} · ${plan.rest} s</div></div>${suggestion?`<div class="chip green" style="margin-top:9px">${suggestion}</div>`:""}<div class="muscles">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>
+    ${v5ExerciseSettings(p,i)}
     <div class="card" style="margin-top:11px"><div class="kicker">Exécution</div>${e.tips.map(t=>`<p style="margin:10px 0">• ${t}</p>`).join("")}</div>
-    <div class="card" style="margin-top:11px"><div class="kicker">Si la machine est prise</div><h3 style="margin:7px 0">${e.alts.join(" · ")}</h3></div><div class="row wrap" style="margin-top:10px"><a class="soft" style="text-decoration:none;display:inline-block" href="${e.df}" target="_blank" rel="noopener">FICHE DOCTEUR FITNESS ↗</a></div>
+    <div class="card" style="margin-top:11px"><div class="kicker">Si la machine est prise</div><h3 style="margin:7px 0">${e.alts.join(" · ")}</h3></div><div class="row wrap" style="margin-top:10px"><a class="soft" style="text-decoration:none;display:inline-block" href="${e.df}" target="_blank" rel="noopener">Fiche Docteur Fitness ↗</a></div>
     <div class="card" style="margin-top:11px"><div class="kicker">Historique</div>${hist.length?hist.map(h=>`<div class="infoRow"><span>${h.date}</span><b>${h.load} kg × ${h.reps} · RPE ${h.rpe}</b></div>`).join(""):`<div class="sub" style="margin-top:8px">Ton historique apparaîtra après ta première séance.</div>`}</div>
-    ${v5ExerciseSettings(p,i)}`;
-  $("exerciseSheet").classList.add("open");
+    `;
+  $("exerciseSheet").classList.add("open");$("exerciseSheet").firstElementChild.scrollTop=0;
 }
 function openCurrentExercise(){ const item=session.items[session.idx]; openExercise(session.program,item.baseIndex); }
 
@@ -789,7 +790,7 @@ function startRecommended(express){
   startWorkoutSession(recommendedProgram(),express,express ? "express" : "normal",false,planned?.date===TODAY()?planned:null);
 }
 function startSelected(express){ startWorkoutSession(selectedProgram,express); }
-function toggleCrowdMode(){ crowdMode=!crowdMode; toast(crowdMode?"Mode salle blindée activé":"Mode salle blindée désactivé"); }
+function toggleCrowdMode(){ crowdMode=!crowdMode;$("crowdControl").setAttribute("aria-pressed",crowdMode);toast(crowdMode?"Mode salle blindée activé":"Mode salle blindée désactivé"); }
 function startWorkoutSession(p,express,mode=express?"express":"normal",lighter=false,planned=null){
   if(session || !PROGRAMS[p]) return;
   selectedProgram=p;
@@ -800,6 +801,9 @@ function startWorkoutSession(p,express,mode=express?"express":"normal",lighter=f
   }
   const todayPlan = planned?.date===TODAY() ? planned : v5Occurrences(TODAY(),TODAY()).find(x=>x.kind===p&&!v5PlannedDone(x));
   session={program:p,express,mode,start:Date.now(),idx:0,setsDone:0,volume:0,items:arr,planSource:todayPlan?.source||null};
+  $("occupied").textContent=crowdMode?"Déplacer à la fin":"Machine prise";
+  $("occupied").onclick=crowdMode?moveExerciseToEnd:machineOccupied;
+  $("liveElapsed").textContent="00:00";$("liveRpe").value="7";
   $("liveSession").classList.add("open"); renderLive(); startElapsed(); haptic(24);
 }
 function startElapsed(){
@@ -809,34 +813,42 @@ function startElapsed(){
 function renderLive(){
   if(!session) return;
   const item=session.items[session.idx], e=EX[item.id];
-  $("liveSessionName").textContent=session.mode==="light"?`ALLÉGÉE ${session.program}.`:session.express?`EXPRESS ${session.program}.`:`FULL BODY ${session.program}.`;
-  $("liveExerciseIndex").textContent=`${session.idx+1} / ${session.items.length}`;
-  $("liveVisual").outerHTML = `<div class="liveVisual" id="liveVisual" style="display:block;height:auto;background:transparent;box-shadow:none;overflow:visible">${videoEmbed(e,true)}</div>`;
+  $("liveSessionName").textContent=(session.mode==="light"?"Allégée ":session.express?"Express ":"Full Body ")+session.program;
+  $("liveExerciseIndex").textContent=`Exercice ${session.idx+1} sur ${session.items.length}  ⌄`;
+  const visual=$("liveVisual");
+  if(visual.dataset.id!==item.id||!visual.childElementCount){
+    $("liveRpe").value="7";$("liveSession").scrollTop=0;visual.dataset.id=item.id;
+    visual.innerHTML=videoEmbed(e,true);
+    enterPane(visual);
+  }
   $("liveExerciseName").textContent=e.name;
-  $("liveExerciseTarget").textContent=`${item.target} · repos ${item.rest} s`;
-  $("liveLoad").textContent=item.load; $("liveReps").textContent=item.reps;
-  $("liveSetPills").innerHTML=Array.from({length:item.sets},(_,i)=>`<div class="setPill ${item.done[i]?"done":""}"><b>Série ${i+1}</b><br>${item.done[i]?`${item.done[i].load}kg × ${item.done[i].reps}`:"À faire"}</div>`).join("");
+  paintLift(item);
   const total=session.items.reduce((a,b)=>a+b.sets,0), done=session.items.reduce((a,b)=>a+b.done.length,0), pct=Math.round(done/total*100);
   $("sessionProgress").style.width=pct+"%"; $("liveSetsDone").textContent=session.setsDone; $("liveVolume").textContent=Math.round(session.volume); $("livePercent").textContent=pct+"%";
 }
-function changeLoad(v){ const it=session.items[session.idx]; it.load=Math.max(0,Math.round((it.load+v)*2)/2); $("liveLoad").textContent=it.load; haptic(8); }
-function changeReps(v){ const it=session.items[session.idx]; it.reps=Math.max(1,it.reps+v); $("liveReps").textContent=it.reps; haptic(8); }
+function changeLoad(v){const it=session.items[session.idx];it.load=Math.min(1000,Math.max(0,Math.round((it.load+v)*100)/100));paintNumber(it.load);haptic(8)}
+function changeReps(v){const it=session.items[session.idx];it.reps=Math.min(999,Math.max(1,it.reps+v));$("liveReps").value=it.reps;haptic(8)}
 function validateSet(){
+  if(!session||$("timerScreen").classList.contains("open")||!syncLift())return;
   const it=session.items[session.idx]; if(it.done.length>=it.sets){ nextExercise(); return; }
   const rpe=Number($("liveRpe").value||7);
   const result={load:it.load,reps:it.reps,rpe,mode:session.mode};
+  const oldLoad=data.loads[session.program+"-"+it.baseIndex];
   it.done.push(result); session.setsDone++; session.volume+=it.load*it.reps;
   if(session.mode!=="light") data.loads[session.program+"-"+it.baseIndex]=it.load;
   const key=session.program+"-"+it.baseIndex; data.exerciseHistory[key]=data.exerciseHistory[key]||[]; data.exerciseHistory[key].push({date:TODAY(),...result});
-  v5Save(data);
+  session.undo={it,key,oldLoad,record:data.exerciseHistory[key].at(-1)};
+  if(!v5Save(data)){undoSet(false);alert("Échec de sauvegarde. Série annulée. Vérifie le stockage disponible.");return}
   haptic([22,35,22]); renderLive();
-  if(it.done.length<it.sets) startRest(it.rest,false); else if(session.idx<session.items.length-1) startRest(it.rest,true); else toast("Dernière série validée 🔥");
+  const target=nextPending();
+  if(target>=0)startRest(it.rest,target);
+  else toast("Toutes les séries sont validées");
 }
-function nextExercise(){ if(session.idx<session.items.length-1){session.idx++;renderLive();haptic(14);} else toast("Dernier exercice."); }
+function nextExercise(){if(session.idx<session.items.length-1)jumpLift(session.idx+1);else openQueue()}
 function machineOccupied(){
   const it=session.items[session.idx], e=EX[it.id];
-  $("exerciseSheetContent").innerHTML=`<div class="row space"><div><div class="kicker">Machine occupée</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div><div class="card" style="margin-top:12px"><div class="kicker">Alternatives</div>${e.alts.map(a=>`<div class="quickAction"><div class="quickIcon">↔️</div><div><b>${a}</b><div class="tiny">Alternative proche</div></div><span>›</span></div>`).join("")}</div><button class="soft" style="width:100%;margin-top:10px" onclick="closeSheet('exerciseSheet');moveExerciseToEnd()">REMETTRE CET EXERCICE À LA FIN</button>`;
-  $("exerciseSheet").classList.add("open");
+  $("exerciseSheetContent").innerHTML=`<div class="row space"><div><div class="kicker">Machine occupée</div><h2 style="margin:4px 0">${e.name}</h2></div><button class="iconbtn" onclick="closeSheet('exerciseSheet')">✕</button></div><div class="card" style="margin-top:12px"><div class="kicker">Alternatives</div>${e.alts.map(a=>`<div class="quickAction"><div class="quickIcon">↔️</div><div><b>${a}</b><div class="tiny">Alternative proche</div></div><span>›</span></div>`).join("")}</div><button class="soft" style="width:100%;margin-top:10px" onclick="closeSheet('exerciseSheet');moveExerciseToEnd()">Déplacer à la fin</button>`;
+  $("exerciseSheet").classList.add("open");$("exerciseSheet").firstElementChild.scrollTop=0;
 }
 function moveExerciseToEnd(){
   if(!session || session.idx>=session.items.length-1){toast("Déjà en dernier.");return;}
@@ -845,23 +857,33 @@ function moveExerciseToEnd(){
 function confirmExit(){ if(confirm("Quitter la séance en cours ?")){clearInterval(window.mygymElapsed);skipTimer();session=null;$("liveVisual").replaceChildren();$("liveSession").classList.remove("open");} }
 
 let restDeadline;
-function startRest(sec,next){
+function startRest(sec,target){
   restDeadline=Date.now()+sec*1000;
   timerStart=sec; timerLeft=sec; $("timerScreen").classList.add("open");
-  $("timerNext").textContent=next&&session.idx<session.items.length-1?`Ensuite : ${EX[session.items[session.idx+1].id].name}`:"Même exercice";
-  $("timerTip").textContent=next?"Tu peux passer avant la fin si tu es prêt.":"Prépare ta prochaine série.";
+  session.afterRest=target;
+  const before=session.items[session.idx],up=session.items[target];
+  $("savedSet").textContent=EX[before.id].name+" · "+v5Number(before.load)+" kg × "+before.reps;
+  $("timerNext").textContent=EX[up.id].name;
+  $("timerTip").textContent=`Série ${up.done.length+1}/${up.sets} · ${v5Number(up.load)} kg × ${up.reps}`;
   updateTimer(); clearInterval(timerId);
   timerId=setInterval(()=>{timerLeft=Math.max(0,Math.ceil((restDeadline-Date.now())/1000));updateTimer();if(timerLeft<=0){skipTimer();haptic([80,60,80]);beep();notifyNow("Repos terminé","Ta prochaine série t’attend 🔥");}},1000);
 }
 function updateTimer(){ const p=Math.max(0,timerLeft/timerStart*100); $("timerRing").style.setProperty("--p",p); $("timerValue").textContent=`${String(Math.floor(timerLeft/60)).padStart(2,"0")}:${String(timerLeft%60).padStart(2,"0")}`; }
 function adjustTimer(v){ timerLeft=Math.max(0,timerLeft+v); restDeadline=Date.now()+timerLeft*1000;timerStart=Math.max(timerStart,timerLeft); updateTimer(); haptic(8); }
-function skipTimer(){ clearInterval(timerId); $("timerScreen").classList.remove("open"); }
+function skipTimer(advance=true){
+  clearInterval(timerId); $("timerScreen").classList.remove("open");
+  if(session?.afterRest!=null){
+    const target=session.afterRest;delete session.afterRest;
+    if(advance&&target!==session.idx)jumpLift(target)
+  }
+}
 
 function finishWorkout(){
   if(!session)return; if(!session.setsDone){toast("Valide au moins une série.");return;} clearInterval(window.mygymElapsed); skipTimer();
   pendingWorkout={date:TODAY(),program:session.program,express:session.express,mode:session.mode,planSource:session.planSource,minutes:Math.max(1,Math.round((Date.now()-session.start)/60000)),sets:session.setsDone,volume:Math.round(session.volume),feeling:null,crowd:null};
   $("finishMinutes").textContent=pendingWorkout.minutes;$("finishSets").textContent=pendingWorkout.sets;$("finishVolume").textContent=pendingWorkout.volume;
   $("finishMessage").textContent=data.sessions.length===0?"Première séance de la reprise : énorme étape.":"Le plus important aujourd’hui : tu es venu.";
+  $("finishSheet").querySelectorAll(".picked").forEach(b=>b.classList.remove("picked"));
   $("finishSheet").classList.add("open"); confetti(); haptic([35,45,80]); beep();
 }
 function finishFeeling(v){ pendingWorkout.feeling=v; toast("Ressenti enregistré"); }
@@ -890,7 +912,7 @@ function addFood(){
   }
   if(!name||food.kcal==null){toast("Ajoute un nom et des calories.");return;}
   (data.foods[TODAY()]??=[]).push(food);
-  if(persist()){["foodName",...Object.values(fields)].forEach(id=>$(id).value="");haptic(14);}
+  if(persist()){toast("Repas ajouté");["foodName",...Object.values(fields)].forEach(id=>$(id).value="");haptic(14);}
 }
 function deleteFood(i){data.foods[TODAY()].splice(i,1);persist();}
 function favoriteFood(i){
@@ -915,7 +937,7 @@ async function shareMeal(){
   }catch(e){ if(e.name!=="AbortError") toast("Partage annulé ou non disponible."); }
 }
 $("mealPhotoInput").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;currentMealFile=f;$("mealPreview").src=URL.createObjectURL(f);$("mealPreview").style.display="block";$("mealShareActions").style.display="flex";
+  const f=e.target.files[0];if(!f)return;currentMealFile=f;$("mealPhotoPanel").hidden=false;$("mealPreview").src=URL.createObjectURL(f);$("mealPreview").style.display="block";$("mealShareActions").style.display="flex";
 });
 
 function addWeight(){
@@ -1053,26 +1075,28 @@ function finishOnboarding(){
   if(g>0 && data.settings.goalWeight==null)data.settings.goalWeight=g;
   if(myGymStorage.lastRaw===null)data.settings.weeklyGoal=onboardingWeekly;
   data.onboarded=true;
-  if(persist()){$("onboard").classList.remove("open");toast("Bienvenue dans MyGym 🔥");}
+  if(persist()){$("onboard").classList.remove("open");}
 }
 
 function refreshHome(){
-  const now=new Date(); const hr=now.getHours(); $("greeting").textContent=(hr<12?"Bonjour":hr<18?"Bon après-midi":"Bonsoir")+".";
-  $("todayLabel").textContent=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-  const rec=recommendedProgram();$("homeWorkout").textContent=`FULL BODY ${rec}.`;$("homeWorkoutMeta").textContent="7 exercices · vidéos guidées · 45–55 min";
+  $("todayLabel").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
   const h=data.v5.health, water=h.water?.[TODAY()]?.ml??0, waterTarget=h.waterGoal||2000;
   $("v5WaterTotal").textContent=v5Number(water)+" ml";
+  $("waterTarget").textContent="sur "+v5Number(waterTarget)+" ml";
   $("v5WaterProgress").style.width=Math.min(100,water/waterTarget*100)+"%";
-  $("v5StepsTotal").textContent=h.activity?.[TODAY()]?.steps!=null?v5Number(h.activity[TODAY()].steps)+" pas":"Activité et suivi";
+  const activity=h.activity?.[TODAY()];
+  $("v5StepsTotal").textContent=[activity?.steps!=null?v5Number(activity.steps)+" pas":"",activity?.minutes!=null?activity.minutes+" min":""].filter(Boolean).join(" · ")||"Ajouter";
+  const next=v5HealthUI.planned(h);
+  $("nextDay").textContent=h.injections?.[TODAY()]?"Injection notée":next===TODAY()?"Aujourd’hui":next?v5ShortDate(next):"Mon suivi";
   const w=currentWeight(), goal=data.settings.goalWeight, start=v5Baseline();
-  const progress=w!=null && start!=null && goal!=null && start!==goal ? Math.max(0,Math.min(100,(start-w)/(start-goal)*100)) : 0;
-  $("homeWeight").textContent=w==null?"—":formatKg(w)+" kg";$("weightGoalBar").style.width=progress+"%";
+  $("homeWeight").textContent=w==null?"—":formatKg(w)+" kg";
   if(data.v5.health.regimen?.baselineWeight!=null && data.v5.health.regimen.startDate && (!data.weights.length||v5Weights().at(-1).date<data.v5.health.regimen.startDate))$("weightTrend").textContent="Référence du suivi";
   else if(data.weights.length>=2){const prev=v5Weights().at(-2).value,delta=w-prev;$("weightTrend").textContent=(delta<=0?"↘ ":"↗ ")+Math.abs(delta).toFixed(1).replace(".",",")+" kg depuis la dernière pesée";} else $("weightTrend").textContent=data.weights.length?"Première pesée":"Aucune pesée";
-  const ws=sessionsThisWeek(),wg=data.settings.weeklyGoal;$("weekLabel").textContent=`${ws} / ${wg}`;$("weekDots").innerHTML=Array.from({length:wg},(_,i)=>`<span class="goalDot ${i<ws?"done":""}"></span>`).join("");$("weekText").textContent=ws>=wg?"SEMAINE VALIDÉE ✓":`Encore ${Math.max(0,wg-ws)} séance(s) pour la valider.`;
-  const foods=data.foods[TODAY()]||[],kcal=foods.reduce((a,b)=>a+b.kcal,0),pct=(data.settings.calGoal>0?Math.min(100,Math.round(kcal/data.settings.calGoal*100)):0);$("homeCalories").textContent=kcal;$("homeCalGoal").textContent=data.settings.calGoal??"—";$("homeCalRing").style.setProperty("--p",pct);$("homeCalPct").textContent=pct+"%";
-  const streak=streakWeeks();$("momentumText").textContent=streak+" semaine"+(streak>1?"s":"");$("momentumBar").style.width=Math.min(100,ws/wg*100)+"%";
-  const last=data.crowd.at(-1);$("crowdSummary").textContent=last?`Dernier passage : ${last.value}`:"On apprend tes créneaux";
+  $("weekLabel").textContent=sessionsThisWeek()+" / "+data.settings.weeklyGoal;
+  const kcal=(data.foods[TODAY()]||[]).reduce((a,b)=>a+b.kcal,0), target=data.settings.calGoal;
+  $("homeCalories").textContent=v5Number(kcal);
+  $("homeCalGoal").textContent=target?"sur "+v5Number(target)+" kcal":"Objectif à définir";
+  $("homeCalRing").style.width=(target?Math.min(100,kcal/target*100):0)+"%";
 }
 function refreshTraining(){
   renderPrograms();
@@ -1140,11 +1164,11 @@ function initReminders(){
   },30000);
 }
 function init(){
-  setTimeout(()=>$("splash").classList.add("hide"),900);
-  if(!data.onboarded && !myGymStorage.blocked && myGymStorage.lastRaw===null)setTimeout(()=>$("onboard").classList.add("open"),1000);
+  setTimeout(()=>$("splash").classList.add("hide"),350);
+  if(!data.onboarded && !myGymStorage.blocked && myGymStorage.lastRaw===null)setTimeout(()=>$("onboard").classList.add("open"),420);
   let shownDay=TODAY();
   setInterval(()=>{if(shownDay!==TODAY()){shownDay=TODAY();refreshAll();}},30000);
-  v5MountTraining();v5MountHealth();v5StorageNotice();refreshAll();loadProgressPhotos();initReminders();
+  v5MountTraining();v5MountHealth();mountMotion();v5StorageNotice();refreshAll();loadProgressPhotos();initReminders();
   if("serviceWorker" in navigator){
     let alreadyControlled=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{

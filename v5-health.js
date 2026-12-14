@@ -316,7 +316,7 @@ const v5HealthUI = (() => {
       (checkins.length?`<ul class="v5h-summary-list">${recap.join("")}</ul>`:"")+
       (weekWeights.length>1?`<p class="sub">Variation entre les pesées de la semaine : ${number(Math.round((weekWeights.at(-1).value-weekWeights[0].value)*10)/10)} kg</p>`:"");
   }
-  return {mount,refresh};
+  return {mount,refresh,planned};
 })();
 function v5MountHealth(){ v5HealthUI.mount(); }
 function v5RefreshHealth(){ v5HealthUI.refresh(); }
