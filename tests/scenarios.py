@@ -36,6 +36,16 @@ def exercise(page):
         check(light.length>=2&&light.every(x=>x.main&&x.sets===1&&x.rest===180&&x.load<full[x.baseIndex].load),"light");
         for(const x of full)check(demonstration(x.id).includes("<canvas")&&EX[x.id].yt&&EX[x.id].tips.length,"video");
       }
+      const canvas=document.createElement("canvas");
+      canvas.width=320;canvas.height=180;
+      for(const id of Object.keys(EX)){
+        for(const view of [false,true]){
+          drawAthlete(canvas,id,0,view);
+          const start=canvas.toDataURL();
+          drawAthlete(canvas,id,1,view);
+          check(start!==canvas.toDataURL(),"animation "+id);
+        }
+      }
       t.start=v5DateAdd(now,-14);
       check(v5PlanExercise("A",0).sets===2,"recovery off");
       t.recover=true;
@@ -92,6 +102,18 @@ def touch_session(page):
     page.wait_for_timeout(240)
     assert frame!=page.evaluate('document.querySelector("#liveVisual canvas").toDataURL()')
     page.click('#liveVisual .demoPlay')
+    page.wait_for_selector('#liveVisual [aria-label="Lire la démo"]')
+    paused=page.evaluate('document.querySelector("#liveVisual canvas").toDataURL()')
+    page.wait_for_timeout(150)
+    assert paused==page.evaluate('document.querySelector("#liveVisual canvas").toDataURL()')
+    page.click('#liveVisual .demoView')
+    page.wait_for_function('previous=>document.querySelector("#liveVisual canvas").toDataURL()!==previous',arg=paused)
+    page.click('#liveVisual .demoVariant')
+    assert page.get_attribute('#liveVisual canvas','data-variant')=='horizontal'
+    page.click('#liveVisual .demoVariant')
+    assert page.get_attribute('#liveVisual canvas','data-variant')=='inclined'
+    page.click('#liveVisual .demoRate')
+    assert page.inner_text('#liveVisual .demoRate')=="0,5×"
     page.click('#liveVisual .demoPlay')
     page.evaluate('window.playerRef=document.querySelector("#liveVisual canvas")')
     page.click('#commitSet')
@@ -146,7 +168,7 @@ def run(pw, engine, srv):
             page.evaluate("t=>switchTab(t)",tab)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),tab
         page.wait_for_function("navigator.serviceWorker.controller!==null")
-        assert page.evaluate("async()=> (await caches.keys()).some(k=>k.endsWith('v5.2.0'))")
+        assert page.evaluate("async()=> (await caches.keys()).some(k=>k.endsWith('v5.2.1'))")
         srv.shutdown()
         srv.server_close()
         if engine=="chromium": ctx.set_offline(True)

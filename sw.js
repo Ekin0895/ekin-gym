@@ -1,8 +1,8 @@
 "use strict";
 
 // Bump this revision whenever the app shell changes or is rolled back.
-const REVISION = "v5.2.0";
-const SHELL_MARKER = '<meta name="mygym-version" content="5.2.0">';
+const REVISION = "v5.2.1";
+const SHELL_MARKER = '<meta name="mygym-version" content="5.2.1">';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `mygym:${SCOPE.pathname}:`;
 const CACHE = PREFIX + REVISION;
