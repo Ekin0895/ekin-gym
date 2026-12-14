@@ -144,7 +144,10 @@ def run(pw, engine, url):
     # Local-only setup retains explicitly existing goals and does not create a weigh-in.
     profile={"format":"MyGym-local-profile","formatVersion":1,"settings":{"goalWeight":71,"calGoal":2055,"proteinGoal":111},"regimen":{"startDate":"2024-08-15","baselineWeight":90.4}}
     set_file(page,'#v5Import',profile)
-    page.wait_for_function("JSON.parse(localStorage.getItem('myGymV4')).v5.health.regimen?.baselineWeight===90.4")
+    for _ in range(100):
+        if get(page)["v5"]["health"].get("regimen",{}).get("baselineWeight")==90.4: break
+        page.wait_for_timeout(50)
+    assert get(page)["v5"]["health"]["regimen"]["baselineWeight"]==90.4
     assert get(page)["settings"]["proteinGoal"]==153
     assert get(page)["weights"]==full["state"]["weights"]
     assert not errors,errors
